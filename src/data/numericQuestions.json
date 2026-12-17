@@ -1198,5 +1198,1605 @@
     "answer": 1000,
     "unit": "metrekare",
     "note": "Modern ölçü sisteminde 1 dönüm (dekar) tam 1000 metrekareye karşılık gelir."
+  },
+  {
+    "id": "num-151",
+    "category": "Tarih",
+    "question": "İstanbul'daki Karaköy-Beyoğlu Tarihi Tüneli, dünyanın en eski ikinci metrosu olarak hangi yılda hizmete açılmıştır?",
+    "answer": 1875,
+    "unit": "yıl",
+    "note": "Londra'dan sonra dünyanın ikinci yeraltı raylı sistemi olan Tünel, 17 Ocak 1875'te açılmıştır."
+  },
+  {
+    "id": "num-152",
+    "category": "Tarih",
+    "question": "İstanbul'daki tarihi Yerebatan Sarnıcı'nın tavanını taşıyan mermer sütunların toplam sayısı kaç adettir?",
+    "answer": 336,
+    "unit": "adet",
+    "note": "Sarnıçta her biri 28 sütundan oluşan 12 sıra halinde toplam 336 görkemli sütun yer alır."
+  },
+  {
+    "id": "num-153",
+    "category": "Tarih",
+    "question": "Topkapı Sarayı'nda sergilenen dünyaca ünlü Kaşıkçı Elması tam olarak kaç karattır?",
+    "answer": 86,
+    "unit": "karat",
+    "note": "Çevresi 49 küçük elmasla süslü olan Kaşıkçı Elması, 86 karatlık dev bir armut kesim elmastır."
+  },
+  {
+    "id": "num-154",
+    "category": "Tarih",
+    "question": "Dünyanın ilk yeraltı metrosu olan Londra Metrosu hangi yılda yolcu taşımaya başlamıştır?",
+    "answer": 1863,
+    "unit": "yıl",
+    "note": "Londra Metrosu, 1863 yılında buharlı lokomotiflerle ilk seferine çıktığında büyük şaşkınlık yaratmıştır."
+  },
+  {
+    "id": "num-155",
+    "category": "Tarih",
+    "question": "1912 yılında batan ünlü yolcu gemisi Titanik'te toplam kaç adet cankurtaran filikası bulunuyordu?",
+    "answer": 20,
+    "unit": "adet",
+    "note": "Gemideki 20 filika, 2200'den fazla yolcu ve mürettebatın yalnızca yaklaşık yarısına yetecek kapasitedeydi."
+  },
+  {
+    "id": "num-156",
+    "category": "Tarih",
+    "question": "1969 yılında Ay'a ilk insanlı inişi gerçekleştiren Apollo 11 görev ekibinde toplam kaç kişi yer almıştır?",
+    "answer": 3,
+    "unit": "kişi",
+    "note": "Neil Armstrong ve Buzz Aldrin Ay'a inerken, üçüncü astronot Michael Collins yörüngede bekledi."
+  },
+  {
+    "id": "num-157",
+    "category": "Tarih",
+    "question": "Antik Dünyanın Yedi Harikası'ndan günümüze kadar ayakta kalmayı başaran kaç adet yapı vardır?",
+    "answer": 1,
+    "unit": "adet",
+    "note": "Yedi harika arasında günümüze ulaşabilen tek yapı, Mısır'daki 4500 yıllık Keops Piramidi'dir."
+  },
+  {
+    "id": "num-158",
+    "category": "Tarih",
+    "question": "Antik Dünyanın Yedi Harikası'ndan kaç tanesi bugünkü Türkiye sınırları içinde yer alıyordu?",
+    "answer": 2,
+    "unit": "adet",
+    "note": "Efes'teki Artemis Tapınağı ve Bodrum'daki Halikarnas Mozolesi, Anadolu topraklarında yükseliyordu."
+  },
+  {
+    "id": "num-159",
+    "category": "Tarih",
+    "question": "Türkiye'nin ilk yerli otomobili Devrim, 1961 yılında Eskişehir'de toplam kaç gün içinde üretilmiştir?",
+    "answer": 129,
+    "unit": "gün",
+    "note": "Türk mühendisler gece gündüz çalışarak sadece 129 günde sıfırdan otomobil üretmeyi başarmıştır."
+  },
+  {
+    "id": "num-160",
+    "category": "Tarih",
+    "question": "1961 yılında üretilen Türkiye'nin ilk yerli otomobili Devrim'den toplam kaç adet yapılmıştır?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Üretilen 4 adet Devrim otomobilinden günümüze ulaşan tek örnek Eskişehir'de sergilenmektedir."
+  },
+  {
+    "id": "num-161",
+    "category": "Tarih",
+    "question": "Anıtkabir'deki Aslanlı Yol boyunca iki tarafta karşılıklı dizilmiş toplam kaç adet taş aslan heykeli bulunur?",
+    "answer": 24,
+    "unit": "adet",
+    "note": "Her biri güç ve sükuneti simgeleyen 24 aslan heykeli, 24 Oğuz boyunu temsil eder."
+  },
+  {
+    "id": "num-162",
+    "category": "Tarih",
+    "question": "İlk modern kot pantolonun (blue jeans) patenti Levi Strauss ve Jacob Davis tarafından hangi yılda alınmıştır?",
+    "answer": 1873,
+    "unit": "yıl",
+    "note": "Maden işçilerinin cepleri yırtılmasın diye bakır perçin eklenmesiyle kot pantolon 1873'te doğdu."
+  },
+  {
+    "id": "num-163",
+    "category": "Tarih",
+    "question": "Ünlü fast-food zinciri McDonald's'ın ilk restoranı ABD'de hangi yılda açılmıştır?",
+    "answer": 1940,
+    "unit": "yıl",
+    "note": "Richard ve Maurice McDonald kardeşler ilk restoranlarını 1940'ta Kaliforniya'da bir barbekücü olarak açtı."
+  },
+  {
+    "id": "num-164",
+    "category": "Tarih",
+    "question": "Coca-Cola içeceği eczacı John Stith Pemberton tarafından hangi yılda icat edilmiştir?",
+    "answer": 1886,
+    "unit": "yıl",
+    "note": "Coca-Cola 1886'da ilk kez bir eczanede bardağı 5 sentten satılan bir şurup olarak piyasaya çıktı."
+  },
+  {
+    "id": "num-165",
+    "category": "Tarih",
+    "question": "Bugün hâlâ birbirine tam uyan modern geçmeli LEGO tuğlalarının patenti hangi yılda alınmıştır?",
+    "answer": 1958,
+    "unit": "yıl",
+    "note": "1958 yılında üretilen bir LEGO parçası, bugün fabrikadan çıkan yepyeni bir parçayla hâlâ kusursuz birleşir."
+  },
+  {
+    "id": "num-166",
+    "category": "Tarih",
+    "question": "İstanbul'un dünyaca ünlü alışveriş merkezi Kapalıçarşı'nın temeli hangi yılda atılmıştır?",
+    "answer": 1461,
+    "unit": "yıl",
+    "note": "Fatih Sultan Mehmet'in 1461'de yaptırdığı bedestenle başlayan çarşı, asırlar içinde dev bir labirente dönüştü."
+  },
+  {
+    "id": "num-167",
+    "category": "Tarih",
+    "question": "Roma İmparatorluğu'nun efsanevi arenası Kolezyum'un inşası tamamlanıp hangi yılda açılmıştır?",
+    "answer": 80,
+    "unit": "yıl",
+    "note": "MS 80 yılında açılan Kolezyum'un kutlama oyunları tam 100 gün boyunca aralıksız sürmüştür."
+  },
+  {
+    "id": "num-168",
+    "category": "Tarih",
+    "question": "Dünyanın en büyük çift katlı yolcu uçağı olan Airbus A380 ilk uçuşunu hangi yılda yapmıştır?",
+    "answer": 2005,
+    "unit": "yıl",
+    "note": "2005'te gökyüzüyle buluşan dev Airbus A380, tek seferde 800'den fazla yolcu taşıyabilecek kapasiteye sahiptir."
+  },
+  {
+    "id": "num-169",
+    "category": "Tarih",
+    "question": "Sesten hızlı uçan efsanevi yolcu uçağı Concorde son ticari uçuşunu hangi yılda gerçekleştirmiştir?",
+    "answer": 2003,
+    "unit": "yıl",
+    "note": "Londra-New York arasını 3,5 saatin altına indiren Concorde, 2003 yılında göklere veda etmiştir."
+  },
+  {
+    "id": "num-170",
+    "category": "Tarih",
+    "question": "Wright Kardeşler 1903'te tarihin ilk motorlu ve kontrollü uçuşunu yaptığında uçak havada kaç saniye kalmıştır?",
+    "answer": 12,
+    "unit": "saniye",
+    "note": "Sadece 12 saniye süren o ilk uçuşta katedilen mesafe, bugünkü bir yolcu uçağının kanat açıklığından bile kısaydı."
+  },
+  {
+    "id": "num-171",
+    "category": "Tarih",
+    "question": "Asya ile Avrupa'yı İstanbul Boğazı'nın altından demiryoluyla bağlayan Marmaray hangi yılda açılmıştır?",
+    "answer": 2013,
+    "unit": "yıl",
+    "note": "Marmaray, Cumhuriyet'in 90. yıl dönümü olan 29 Ekim 2013 tarihinde hizmete girmiştir."
+  },
+  {
+    "id": "num-172",
+    "category": "Tarih",
+    "question": "İngiltere ile Fransa'yı denizin altından demiryoluyla bağlayan Manş Tüneli hangi yılda resmen açılmıştır?",
+    "answer": 1994,
+    "unit": "yıl",
+    "note": "1994'te açılan Manş Tüneli sayesinde Londra'dan Paris'e trenle 2 saatten biraz fazla sürede gidilebilir."
+  },
+  {
+    "id": "num-173",
+    "category": "Tarih",
+    "question": "Osmanlı tarihinde en kısa süre tahtta kalan padişah V. Murad, tahtta toplam kaç gün kalmıştır?",
+    "answer": 93,
+    "unit": "gün",
+    "note": "1876 yılında tahta çıkan V. Murad, sağlık sorunları nedeniyle yalnızca 93 gün padişahlık yapabilmiştir."
+  },
+  {
+    "id": "num-174",
+    "category": "Tarih",
+    "question": "Türkiye'de ilk renkli televizyon deneme yayını TRT tarafından hangi yılın yılbaşı gecesinde yapılmıştır?",
+    "answer": 1981,
+    "unit": "yıl",
+    "note": "31 Aralık 1981 gecesi yapılan ilk renkli yayın, Türkiye'de siyah-beyaz ekran döneminin sonunu müjdeledi."
+  },
+  {
+    "id": "num-175",
+    "category": "Tarih",
+    "question": "Türkiye'de ilk cep telefonu (GSM) görüşmesi hangi yılda gerçekleştirilmiştir?",
+    "answer": 1994,
+    "unit": "yıl",
+    "note": "23 Şubat 1994'te yapılan ilk GSM görüşmesiyle Türkiye'de tuğla boyutundaki cep telefonları dönemi başladı."
+  },
+  {
+    "id": "num-176",
+    "category": "Tarih",
+    "question": "Dünyanın ilk modern kredi kartı kabul edilen Diners Club kartı hangi yılda kullanıma sunulmuştur?",
+    "answer": 1950,
+    "unit": "yıl",
+    "note": "Kurucusunun bir restoranda cüzdanını evde unutması üzerine doğan Diners Club, 1950'de karton bir kartla başladı."
+  },
+  {
+    "id": "num-177",
+    "category": "Tarih",
+    "question": "Dünyanın ilk bankamatiği (ATM) Londra'da hangi yılda hizmete girmiştir?",
+    "answer": 1967,
+    "unit": "yıl",
+    "note": "1967'de kurulan ilk ATM'den nakit çekebilmek için bankadan özel olarak radyoaktif izli kağıt çekler alınıyordu."
+  },
+  {
+    "id": "num-178",
+    "category": "Tarih",
+    "question": "İlk kez 1901 yılında dağıtılmaya başlanan Nobel Ödülleri, başlangıçta toplam kaç farklı dalda verilmiştir?",
+    "answer": 5,
+    "unit": "dal",
+    "note": "Fizik, Kimya, Tıp, Edebiyat ve Barış dallarıyla başlayan ödüllere Ekonomi dalı ancak 1969'da eklenmiştir."
+  },
+  {
+    "id": "num-179",
+    "category": "Tarih",
+    "question": "İngiltere Kraliçesi II. Elizabeth, tarihin en uzun süre hüküm süren Britanya hükümdarı olarak tahtta kaç tam yıl kalmıştır?",
+    "answer": 70,
+    "unit": "yıl",
+    "note": "1952'de tahta çıkan II. Elizabeth, 70 yılı aşan saltanatı boyunca tam 15 farklı İngiltere başbakanı gördü."
+  },
+  {
+    "id": "num-180",
+    "category": "Tarih",
+    "question": "1889'da açılan Eyfel Kulesi, 1930'da Chrysler Binası yapılana kadar dünyanın en yüksek yapısı unvanını kaç yıl elinde tutmuştur?",
+    "answer": 41,
+    "unit": "yıl",
+    "note": "Başta sadece 20 yıllığına geçici olarak kurulan Eyfel Kulesi, 41 yıl boyunca dünyanın en yüksek yapısı kaldı."
+  },
+  {
+    "id": "num-181",
+    "category": "Tarih",
+    "question": "'Güneş Kral' lakaplı Fransa Kralı XIV. Louis tahtta toplam kaç tam yıl kalmıştır?",
+    "answer": 72,
+    "unit": "yıl",
+    "note": "Henüz 4 yaşındayken kral olan XIV. Louis, 72 yıllık saltanatıyla Avrupa tarihinin rekorunu elinde tutar."
+  },
+  {
+    "id": "num-182",
+    "category": "Tarih",
+    "question": "Mimar Sinan'ın İstanbul'daki görkemli eseri Süleymaniye Camii'nin inşası kaç yılda tamamlanmıştır?",
+    "answer": 7,
+    "unit": "yıl",
+    "note": "1550'den 1557'ye kadar sadece 7 yılda bitirilen cami, yüzlerce yıl boyunca büyük depremlere meydan okumuştur."
+  },
+  {
+    "id": "num-183",
+    "category": "Tarih",
+    "question": "Osmanlı'da ilk Türk matbaası İbrahim Müteferrika tarafından İstanbul'da hangi yılda kurulmuştur?",
+    "answer": 1727,
+    "unit": "yıl",
+    "note": "1727'de kurulan bu matbaada basılan ilk eser, 1729 tarihli Vankulu Lügati sözlüğü olmuştur."
+  },
+  {
+    "id": "num-184",
+    "category": "Coğrafya",
+    "question": "İstanbul şehri idari olarak toplam kaç ilçeden oluşmaktadır?",
+    "answer": 39,
+    "unit": "ilçe",
+    "note": "İstanbul'un 25 ilçesi Avrupa Yakası'nda, 14 ilçesi ise Anadolu Yakası'nda yer alır."
+  },
+  {
+    "id": "num-185",
+    "category": "Coğrafya",
+    "question": "İstanbul Boğazı'nın iki yakasını birbirine bağlayan toplam kaç adet asma köprü vardır?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "15 Temmuz Şehitler, Fatih Sultan Mehmet ve Yavuz Sultan Selim köprüleri iki kıtayı havadan birleştirir."
+  },
+  {
+    "id": "num-186",
+    "category": "Coğrafya",
+    "question": "Türkiye'de hem Avrupa hem de Asya kıtasında toprağı bulunan toplam kaç il vardır?",
+    "answer": 2,
+    "unit": "il",
+    "note": "Çoğu kişi sadece İstanbul'u saysa da Çanakkale'nin de hem Avrupa hem Asya kıtasında toprağı bulunur."
+  },
+  {
+    "id": "num-187",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en büyük gölü olan Van Gölü üzerinde bulunan büyük ada sayısı kaç adettir?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Akdamar, Adır, Çarpanak ve Kuş adaları Van Gölü'nün ortasında yükselen dört büyük adadır."
+  },
+  {
+    "id": "num-188",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en doğusundaki il olan Iğdır'ın trafik plaka kodu kaçtır?",
+    "answer": 76,
+    "unit": "kod",
+    "note": "1992 yılında il statüsü kazanan Iğdır, 76 numaralı plaka koduyla Türkiye'nin en doğu ucunda yer alır."
+  },
+  {
+    "id": "num-189",
+    "category": "Coğrafya",
+    "question": "Dünyanın en yüksek gökdeleni olan Dubai'deki Burj Khalifa'nın anteni dahil toplam yüksekliği kaç metredir?",
+    "answer": 828,
+    "unit": "metre",
+    "note": "828 metre yüksekliğindeki Burj Khalifa'nın tepesinde güneş, zemin katından birkaç dakika daha geç batar."
+  },
+  {
+    "id": "num-190",
+    "category": "Coğrafya",
+    "question": "Dubai'deki Burj Khalifa gökdeleninde yer üstünde toplam kaç kullanılabilir kat bulunur?",
+    "answer": 163,
+    "unit": "kat",
+    "note": "163 katlı bu dev kulenin camlarını baştan sona temizlemek bir ekibin yaklaşık 3 ayını alır."
+  },
+  {
+    "id": "num-191",
+    "category": "Coğrafya",
+    "question": "İstanbul'un Marmara Denizi'ndeki Prens Adaları (Adalar) grubu irili ufaklı toplam kaç adadan oluşur?",
+    "answer": 9,
+    "unit": "ada",
+    "note": "Büyükada'dan Sivriada'ya kadar toplam 9 adadan oluşan bu takımada, İstanbul'un en sakin kaçış noktasıdır."
+  },
+  {
+    "id": "num-192",
+    "category": "Coğrafya",
+    "question": "Dünyada sınırları tamamen tek bir başka ülke tarafından çevrili (anklav) kaç bağımsız ülke vardır?",
+    "answer": 3,
+    "unit": "ülke",
+    "note": "İtalya'nın içindeki Vatikan ve San Marino ile Güney Afrika'nın içindeki Lesotho bu ilginç grubun üyeleridir."
+  },
+  {
+    "id": "num-193",
+    "category": "Coğrafya",
+    "question": "Dünyanın en küçük ülkesi olan Vatikan sınırları içinde toplam kaç adet trafik lambası bulunur?",
+    "answer": 0,
+    "unit": "adet",
+    "note": "Yürüyerek yarım saatte gezilebilen Vatikan'da tek bir trafik lambası bile yoktur."
+  },
+  {
+    "id": "num-194",
+    "category": "Coğrafya",
+    "question": "Türkiye'de hem Karadeniz'e hem de Marmara Denizi'ne kıyısı bulunan toplam kaç il vardır?",
+    "answer": 2,
+    "unit": "il",
+    "note": "İstanbul'un yanı sıra Kocaeli'nin de hem Karadeniz'e hem Marmara Denizi'ne kıyısı vardır."
+  },
+  {
+    "id": "num-195",
+    "category": "Coğrafya",
+    "question": "Dünya üzerinde 15'er derecelik boylam aralıklarına göre tanımlanan temel saat dilimi sayısı kaç adettir?",
+    "answer": 24,
+    "unit": "adet",
+    "note": "Dünya 24 saatte bir tam tur döndüğü için gezegen 24 temel saat dilimine bölünmüştür."
+  },
+  {
+    "id": "num-196",
+    "category": "Coğrafya",
+    "question": "Japonya'nın ana kara parçasını oluşturan büyük ada sayısı kaç adadır?",
+    "answer": 4,
+    "unit": "ada",
+    "note": "Hokkaido, Honşu, Şikoku ve Kyuşu adaları, Japonya'nın yüzölçümünün neredeyse tamamını oluşturur."
+  },
+  {
+    "id": "num-197",
+    "category": "Coğrafya",
+    "question": "ABD'nin Pasifik Okyanusu'ndaki Hawaii eyaletini oluşturan ana ada sayısı kaç adadır?",
+    "answer": 8,
+    "unit": "ada",
+    "note": "Volkanik kökenli 8 ana adadan oluşan Hawaii, sörf kültürünün doğduğu yer olarak bilinir."
+  },
+  {
+    "id": "num-198",
+    "category": "Coğrafya",
+    "question": "ABD'de 'Four Corners' (Dört Köşe) olarak bilinen noktada sınırları tek bir noktada kesişen kaç eyalet vardır?",
+    "answer": 4,
+    "unit": "eyalet",
+    "note": "Utah, Colorado, Arizona ve New Mexico'nun kesiştiği bu noktada elleriniz ve ayaklarınızla aynı anda 4 eyalette durabilirsiniz."
+  },
+  {
+    "id": "num-199",
+    "category": "Coğrafya",
+    "question": "Dünyada en çok kara komşusu olan ülkelerden Çin'in toplam kaç ülkeyle kara sınırı vardır?",
+    "answer": 14,
+    "unit": "ülke",
+    "note": "Çin, 14 farklı kara komşusuyla bu alandaki dünya rekorunu Rusya ile paylaşmaktadır."
+  },
+  {
+    "id": "num-200",
+    "category": "Coğrafya",
+    "question": "Güney Amerika kıtasında denize hiç kıyısı bulunmayan toplam kaç ülke vardır?",
+    "answer": 2,
+    "unit": "ülke",
+    "note": "Bolivya ve Paraguay, koca Güney Amerika kıtasında okyanusa çıkışı olmayan iki ülkedir."
+  },
+  {
+    "id": "num-201",
+    "category": "Coğrafya",
+    "question": "Avustralya kıtası üzerinde toplam kaç bağımsız ülke yer alır?",
+    "answer": 1,
+    "unit": "ülke",
+    "note": "Avustralya, bütün bir kıtayı tek başına kaplayan dünyanın tek ülkesidir."
+  },
+  {
+    "id": "num-202",
+    "category": "Coğrafya",
+    "question": "Güney Kutbu'ndaki Antarktika kıtasında vahşi doğada yaşayan kaç adet kutup ayısı vardır?",
+    "answer": 0,
+    "unit": "adet",
+    "note": "Kutup ayıları yalnızca Kuzey Kutbu'nda yaşar; Antarktika'da hiç kutup ayısı bulunmaz."
+  },
+  {
+    "id": "num-203",
+    "category": "Coğrafya",
+    "question": "Kuzey Kutbu (Arktik) bölgesinde vahşi doğada yaşayan kaç adet penguen vardır?",
+    "answer": 0,
+    "unit": "adet",
+    "note": "Çizgi filmlerin aksine penguenler ve kutup ayıları vahşi doğada asla karşılaşmazlar."
+  },
+  {
+    "id": "num-204",
+    "category": "Coğrafya",
+    "question": "İtalya'nın Venedik şehrindeki ünlü Büyük Kanal (Canal Grande) üzerinde toplam kaç köprü bulunur?",
+    "answer": 4,
+    "unit": "köprü",
+    "note": "Şehirde yüzlerce küçük köprü olsa da ana su yolu olan Büyük Kanal'ı sadece 4 köprü aşar."
+  },
+  {
+    "id": "num-205",
+    "category": "Coğrafya",
+    "question": "New York şehri idari olarak toplam kaç ana bölgeden (borough) oluşmaktadır?",
+    "answer": 5,
+    "unit": "bölge",
+    "note": "Manhattan, Brooklyn, Queens, Bronx ve Staten Island, New York'un 5 ikonik bölgesidir."
+  },
+  {
+    "id": "num-206",
+    "category": "Coğrafya",
+    "question": "Birleşik Krallık (United Kingdom) toplam kaç kurucu ülkeden oluşur?",
+    "answer": 4,
+    "unit": "ülke",
+    "note": "İngiltere, İskoçya, Galler ve Kuzey İrlanda bir araya gelerek Birleşik Krallık'ı oluşturur."
+  },
+  {
+    "id": "num-207",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin Karadeniz Bölgesi sınırları içinde toplam kaç il yer almaktadır?",
+    "answer": 18,
+    "unit": "il",
+    "note": "Bolu'dan Artvin'e kadar uzanan Karadeniz Bölgesi, 18 iliyle en fazla ile sahip bölgemizdir."
+  },
+  {
+    "id": "num-208",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin yüzölçümü bakımından en büyük ili olan Konya'nın trafik plaka kodu kaçtır?",
+    "answer": 42,
+    "unit": "kod",
+    "note": "42 plakalı Konya, tek başına Hollanda veya İsviçre gibi birçok Avrupa ülkesinden daha büyüktür."
+  },
+  {
+    "id": "num-209",
+    "category": "Coğrafya",
+    "question": "Avustralya ülkesi (özel bölgeler hariç) toplam kaç federal eyaletten oluşur?",
+    "answer": 6,
+    "unit": "eyalet",
+    "note": "Avustralya, devasa yüzölçümüne rağmen yalnızca 6 eyalet ve 2 ana bölgeden oluşur."
+  },
+  {
+    "id": "num-210",
+    "category": "Coğrafya",
+    "question": "Fransa'daki ünlü Millau Viyadüğü'nün dünyanın en yüksek köprü direğinin yerden yüksekliği kaç metredir?",
+    "answer": 343,
+    "unit": "metre",
+    "note": "343 metrelik direğiyle Millau Viyadüğü, Eyfel Kulesi'nden bile daha yüksektir ve sık sık bulutların üstünde kalır."
+  },
+  {
+    "id": "num-211",
+    "category": "Coğrafya",
+    "question": "İstanbul'daki 15 Temmuz Şehitler Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
+    "answer": 1074,
+    "unit": "metre",
+    "note": "1074 metrelik orta açıklığıyla açıldığı 1973 yılında dünyanın en uzun dördüncü asma köprüsüydü."
+  },
+  {
+    "id": "num-212",
+    "category": "Coğrafya",
+    "question": "San Francisco'nun simgesi Golden Gate Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
+    "answer": 1280,
+    "unit": "metre",
+    "note": "1280 metrelik orta açıklığa sahip köprü, pas rengine yakın özel 'Uluslararası Turuncu' tonuyla boyanır."
+  },
+  {
+    "id": "num-213",
+    "category": "Coğrafya",
+    "question": "İstanbul Boğazı'nın altından geçen karayolu tüneli Avrasya Tüneli toplam kaç katlı olarak inşa edilmiştir?",
+    "answer": 2,
+    "unit": "kat",
+    "note": "Avrasya Tüneli'nde araçlar üst katta bir yöne, alt katta ise diğer yöne doğru denizin altından geçer."
+  },
+  {
+    "id": "num-214",
+    "category": "Coğrafya",
+    "question": "İstanbul'un en yüksek noktası olan Aydos Tepesi'nin deniz seviyesinden yüksekliği kaç metredir?",
+    "answer": 537,
+    "unit": "metre",
+    "note": "Çamlıca Tepesi daha meşhur olsa da 537 metreyle İstanbul'un gerçek zirvesi Kartal'daki Aydos Tepesi'dir."
+  },
+  {
+    "id": "num-215",
+    "category": "Coğrafya",
+    "question": "Türkiye'de en fazla ülkeyle kara sınırı bulunan Iğdır ilinin komşu olduğu toplam ülke sayısı kaçtır?",
+    "answer": 3,
+    "unit": "ülke",
+    "note": "Iğdır; Ermenistan, Azerbaycan (Nahçıvan) ve İran olmak üzere 3 farklı ülkeye komşu olan tek ilimizdir."
+  },
+  {
+    "id": "num-216",
+    "category": "Coğrafya",
+    "question": "Mısır'ın Gize Platosu'nda yan yana yükselen ünlü büyük piramitlerin sayısı kaç adettir?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Keops, Kefren ve Mikerinos piramitleri, çölün ortasında yan yana duran en ünlü üçlü anıttır."
+  },
+  {
+    "id": "num-217",
+    "category": "Bilim & Teknoloji",
+    "question": "Bir ahtapotun vücudunda toplam kaç adet kalp bulunur?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Ahtapotların iki kalbi solungaçlara kan pompalar, üçüncü kalbi ise yüzerken durur ve sadece sürünürken atar."
+  },
+  {
+    "id": "num-218",
+    "category": "Bilim & Teknoloji",
+    "question": "Bir ahtapotun vücudunda merkezi beyin ve kollarındaki mini beyinler dahil toplam kaç adet beyin bulunur?",
+    "answer": 9,
+    "unit": "adet",
+    "note": "Merkezi beynine ek olarak 8 kolunun her birinde birer mini beyin bulunduğu için kolları kendi kararını verebilir."
+  },
+  {
+    "id": "num-219",
+    "category": "Bilim & Teknoloji",
+    "question": "Bir köpekbalığının iskeletinde toplam kaç adet kemik bulunur?",
+    "answer": 0,
+    "unit": "adet",
+    "note": "Köpekbalıklarının iskeleti tamamen esnek kıkırdaktan oluşur; vücutlarında tek bir kemik bile yoktur."
+  },
+  {
+    "id": "num-220",
+    "category": "Bilim & Teknoloji",
+    "question": "Zürafaların metrelerce uzanan boyunlarında toplam kaç adet boyun omuru vardır?",
+    "answer": 7,
+    "unit": "adet",
+    "note": "İnanması zor ama zürafaların boynunda da tıpkı insanlarda olduğu gibi sadece 7 adet dev omur bulunur."
+  },
+  {
+    "id": "num-221",
+    "category": "Bilim & Teknoloji",
+    "question": "Bir bal arısının başında büyük bileşik gözler ve küçük nokta gözler dahil toplam kaç adet göz vardır?",
+    "answer": 5,
+    "unit": "adet",
+    "note": "Arılar 2 büyük gözle çiçekleri görürken, kafalarının tepesindeki 3 küçük gözle güneşin açısını ölçüp yön bulur."
+  },
+  {
+    "id": "num-222",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir örümceğin toplam kaç adet bacağı vardır?",
+    "answer": 8,
+    "unit": "adet",
+    "note": "Örümcekler böcek değil araknid sınıfındandır ve 6 yerine 8 bacakla yürürler."
+  },
+  {
+    "id": "num-223",
+    "category": "Bilim & Teknoloji",
+    "question": "Yetişkin bir insanın tek bir elinde (bilek, tarak ve parmaklar dahil) toplam kaç adet kemik bulunur?",
+    "answer": 27,
+    "unit": "adet",
+    "note": "Tek bir elimizdeki 27 kemik sayesinde piyano çalmak veya iğneye iplik geçirmek gibi ince işleri yapabiliriz."
+  },
+  {
+    "id": "num-224",
+    "category": "Bilim & Teknoloji",
+    "question": "Yetişkin bir insanın tek bir ayağında toplam kaç adet kemik bulunur?",
+    "answer": 26,
+    "unit": "adet",
+    "note": "İki ayağımızdaki 52 kemik, tek başına tüm insan iskeletinin dörtte birini oluşturur."
+  },
+  {
+    "id": "num-225",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsan omurgasında boyun, sırt ve bel bölgelerini oluşturan hareketli omurların toplam sayısı kaç adettir?",
+    "answer": 24,
+    "unit": "adet",
+    "note": "7 boyun, 12 sırt ve 5 bel omuru olmak üzere 24 hareketli omur vücudumuzu dik tutar."
+  },
+  {
+    "id": "num-226",
+    "category": "Bilim & Teknoloji",
+    "question": "Sağlıklı bir insanın göğüs kafesinde sağ ve sol tarafta toplam kaç adet kaburga kemiği bulunur?",
+    "answer": 24,
+    "unit": "adet",
+    "note": "12 çift halinde dizilen 24 kaburga kemiği, kalp ve akciğerler için doğal bir koruma kalkanı oluşturur."
+  },
+  {
+    "id": "num-227",
+    "category": "Bilim & Teknoloji",
+    "question": "Çocukluk döneminde çıkan ve zamanla yerini kalıcı dişlere bırakan süt dişleri toplam kaç adettir?",
+    "answer": 20,
+    "unit": "adet",
+    "note": "Alt ve üst çenede 10'ar adet çıkan 20 süt dişi, ileride 32 kalıcı dişe yerini bırakır."
+  },
+  {
+    "id": "num-228",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsan orta kulağında sesi iç kulağa ileten çekiç, örs ve üzengi kemikleri tek bir kulakta toplam kaç adettir?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Vücudumuzdaki en küçük kemikler olan bu 3 minik kemik, bir pirinç tanesinden bile küçüktür."
+  },
+  {
+    "id": "num-229",
+    "category": "Bilim & Teknoloji",
+    "question": "Yetişkin bir ev kedisinin dört patisinde normal şartlarda toplam kaç adet parmağı bulunur?",
+    "answer": 18,
+    "unit": "adet",
+    "note": "Kedilerin ön patilerinde 5'er, arka patilerinde ise 4'er parmak olmak üzere toplam 18 parmağı vardır."
+  },
+  {
+    "id": "num-230",
+    "category": "Bilim & Teknoloji",
+    "question": "Geviş getiren bir ineğin midesi toplam kaç bölümden oluşur?",
+    "answer": 4,
+    "unit": "bölüm",
+    "note": "İnekler yedikleri otları sindirebilmek için işkembe, börkenek, kırkbayır ve şirden adlı 4 mide bölmesini kullanır."
+  },
+  {
+    "id": "num-231",
+    "category": "Bilim & Teknoloji",
+    "question": "Güneş Sistemi'ndeki Merkür ve Venüs gezegenlerinin sahip olduğu toplam doğal uydu sayısı kaç adettir?",
+    "answer": 0,
+    "unit": "adet",
+    "note": "Güneş'e en yakın iki gezegen olan Merkür ve Venüs, gökyüzünde hiç ayı olmadan tek başına döner."
+  },
+  {
+    "id": "num-232",
+    "category": "Bilim & Teknoloji",
+    "question": "Kızıl Gezegen Mars'ın yörüngesinde dönen toplam kaç adet doğal uydu vardır?",
+    "answer": 2,
+    "unit": "adet",
+    "note": "Mars'ın Phobos (Korku) ve Deimos (Dehşet) adında patates şeklinde iki küçük uydusu vardır."
+  },
+  {
+    "id": "num-233",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsanlık tarihinde Ay yüzeyinde yürümeyi başarmış toplam kaç kişi vardır?",
+    "answer": 12,
+    "unit": "kişi",
+    "note": "1969 ile 1972 yılları arasındaki Apollo görevlerinde toplam 12 astronot Ay tozuna ayak izini bıraktı."
+  },
+  {
+    "id": "num-234",
+    "category": "Bilim & Teknoloji",
+    "question": "Isaac Newton'un klasik sınıflandırmasına göre bir gökkuşağında kaç ana renk sayılır?",
+    "answer": 7,
+    "unit": "renk",
+    "note": "Kırmızıdan mora uzanan 7 renkli gökkuşağı sıralaması, Newton'un müzikteki 7 notadan esinlenmesiyle yerleşmiştir."
+  },
+  {
+    "id": "num-235",
+    "category": "Bilim & Teknoloji",
+    "question": "Canlıların genetik şifresini taşıyan DNA molekülünde toplam kaç farklı azotlu baz (A, T, G, C) bulunur?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Doğadaki tüm canlı çeşitliliği, sadece 4 harflik bu kimyasal alfabenin farklı dizilimleriyle yazılır."
+  },
+  {
+    "id": "num-236",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsanlarda temel kan gruplarını belirleyen ABO sisteminde toplam kaç ana kan grubu vardır?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "A, B, AB ve 0 olmak üzere 4 ana kan grubu, Rh faktörüyle birleşerek 8 farklı kombinasyon oluşturur."
+  },
+  {
+    "id": "num-237",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir cep telefonu SMS mesajı (Latin alfabesiyle) tek parça halinde en fazla kaç karakter olabilir?",
+    "answer": 160,
+    "unit": "karakter",
+    "note": "SMS mucidi Friedhelm Hillebrand, daktiloda rastgele yazdığı cümleleri sayıp 160 karakterin yeterli olduğuna karar vermiştir."
+  },
+  {
+    "id": "num-238",
+    "category": "Bilim & Teknoloji",
+    "question": "Twitter (X) platformu 2006 yılında ilk açıldığında bir gönderi en fazla kaç karakterle sınırlıydı?",
+    "answer": 140,
+    "unit": "karakter",
+    "note": "SMS sınırına uymak için belirlenen 140 karakterlik limit, 2017 yılında iki katına çıkarılmıştır."
+  },
+  {
+    "id": "num-239",
+    "category": "Bilim & Teknoloji",
+    "question": "Dünyanın en popüler arama motoru Google, şirket olarak hangi yılda kurulmuştur?",
+    "answer": 1998,
+    "unit": "yıl",
+    "note": "Larry Page ve Sergey Brin, 1998 yılında bir arkadaşlarının garajında Google'ı resmen kurdu."
+  },
+  {
+    "id": "num-240",
+    "category": "Bilim & Teknoloji",
+    "question": "Video paylaşım platformu YouTube hangi yılda kurulmuştur?",
+    "answer": 2005,
+    "unit": "yıl",
+    "note": "2005'te kurulan YouTube'a yüklenen ilk video, hayvanat bahçesindeki fillerin önünde çekilen 18 saniyelik bir klipti."
+  },
+  {
+    "id": "num-241",
+    "category": "Bilim & Teknoloji",
+    "question": "Mesajlaşma uygulaması WhatsApp ilk kez hangi yılda piyasaya sürülmüştür?",
+    "answer": 2009,
+    "unit": "yıl",
+    "note": "2009'da çıkan WhatsApp, başlangıçta sadece arkadaşlarınızın yanında 'meşgul' veya 'spor salonunda' gibi durum göstermek için yapılmıştı."
+  },
+  {
+    "id": "num-242",
+    "category": "Bilim & Teknoloji",
+    "question": "Fotoğraf paylaşım uygulaması Instagram hangi yılda yayınlanmıştır?",
+    "answer": 2010,
+    "unit": "yıl",
+    "note": "2010'da piyasaya sürülen Instagram'a yüklenen ilk fotoğraf, kurucusunun Meksika'da çektiği bir köpek ve taco standı karesiydi."
+  },
+  {
+    "id": "num-243",
+    "category": "Bilim & Teknoloji",
+    "question": "Dijital ekranların 8-bit RGB renk modelinde her bir ana renk kanalı 0 ile kaç arasında bir tam sayı değeri alır?",
+    "answer": 255,
+    "unit": "değer",
+    "note": "Kırmızı, yeşil ve mavinin 0'dan 255'e kadar olan tonları birleşerek ekranda 16 milyondan fazla renk üretir."
+  },
+  {
+    "id": "num-244",
+    "category": "Bilim & Teknoloji",
+    "question": "Ekran teknolojilerinde 'Full HD' (1080p) çözünürlüğün yatay genişliği tam olarak kaç pikseldir?",
+    "answer": 1920,
+    "unit": "piksel",
+    "note": "1920x1080 çözünürlükteki bir Full HD ekranda toplam 2 milyondan fazla minik piksel aynı anda yanar."
+  },
+  {
+    "id": "num-245",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir müzik veya veri CD'sinin (Compact Disc) fiziksel çapı kaç milimetredir?",
+    "answer": 120,
+    "unit": "mm",
+    "note": "120 mm çapındaki CD boyutu, Beethoven'ın 9. Senfonisi'nin tamamını tek bir diske sığdırabilmek için seçilmiştir."
+  },
+  {
+    "id": "num-246",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir bilgisayar klavyesinin en üst satırında F1'den başlayarak toplam kaç adet fonksiyon (F) tuşu yer alır?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "F1'den F12'ye kadar uzanan bu 12 tuş, yardım açmaktan sayfayı yenilemeye kadar hızlı kısayollar sunar."
+  },
+  {
+    "id": "num-247",
+    "category": "Bilim & Teknoloji",
+    "question": "Kimyasal formülü H₂O olan tek bir su molekülünde toplam kaç adet atom bulunur?",
+    "answer": 3,
+    "unit": "atom",
+    "note": "İki hidrojen ve bir oksijen atomunun birleşimi olan bu 3 atomluk molekül, dünyadaki tüm yaşamın kaynağıdır."
+  },
+  {
+    "id": "num-248",
+    "category": "Bilim & Teknoloji",
+    "question": "Nefes almamızı sağlayan oksijen elementinin atom çekirdeğinde kaç adet proton bulunur?",
+    "answer": 8,
+    "unit": "adet",
+    "note": "Periyodik tabloda 8 atom numarasına sahip oksijen, Dünya atmosferinin yaklaşık beşte birini oluşturur."
+  },
+  {
+    "id": "num-249",
+    "category": "Bilim & Teknoloji",
+    "question": "Çöl fırtınalarına dayanıklı develerin her bir gözünde kumu engellemek için toplam kaç adet göz kapağı bulunur?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Develer, yarı saydam olan üçüncü göz kapaklarını bir dalgıç gözlüğü gibi kapatıp kum fırtınasında önlerini görebilir."
+  },
+  {
+    "id": "num-250",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir USB 2.0 (Type-A) kablo ucunun içinde güç ve veri aktarımı sağlayan kaç adet metal temas pini bulunur?",
+    "answer": 4,
+    "unit": "pin",
+    "note": "Sadece 4 küçük metal pin üzerinden hem cihazlar şarj olur hem de saniyede milyonlarca bit veri akar."
+  },
+  {
+    "id": "num-251",
+    "category": "Spor",
+    "question": "Klasik siyah-beyaz desenli (Telstar tasarımı) bir futbol topu toplam kaç adet beşgen ve altıgen panelden oluşur?",
+    "answer": 32,
+    "unit": "adet",
+    "note": "12 siyah beşgen ve 20 beyaz altıgenin dikilmesiyle oluşan 32 panelli tasarım, 1970 Dünya Kupası'nda ikona dönüştü."
+  },
+  {
+    "id": "num-252",
+    "category": "Spor",
+    "question": "NBA tarihinde bir maçta tek başına 100 sayı atarak kırılması güç bir rekor kıran Wilt Chamberlain bunu hangi yılda başarmıştır?",
+    "answer": 1962,
+    "unit": "yıl",
+    "note": "2 Mart 1962'de oynanan o tarihi maç televizyondan canlı yayınlanmadığı için günümüze sadece radyo kaydı ulaşmıştır."
+  },
+  {
+    "id": "num-253",
+    "category": "Spor",
+    "question": "Hem NBA hem de FIBA basketbol kurallarında bir takımın hücum etmek için sahip olduğu şut saati süresi kaç saniyedir?",
+    "answer": 24,
+    "unit": "saniye",
+    "note": "24 saniyelik şut saati kuralı, basketbolu zaman geçirme oyunundan çıkarıp yüksek tempolu bir şova dönüştürmüştür."
+  },
+  {
+    "id": "num-254",
+    "category": "Spor",
+    "question": "NBA basketbol liginde her bir takım normal sezonda toplam kaç maç oynar?",
+    "answer": 82,
+    "unit": "maç",
+    "note": "Her takımın 41 iç saha ve 41 deplasman olmak üzere 82 maç oynadığı maraton yaklaşık altı ay sürer."
+  },
+  {
+    "id": "num-255",
+    "category": "Spor",
+    "question": "2014 FIFA Dünya Kupası'nda Almanya'nın ev sahibi Brezilya'yı 7-1 yendiği unutulmaz yarı final maçında toplam kaç gol atılmıştır?",
+    "answer": 8,
+    "unit": "gol",
+    "note": "Almanya'nın ilk 29 dakikada 5 gol bulduğu bu 8 gollü maç, futbol tarihinin en büyük şoklarından biri olarak kayda geçti."
+  },
+  {
+    "id": "num-256",
+    "category": "Spor",
+    "question": "Basketbol efsanesi Michael Jordan, Chicago Bulls formasıyla kariyeri boyunca toplam kaç adet NBA şampiyonluğu kazanmıştır?",
+    "answer": 6,
+    "unit": "adet",
+    "note": "Michael Jordan çıktığı 6 NBA finalinin tamamını kazanmış ve hepsinde Finallerin En Değerli Oyuncusu seçilmiştir."
+  },
+  {
+    "id": "num-257",
+    "category": "Spor",
+    "question": "Voleybolda standart bir seti (karar seti hariç) kazanmak için en az 2 sayı farkla ulaşılması gereken sayı kaçtır?",
+    "answer": 25,
+    "unit": "sayı",
+    "note": "Skor 24-24 olduğunda oyun uzar ve iki sayı farkı ilk yakalayan takım o seti hanesine yazdırır."
+  },
+  {
+    "id": "num-258",
+    "category": "Spor",
+    "question": "Voleybolda 2-2'lik eşitlik durumunda oynanan beşinci karar seti (tie-break) en az 2 sayı farkla kaç sayıda biter?",
+    "answer": 15,
+    "unit": "sayı",
+    "note": "Nefeslerin tutulduğu 15 sayılık karar setinde takımlar 8. sayıda saha değiştirir."
+  },
+  {
+    "id": "num-259",
+    "category": "Spor",
+    "question": "Profesyonel teniste bir takvim yılı içinde düzenlenen büyük Grand Slam turnuvalarının sayısı kaç adettir?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Avustralya Açık, Fransa Açık, Wimbledon ve ABD Açık tenis dünyasının en prestijli 4 durağıdır."
+  },
+  {
+    "id": "num-260",
+    "category": "Spor",
+    "question": "2010 Wimbledon'da John Isner ile Nicolas Mahut arasında oynanan tarihin en uzun resmi tenis maçı toplam kaç gün sürmüştür?",
+    "answer": 3,
+    "unit": "gün",
+    "note": "Toplam 11 saat 5 dakika süren bu inanılmaz maç, karanlık çökünce iki kez ertelendiği için 3 güne yayılmıştır."
+  },
+  {
+    "id": "num-261",
+    "category": "Spor",
+    "question": "Modern Formula 1 puanlama sisteminde bir Grand Prix yarışını birinci sırada bitiren pilota kaç puan verilir?",
+    "answer": 25,
+    "unit": "puan",
+    "note": "Birinci olan pilot 25 puan alırken ikinci 18, üçüncü ise 15 puanla podyumdan ayrılır."
+  },
+  {
+    "id": "num-262",
+    "category": "Spor",
+    "question": "Formula 1 efsanesi Michael Schumacher kariyeri boyunca toplam kaç adet Dünya Şampiyonluğu kazanmıştır?",
+    "answer": 7,
+    "unit": "adet",
+    "note": "Schumacher ilk iki şampiyonluğunu Benetton ile, sonraki 5 şampiyonluğunu ise üst üste Ferrari ile kazanmıştır."
+  },
+  {
+    "id": "num-263",
+    "category": "Spor",
+    "question": "ABD'li yüzücü Michael Phelps, Olimpiyat Oyunları kariyeri boyunca toplam kaç adet altın madalya kazanmıştır?",
+    "answer": 23,
+    "unit": "adet",
+    "note": "23 Olimpiyat altınıyla Michael Phelps, tek başına pek çok ülkenin tüm Olimpiyat tarihindeki altın sayısını geride bırakmıştır."
+  },
+  {
+    "id": "num-264",
+    "category": "Spor",
+    "question": "Dünyanın en hızlı insanı unvanlı Jamaikalı sprinter Usain Bolt, Olimpiyat Oyunları'nda toplam kaç adet altın madalya kazanmıştır?",
+    "answer": 8,
+    "unit": "adet",
+    "note": "2008, 2012 ve 2016 Olimpiyatları'nda fırtına gibi esen Usain Bolt, 8 altın madalyayla pistlere veda etti."
+  },
+  {
+    "id": "num-265",
+    "category": "Spor",
+    "question": "'Cep Herkülü' lakaplı efsane haltercimiz Naim Süleymanoğlu kaç farklı Olimpiyat Oyunları'nda altın madalya kazanmıştır?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Naim Süleymanoğlu 1988 Seul, 1992 Barselona ve 1996 Atlanta'da üst üste 3 kez Olimpiyat şampiyonu olarak tarihe geçti."
+  },
+  {
+    "id": "num-266",
+    "category": "Spor",
+    "question": "2002 FIFA Dünya Kupası'nda Hakan Şükür'ün Güney Kore'ye attığı en erken gol, FIFA resmi kayıtlarına göre maçın kaçıncı saniyesinde atılmıştır?",
+    "answer": 11,
+    "unit": "saniye",
+    "note": "Santra düdüğüyle birlikte baskı yapan milliler, sadece 11. saniyede topu ağlara göndererek Dünya Kupası rekoru kırdı."
+  },
+  {
+    "id": "num-267",
+    "category": "Spor",
+    "question": "Brezilyalı futbol efsanesi Pele, oyuncu olarak kariyerinde toplam kaç adet FIFA Dünya Kupası kazanmıştır?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "1958, 1962 ve 1970 kupalarını kaldıran Pele, 3 Dünya Kupası kazanan tarihteki tek futbolcudur."
+  },
+  {
+    "id": "num-268",
+    "category": "Spor",
+    "question": "Futbolda sarı ve kırmızı kart uygulaması ilk kez hangi yılda düzenlenen FIFA Dünya Kupası'nda kullanılmıştır?",
+    "answer": 1970,
+    "unit": "yıl",
+    "note": "Hakem Ken Aston, dil engelini aşmak için trafik ışıklarından esinlenerek sarı ve kırmızı kart fikrini 1970'te sahaya taşıdı."
+  },
+  {
+    "id": "num-269",
+    "category": "Spor",
+    "question": "Futbolda eleme usulü bir maçın normal süresi berabere biterse oynanan uzatma devreleri toplam kaç dakika sürer?",
+    "answer": 30,
+    "unit": "dakika",
+    "note": "15'er dakikalık iki devre halinde toplam 30 dakika süren uzatmalarda da eşitlik bozulmazsa penaltılara geçilir."
+  },
+  {
+    "id": "num-270",
+    "category": "Spor",
+    "question": "Standart bir dart tahtası, etrafında 1'den başlayarak numaralandırılmış toplam kaç adet dilime bölünmüştür?",
+    "answer": 20,
+    "unit": "adet",
+    "note": "Tahtadaki 20 dilim, yüksek puanların yanına küçük sayılar gelecek şekilde özellikle karışık sıralanmıştır."
+  },
+  {
+    "id": "num-271",
+    "category": "Spor",
+    "question": "Dart oyununda tek bir ok atışıyla alınabilecek en yüksek puan kaçtır?",
+    "answer": 60,
+    "unit": "puan",
+    "note": "Tam ortadaki hedef 50 puan verirken, 20 diliminin ince üçlü halkasını vurmak tam 60 puan kazandırır."
+  },
+  {
+    "id": "num-272",
+    "category": "Spor",
+    "question": "Snooker (İngiliz bilardosu) oyununda bir oyuncunun tek bir seride (maximum break) ulaşabileceği en yüksek puan kaçtır?",
+    "answer": 147,
+    "unit": "puan",
+    "note": "15 kırmızı topun her birinin ardından siyah topu sokup renkli topları temizlemek, efsanevi 147 puanlık seriyi getirir."
+  },
+  {
+    "id": "num-273",
+    "category": "Spor",
+    "question": "Tarihi Kırkpınar Yağlı Güreşleri'nde bir başpehlivanın altın kemerin ebedi sahibi olabilmesi için üst üste kaç yıl şampiyon olması gerekir?",
+    "answer": 3,
+    "unit": "yıl",
+    "note": "Üst üste 3 yıl başpehlivan olmayı başaran güreşçi, som altından yapılan kemeri ömür boyu evine götürür."
+  },
+  {
+    "id": "num-274",
+    "category": "Spor",
+    "question": "Beyzbol oyununda standart bir karşılaşma (uzatmalar hariç) toplam kaç devreden (inning) oluşur?",
+    "answer": 9,
+    "unit": "devre",
+    "note": "Her devrede iki takım da birer kez vurucu ve birer kez savunmacı olarak sahaya çıkar."
+  },
+  {
+    "id": "num-275",
+    "category": "Spor",
+    "question": "Amerikan futbolunda topu rakibin sayı bölgesine taşıyarak yapılan bir 'touchdown' (ekstra vuruş hariç) kaç puan kazandırır?",
+    "answer": 6,
+    "unit": "puan",
+    "note": "6 puanlık touchdown'ın ardından takımlar isterlerse 1 veya 2 puanlık ekstra sayı denemesi yapabilir."
+  },
+  {
+    "id": "num-276",
+    "category": "Spor",
+    "question": "Buz hokeyinde bir takım normal şartlarda kaleci dahil buz üzerinde aynı anda kaç kişiyle oynar?",
+    "answer": 6,
+    "unit": "kişi",
+    "note": "1 kaleci ve 5 saha oyuncusundan oluşan 6 kişilik takımlar, oyun durmadan sürekli oyuncu değiştirebilir."
+  },
+  {
+    "id": "num-277",
+    "category": "Spor",
+    "question": "Standart bir buz hokeyi maçı uzatmalar hariç toplam kaç dakika sürer?",
+    "answer": 60,
+    "unit": "dakika",
+    "note": "20'şer dakikalık 3 periyot halinde oynanan 60 dakikalık maçta oyun her durduğunda kronometre de durdurulur."
+  },
+  {
+    "id": "num-278",
+    "category": "Spor",
+    "question": "Atletizmde 'dekatlon' yarışmasına katılan sporcular iki gün içinde toplam kaç farklı branşta yarışır?",
+    "answer": 10,
+    "unit": "branş",
+    "note": "Koşu, atlama ve atma dallarından oluşan 10 farklı branşı tamamlayan sporculara 'dünyanın en komple atleti' gözüyle bakılır."
+  },
+  {
+    "id": "num-279",
+    "category": "Spor",
+    "question": "Modern Yaz Olimpiyat Oyunları normal şartlarda kaç yılda bir düzenlenir?",
+    "answer": 4,
+    "unit": "yıl",
+    "note": "Antik Yunan'daki 'Olimpiyat' adı verilen dört yıllık döngü geleneği modern oyunlarda da sürdürülmüştür."
+  },
+  {
+    "id": "num-280",
+    "category": "Spor",
+    "question": "Türkiye A Milli Kadın Voleybol Takımı (Filenin Sultanları), tarihinde ilk kez Avrupa Şampiyonu olduğu turnuvayı hangi yılda kazanmıştır?",
+    "answer": 2023,
+    "unit": "yıl",
+    "note": "Brüksel'de Sırbistan'ı 3-2 yenerek 2023'te Avrupa şampiyonu olan millilerimiz tüm ülkeyi sokağa dökmüştü."
+  },
+  {
+    "id": "num-281",
+    "category": "Spor",
+    "question": "Fenerbahçe Erkek Basketbol Takımı, Türkiye'ye ilk EuroLeague şampiyonluğunu hangi yılda getirmiştir?",
+    "answer": 2017,
+    "unit": "yıl",
+    "note": "İstanbul'da düzenlenen 2017 Final Four'da Olympiakos'u yenen Fenerbahçe, kupayı Türkiye'ye getiren ilk takım oldu."
+  },
+  {
+    "id": "num-282",
+    "category": "Spor",
+    "question": "Badminton oyununda bir seti kazanmak için en az 2 sayı farkla ulaşılması gereken standart puan kaçtır?",
+    "answer": 21,
+    "unit": "sayı",
+    "note": "Saat hızı 400 km'yi aşabilen tüy topuyla oynanan badmintonda setler 21 sayıda tamamlanır."
+  },
+  {
+    "id": "num-283",
+    "category": "Spor",
+    "question": "Standart bir beyzbol karşılaşmasında savunma yapan takımın sahada toplam kaç kişi bulundurduğu bilinir?",
+    "answer": 9,
+    "unit": "kişi",
+    "note": "Atıcı, yakalayıcı ve yedi saha oyuncusu olmak üzere 9 kişi topu yakalamak için tüm elmas sahaya yayılır."
+  },
+  {
+    "id": "num-284",
+    "category": "Kültür & Sanat",
+    "question": "Türk sinemasının efsanevi komedisi 'Hababam Sınıfı'nın ilk filmi hangi yılda vizyona girmiştir?",
+    "answer": 1975,
+    "unit": "yıl",
+    "note": "Rıfat Ilgaz'ın eserinden Ertem Eğilmez'in 1975'te sinemaya uyarladığı film, yarım asırdır hâlâ aynı kahkahayla izlenir."
+  },
+  {
+    "id": "num-285",
+    "category": "Kültür & Sanat",
+    "question": "Cem Yılmaz'ın kült bilim kurgu komedisi 'G.O.R.A.' filmi sinemalarda hangi yılda gösterime girmiştir?",
+    "answer": 2004,
+    "unit": "yıl",
+    "note": "2004 yılında vizyona giren G.O.R.A., replikleri günlük dile yerleşen en sevilen Türk komedilerinden biri oldu."
+  },
+  {
+    "id": "num-286",
+    "category": "Kültür & Sanat",
+    "question": "Barış Manço'nun efsanevi televizyon programı '7'den 77'ye' TRT ekranlarında ilk kez hangi yılda yayınlanmaya başlamıştır?",
+    "answer": 1988,
+    "unit": "yıl",
+    "note": "1988'de başlayan program, 10 yılı aşkın süre boyunca Türkiye'ye hem dünyayı gezdirdi hem de 'Adam Olacak Çocuk'u sevdirdi."
+  },
+  {
+    "id": "num-287",
+    "category": "Kültür & Sanat",
+    "question": "Tüm dünyanın severek izlediği efsanevi komedi dizisi 'Friends' toplam kaç sezon yayınlanmıştır?",
+    "answer": 10,
+    "unit": "sezon",
+    "note": "1994'ten 2004'e kadar tam 10 sezon süren dizinin final bölümünü ABD'de 52 milyondan fazla kişi aynı anda izledi."
+  },
+  {
+    "id": "num-288",
+    "category": "Kültür & Sanat",
+    "question": "Fantastik dizi 'Game of Thrones' televizyon ekranlarında toplam kaç sezon sürmüştür?",
+    "answer": 8,
+    "unit": "sezon",
+    "note": "Demir Taht mücadelesi 2011'den 2019'a kadar 8 sezon ve 73 bölüm boyunca tüm dünyayı ekran başına kilitledi."
+  },
+  {
+    "id": "num-289",
+    "category": "Kültür & Sanat",
+    "question": "Walter White'ın dönüşümünü anlatan kült dizi 'Breaking Bad' toplam kaç sezon yayınlanmıştır?",
+    "answer": 5,
+    "unit": "sezon",
+    "note": "Toplam 5 sezon ve 62 bölüm süren dizi, periyodik tablodaki 62. element olan Samaryum'a bile hayran teorileriyle bağlanmıştır."
+  },
+  {
+    "id": "num-290",
+    "category": "Kültür & Sanat",
+    "question": "7 kitaplık Harry Potter ana roman serisinin sinema uyarlaması toplam kaç filmden oluşur?",
+    "answer": 8,
+    "unit": "film",
+    "note": "Serinin son kitabı 'Ölüm Yadigarları' iki bölüm halinde çekildiği için sinema serisi 8 filme tamamlanmıştır."
+  },
+  {
+    "id": "num-291",
+    "category": "Kültür & Sanat",
+    "question": "Tamamen bilgisayar animasyonuyla yapılan tarihin ilk uzun metrajlı filmi 'Oyuncak Hikayesi' (Toy Story) hangi yılda vizyona girmiştir?",
+    "answer": 1995,
+    "unit": "yıl",
+    "note": "1995'te çıkan Oyuncak Hikayesi, Pixar'ı dünya devine dönüştürürken animasyon sinemasında yeni bir çağ açtı."
+  },
+  {
+    "id": "num-292",
+    "category": "Kültür & Sanat",
+    "question": "'Titanik', 'Ben-Hur' ve 'Yüzüklerin Efendisi: Kralın Dönüşü' filmleri en çok Oscar kazanma rekorunu kaç adet Oscar ödülüyle paylaşır?",
+    "answer": 11,
+    "unit": "adet",
+    "note": "Üç film de 11'er Oscar kazanırken, 'Kralın Dönüşü' aday olduğu 11 dalın tamamını kazanarak firesiz bir rekor kırdı."
+  },
+  {
+    "id": "num-293",
+    "category": "Kültür & Sanat",
+    "question": "Walt Disney'in ilk uzun metrajlı animasyon filmi 'Pamuk Prenses ve Yedi Cüceler' hangi yılda vizyona girmiştir?",
+    "answer": 1937,
+    "unit": "yıl",
+    "note": "1937'de vizyona giren film için Disney'e normal boyutta 1 ve cüceleri temsilen 7 minik özel Oscar heykelciği verilmiştir."
+  },
+  {
+    "id": "num-294",
+    "category": "Kültür & Sanat",
+    "question": "Bilim kurgu efsanesi 'Star Wars' (Yıldız Savaşları) serisinin ilk filmi sinemalarda hangi yılda gösterime girmiştir?",
+    "answer": 1977,
+    "unit": "yıl",
+    "note": "1977'de vizyona girdiğinde gişede tutmayacağı düşünülen Star Wars, sinema tarihinin en büyük fenomenine dönüştü."
+  },
+  {
+    "id": "num-295",
+    "category": "Kültür & Sanat",
+    "question": "Peter Jackson'ın yönettiği 'Yüzüklerin Efendisi: Yüzük Kardeşliği' filmi hangi yılda vizyona girmiştir?",
+    "answer": 2001,
+    "unit": "yıl",
+    "note": "Yeni Zelanda'nın eşsiz doğasında çekilen üçlemenin ilk filmi 2001 yılında izleyiciyle buluştu."
+  },
+  {
+    "id": "num-296",
+    "category": "Kültür & Sanat",
+    "question": "Kırmızı hap ve mavi hap sahnesiyle hafızalara kazınan 'Matrix' (The Matrix) filmi hangi yılda vizyona girmiştir?",
+    "answer": 1999,
+    "unit": "yıl",
+    "note": "1999 yılında vizyona giren Matrix, ağır çekim kurşundan kaçma efektiyle aksiyon sinemasını sonsuza dek değiştirdi."
+  },
+  {
+    "id": "num-297",
+    "category": "Kültür & Sanat",
+    "question": "Güney Kore yapımı fenomen dizi 'Squid Game'in birinci sezonunda büyük para ödülü için yarışmaya katılan toplam kaç kişi vardır?",
+    "answer": 456,
+    "unit": "kişi",
+    "note": "001'den 456'ya kadar yeşil eşofman giyen 456 yarışmacı, çocuk oyunlarını ölümcül bir mücadeleye dönüştürür."
+  },
+  {
+    "id": "num-298",
+    "category": "Kültür & Sanat",
+    "question": "'La Casa de Papel' dizisinin ilk soygununda Profesör hariç şehir kod adlarıyla darphaneye giren kaç kişi vardır?",
+    "answer": 8,
+    "unit": "kişi",
+    "note": "Tokyo, Rio, Berlin, Nairobi, Denver, Moskova, Helsinki ve Oslo'dan oluşan 8 kişilik ekip kırmızı tulumlarıyla ikona dönüştü."
+  },
+  {
+    "id": "num-299",
+    "category": "Kültür & Sanat",
+    "question": "Müzik tarihinin en etkili rock gruplarından The Beatles toplam kaç kişiden oluşuyordu?",
+    "answer": 4,
+    "unit": "kişi",
+    "note": "John Lennon, Paul McCartney, George Harrison ve Ringo Starr'dan oluşan 'Muhteşem Dörtlü' Liverpool'dan dünyaya yayıldı."
+  },
+  {
+    "id": "num-300",
+    "category": "Kültür & Sanat",
+    "question": "Michael Jackson'ın tüm zamanların en çok satan albümü unvanını taşıyan 'Thriller' hangi yılda yayınlanmıştır?",
+    "answer": 1982,
+    "unit": "yıl",
+    "note": "1982'de çıkan Thriller, 14 dakikalık zombi temalı klibiyle müzik videosu anlayışını baştan yazdı."
+  },
+  {
+    "id": "num-301",
+    "category": "Kültür & Sanat",
+    "question": "Tarkan'ın dünyaca ünlü 'Şımarık' şarkısının da yer aldığı efsane albümü 'Ölürüm Sana' hangi yılda çıkmıştır?",
+    "answer": 1997,
+    "unit": "yıl",
+    "note": "1997'de yayınlanan albüm milyonlarca satarak Tarkan'ı Avrupa ve Latin Amerika listelerinin zirvesine taşıdı."
+  },
+  {
+    "id": "num-302",
+    "category": "Kültür & Sanat",
+    "question": "Hawaii müziğiyle özdeşleşen küçük telli çalgı ukulelede standart olarak kaç adet tel bulunur?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Sadece 4 naylon tele sahip ukulele, öğrenmesi kolay ve neşeli tınısıyla tüm dünyada çok sevilir."
+  },
+  {
+    "id": "num-303",
+    "category": "Kültür & Sanat",
+    "question": "Türk halk müziğinin temel enstrümanı olan standart bir bağlamada (sazda) toplam kaç adet tel bulunur?",
+    "answer": 7,
+    "unit": "adet",
+    "note": "Alt grupta 3, orta ve üst grupta ikişer tel olmak üzere standart bağlamalar 7 telle çalınır."
+  },
+  {
+    "id": "num-304",
+    "category": "Kültür & Sanat",
+    "question": "Antonio Vivaldi'nin dünyaca ünlü klasik müzik eseri 'Dört Mevsim' toplam kaç adet keman konçertosundan oluşur?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "İlkbahar, Yaz, Sonbahar ve Kış'ı notalarla resmeden 4 konçerto, klasik müziğin en tanınan melodilerindendir."
+  },
+  {
+    "id": "num-305",
+    "category": "Kültür & Sanat",
+    "question": "Leonardo da Vinci'nin ünlü 'Son Akşam Yemeği' tablosunda masanın etrafında toplam kaç kişi resmedilmiştir?",
+    "answer": 13,
+    "unit": "kişi",
+    "note": "Ortada Hz. İsa ve iki yanında üçerli gruplar halinde 12 havarisi olmak üzere tabloda 13 kişi yer alır."
+  },
+  {
+    "id": "num-306",
+    "category": "Kültür & Sanat",
+    "question": "Bugün eserleri milyonlarca dolara satılan ressam Vincent van Gogh, tüm yaşamı boyunca resmen kaç adet tablo satabilmiştir?",
+    "answer": 1,
+    "unit": "adet",
+    "note": "Van Gogh hayattayken yalnızca 'Kırmızı Üzüm Bağı' adlı tek bir tablosunu satabilmiş, asıl ününe ölümünden sonra kavuşmuştur."
+  },
+  {
+    "id": "num-307",
+    "category": "Kültür & Sanat",
+    "question": "Ünlü Doğu edebiyatı klasiği 'Binbir Gece Masalları'nda Şehrazat, hükümdara toplam kaç gece boyunca masal anlatır?",
+    "answer": 1001,
+    "unit": "gece",
+    "note": "Her gece masalın en heyecanlı yerinde susan Şehrazat, merak uyandırarak 1001 gece boyunca hayatta kalmayı başarır."
+  },
+  {
+    "id": "num-308",
+    "category": "Kültür & Sanat",
+    "question": "Jules Verne'in ünlü macera romanında İngiliz beyefendisi Phileas Fogg dünyayı kaç gün içinde dolaşmak üzerine bahse girer?",
+    "answer": 80,
+    "unit": "gün",
+    "note": "Doğuya doğru seyahat edip tarih değiştirme çizgisini aştığı için 1 gün kazanan Fogg, 80 günlük bahsi son anda kazanır."
+  },
+  {
+    "id": "num-309",
+    "category": "Kültür & Sanat",
+    "question": "Sinema klasiği '12 Öfkeli Adam' (12 Angry Men) filminde bir cinayet davasında karar vermek için odaya kapanan kaç kişi vardır?",
+    "answer": 12,
+    "unit": "kişi",
+    "note": "Neredeyse tamamı tek bir sıcak odada geçen filmde 12 jüri üyesinin ikna mücadelesi nefes keser."
+  },
+  {
+    "id": "num-310",
+    "category": "Kültür & Sanat",
+    "question": "Sarı yuvarlak karakteriyle oyun tarihine damga vuran 'Pac-Man' ilk kez hangi yılda piyasaya sürülmüştür?",
+    "answer": 1980,
+    "unit": "yıl",
+    "note": "1980'de Japonya'da çıkan Pac-Man'in şekli, yaratıcısının bir dilimi yenmiş pizzaya bakmasıyla ortaya çıkmıştır."
+  },
+  {
+    "id": "num-311",
+    "category": "Kültür & Sanat",
+    "question": "Düşen blokları hizalayarak oynanan efsanevi bulmaca oyunu 'Tetris' hangi yılda yaratılmıştır?",
+    "answer": 1984,
+    "unit": "yıl",
+    "note": "Sovyet yazılımcı Aleksey Pajitnov'un 1984'te boş zamanında kodladığı Tetris, dünyanın en çok satılan oyunlarından biri oldu."
+  },
+  {
+    "id": "num-312",
+    "category": "Kültür & Sanat",
+    "question": "Küp dünyasıyla milyonları peşinden sürükleyen 'Minecraft' oyununun ilk halka açık sürümü hangi yılda yayınlanmıştır?",
+    "answer": 2009,
+    "unit": "yıl",
+    "note": "2009'da bağımsız bir proje olarak başlayan Minecraft, tüm zamanların en çok satan video oyunu rekorunu kırdı."
+  },
+  {
+    "id": "num-313",
+    "category": "Kültür & Sanat",
+    "question": "Sony'nin ilk 'PlayStation' (PS1) oyun konsolu Japonya'da hangi yılda satışa sunulmuştur?",
+    "answer": 1994,
+    "unit": "yıl",
+    "note": "3 Aralık 1994'te çıkan ilk PlayStation, 100 milyon satış barajını aşan tarihteki ilk ev konsolu oldu."
+  },
+  {
+    "id": "num-314",
+    "category": "Kültür & Sanat",
+    "question": "Popüler video oyunu 'GTA V' (Grand Theft Auto V) hikaye modunda oyuncunun kontrol edebildiği ana karakter sayısı kaç kişidir?",
+    "answer": 3,
+    "unit": "kişi",
+    "note": "Michael, Franklin ve Trevor arasında anında geçiş yapabilme özelliği, GTA V'i seride benzersiz kılmıştır."
+  },
+  {
+    "id": "num-315",
+    "category": "Kültür & Sanat",
+    "question": "'The Simpsons' çizgi dizisindeki karakterlerin (bir istisna hariç) her bir elinde toplam kaç adet parmak çizilmiştir?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Çizim süresini ve maliyetini azaltmak için çoğu çizgi film gibi Simpsonlar'ın karakterleri de 4 parmaklıdır."
+  },
+  {
+    "id": "num-316",
+    "category": "Kültür & Sanat",
+    "question": "Nintendo'nun ikonik karakteri Mario'nun 'Jumpman' adıyla ilk kez göründüğü 'Donkey Kong' oyunu hangi yılda çıkmıştır?",
+    "answer": 1981,
+    "unit": "yıl",
+    "note": "1981'de bir marangoz olarak oyun dünyasına adım atan Mario, birkaç yıl sonra tesisatçı olarak ün kazandı."
+  },
+  {
+    "id": "num-317",
+    "category": "Kültür & Sanat",
+    "question": "Klasik 'Şirinler' (The Smurfs) çizgi filminin orijinal köyünde toplam kaç adet Şirin yaşadığı kabul edilir?",
+    "answer": 100,
+    "unit": "adet",
+    "note": "Şirin Baba'nın liderliğindeki mantar evli köyde herkesin mesleğine göre adlandırıldığı tam 100 Şirin bulunur."
+  },
+  {
+    "id": "num-318",
+    "category": "Genel Kültür",
+    "question": "Standart bir 6 yüzlü oyun zarında birbirine tam karşılıklı bakan iki yüzdeki noktaların toplamı her zaman kaç adettir?",
+    "answer": 7,
+    "unit": "adet",
+    "note": "Standart zarlarda 1'in karşısında 6, 2'nin karşısında 5 ve 3'ün karşısında 4 yer aldığı için toplam daima 7'dir."
+  },
+  {
+    "id": "num-319",
+    "category": "Genel Kültür",
+    "question": "Klasik Monopoly oyun tahtasında dört köşe karesi dahil toplam kaç adet kare bulunur?",
+    "answer": 40,
+    "unit": "adet",
+    "note": "Başlangıç noktasından başlayıp kodesi ve mülkleri dolaşan Monopoly parkuru tam 40 kareden oluşur."
+  },
+  {
+    "id": "num-320",
+    "category": "Genel Kültür",
+    "question": "Klasik Jenga kulesi oyuna başlarken toplam kaç adet ahşap bloktan oluşur?",
+    "answer": 54,
+    "unit": "adet",
+    "note": "Her katta 3 blok bulunan 18 katlı Jenga kulesi, 54 blokla kurulup heyecanla yükseltilir."
+  },
+  {
+    "id": "num-321",
+    "category": "Genel Kültür",
+    "question": "Popüler aile kart oyunu UNO'nun standart bir destesinde toplam kaç adet kart bulunur?",
+    "answer": 108,
+    "unit": "adet",
+    "note": "Dört renkli sayı kartları ve '+4 kart çek' gibi arkadaşlık bozan özel kartlarla UNO destesi tam 108 karttır."
+  },
+  {
+    "id": "num-322",
+    "category": "Genel Kültür",
+    "question": "Klasik bir Avrupa rulet çarkında yeşil 0 dahil toplam kaç adet sayı bölmesi vardır?",
+    "answer": 37,
+    "unit": "adet",
+    "note": "0'dan 36'ya kadar 37 bölmenin bulunduğu çarktaki tüm sayıların toplamı ilginç şekilde 666'ya eşittir."
+  },
+  {
+    "id": "num-323",
+    "category": "Genel Kültür",
+    "question": "Standart bir Scrabble kelime oyunu tahtası 15x15 düzeninde toplam kaç adet kareden oluşur?",
+    "answer": 225,
+    "unit": "adet",
+    "note": "225 karelik Scrabble tahtasında kelimeleri üç katı puanlı köşe karelere denk getirmek oyunun kaderini değiştirir."
+  },
+  {
+    "id": "num-324",
+    "category": "Genel Kültür",
+    "question": "Geleneksel bir tavla tahtasında pulların dizildiği üçgen hanelerin (kapıların) toplam sayısı kaç adettir?",
+    "answer": 24,
+    "unit": "adet",
+    "note": "Dört ayrı bölgede 6'şar üçgenden oluşan 24 hane, günün 24 saatini simgelediği şeklinde de yorumlanır."
+  },
+  {
+    "id": "num-325",
+    "category": "Genel Kültür",
+    "question": "En klasik 2x4 dikdörtgen LEGO tuğlasının üst yüzeyinde kaç adet yuvarlak çıkıntı bulunur?",
+    "answer": 8,
+    "unit": "adet",
+    "note": "Üstünde 8 çıkıntı bulunan bu klasik 2x4 LEGO tuğlasından sadece 6 tanesi 915 milyondan fazla farklı şekilde birleştirilebilir."
+  },
+  {
+    "id": "num-326",
+    "category": "Genel Kültür",
+    "question": "Standart bir telefon arama tuş takımında (0-9 rakamları, yıldız ve kare dahil) toplam kaç adet tuş vardır?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "1960'larda tuşlu telefonlarla hayatımıza giren 12 tuşluk düzen, akıllı telefon ekranlarında hâlâ aynı şekilde yaşar."
+  },
+  {
+    "id": "num-327",
+    "category": "Genel Kültür",
+    "question": "Standart bir karayolu trafik ışığında toplam kaç farklı renk lamba yer alır?",
+    "answer": 3,
+    "unit": "adet",
+    "note": "Kırmızı, sarı ve yeşil renkli 3 lambalık sistem, demiryollarındaki eski sinyalizasyon geleneğinden uyarlanmıştır."
+  },
+  {
+    "id": "num-328",
+    "category": "Genel Kültür",
+    "question": "Dünyanın neredeyse her yerinde kullanılan kırmızı 'DUR' (STOP) trafik levhasının toplam kaç kenarı vardır?",
+    "answer": 8,
+    "unit": "kenar",
+    "note": "Sekizgen şekli özellikle seçilmiştir ki sürücüler levhayı karla kaplıyken veya arkadan baktıklarında bile hemen tanıyabilsin."
+  },
+  {
+    "id": "num-329",
+    "category": "Genel Kültür",
+    "question": "Ofislerde ve yazıcılarda kullanılan standart bir A4 kağıdının kısa kenarı tam olarak kaç milimetredir?",
+    "answer": 210,
+    "unit": "mm",
+    "note": "210 x 297 mm ölçüsündeki A4 kağıdı, ortadan ikiye katlandığında en-boy oranını koruyan zekice bir matematikle tasarlanmıştır."
+  },
+  {
+    "id": "num-330",
+    "category": "Genel Kültür",
+    "question": "Standart bir A4 kağıdının uzun kenarı tam olarak kaç milimetredir?",
+    "answer": 297,
+    "unit": "mm",
+    "note": "297 milimetre uzunluğundaki A4 formatı, Kuzey Amerika hariç neredeyse tüm dünyada standart yazı kağıdıdır."
+  },
+  {
+    "id": "num-331",
+    "category": "Genel Kültür",
+    "question": "Masadan yuvarlanıp düşmemesi için altıgen tasarlanan standart bir kurşun kalemin dış gövdesinde kaç adet düz yüz vardır?",
+    "answer": 6,
+    "unit": "yüz",
+    "note": "Altıgen kesit hem kalemin masada sabit durmasını sağlar hem de ahşaptan en az fireyle kalem üretilmesine olanak tanır."
+  },
+  {
+    "id": "num-332",
+    "category": "Genel Kültür",
+    "question": "Klasik bir metal gazoz veya soda şişesi kapağının kenarındaki tırtıklı kıvrımların standart sayısı kaç adettir?",
+    "answer": 21,
+    "unit": "adet",
+    "note": "1892'de patenti alınan taç kapaklarda 21 tırtık, şişeyi hem hava almadan kapatmak hem de açacakla kolay açmak için ideal sayıdır."
+  },
+  {
+    "id": "num-333",
+    "category": "Genel Kültür",
+    "question": "Standart bir Visa veya Mastercard banka/kredi kartının ön yüzündeki kart numarası toplam kaç haneden oluşur?",
+    "answer": 16,
+    "unit": "hane",
+    "note": "Dörderli 4 grup halinde yazılan 16 haneli numaranın son rakamı, yazım hatalarını yakalayan özel bir matematik formülüyle hesaplanır."
+  },
+  {
+    "id": "num-334",
+    "category": "Genel Kültür",
+    "question": "Türkiye Cumhuriyeti Kimlik Numarası toplam kaç rakamdan oluşmaktadır?",
+    "answer": 11,
+    "unit": "rakam",
+    "note": "11 rakamdan oluşan T.C. Kimlik Numarası'nın son rakamı her zaman çift bir sayıdır."
+  },
+  {
+    "id": "num-335",
+    "category": "Genel Kültür",
+    "question": "Türkiye'deki bir banka hesabının IBAN numarası başındaki 'TR' harfleri dahil toplam kaç karakterden oluşur?",
+    "answer": 26,
+    "unit": "karakter",
+    "note": "Ülke kodu TR ve ardından gelen 24 rakamla birlikte Türkiye'deki her IBAN tam 26 karakter uzunluğundadır."
+  },
+  {
+    "id": "num-336",
+    "category": "Genel Kültür",
+    "question": "Market ürünlerinin çoğunun arkasında bulunan standart Avrupa barkodunun (EAN) altında toplam kaç rakam yazar?",
+    "answer": 13,
+    "unit": "rakam",
+    "note": "13 rakamlı bu barkodların Türkiye'de üretilen ürünlerdeki ilk üç hanesi 868 veya 869 ile başlar."
+  },
+  {
+    "id": "num-337",
+    "category": "Genel Kültür",
+    "question": "Türkiye'de 1 Türk Lirası tam olarak kaç kuruşa eşittir?",
+    "answer": 100,
+    "unit": "kuruş",
+    "note": "100 kuruşluk ondalık para sistemi, günlük alışverişte hesaplamayı kolaylaştırmak için dünyanın çoğunda benimsenmiştir."
+  },
+  {
+    "id": "num-338",
+    "category": "Genel Kültür",
+    "question": "Marketlerde satılan klasik büyük boy bir karton yumurta viyolünde standart olarak kaç adet yumurta bulunur?",
+    "answer": 30,
+    "unit": "adet",
+    "note": "5 sıra ve 6 sütun düzeninde dizilen 30 yumurtalık viyol, mutfakların en klasik toptan alışveriş ölçüsüdür."
+  },
+  {
+    "id": "num-339",
+    "category": "Genel Kültür",
+    "question": "Altının saflığını gösteren ayar sisteminde yüzde 100 saf (has) altın kaç ayardır?",
+    "answer": 24,
+    "unit": "ayar",
+    "note": "24 ayar saf altın çok yumuşak olduğu için günlük takılarda dayanıklılık adına genellikle 14, 18 veya 22 ayar tercih edilir."
+  },
+  {
+    "id": "num-340",
+    "category": "Genel Kültür",
+    "question": "Türkiye'de düğünlerin vazgeçilmezi olan Darphane basımı standart bir çeyrek altın kaç ayar altından üretilir?",
+    "answer": 22,
+    "unit": "ayar",
+    "note": "Çeyrek, yarım ve tam ziynet altınlarının tamamı 22 ayar altından basılır."
+  },
+  {
+    "id": "num-341",
+    "category": "Genel Kültür",
+    "question": "Türk mutfağındaki klasik yemek ve tatlı tariflerinde 1 standart su bardağı kaç mililitre (ml) olarak kabul edilir?",
+    "answer": 200,
+    "unit": "ml",
+    "note": "Tariflerde 'bir su bardağı süt' dendiğinde mutfaktaki standart ölçü tam olarak 200 mililitredir."
+  },
+  {
+    "id": "num-342",
+    "category": "Genel Kültür",
+    "question": "Uluslararası mutfak ölçülerinde 1 standart yemek kaşığı kaç mililitreye (ml) eşittir?",
+    "answer": 15,
+    "unit": "ml",
+    "note": "1 yemek kaşığı 15 ml'ye, yani tam 3 adet 5 mililitrelik çay/tatlı kaşığı ölçüsüne eşittir."
+  },
+  {
+    "id": "num-343",
+    "category": "Genel Kültür",
+    "question": "Guinness Rekorlar Kitabı'na göre tıp tarihinde kayıtlara geçmiş en uzun insan olan Robert Wadlow'un boyu kaç santimetredir?",
+    "answer": 272,
+    "unit": "cm",
+    "note": "1918 doğumlu Robert Wadlow, 272 cm boyu ve 75 numara ayakkabılarıyla hâlâ kırılamamış bir rekorun sahibidir."
+  },
+  {
+    "id": "num-344",
+    "category": "Genel Kültür",
+    "question": "Dünyanın en ilginç rekorlarını derleyen Guinness Rekorlar Kitabı ilk kez hangi yılda basılmıştır?",
+    "answer": 1955,
+    "unit": "yıl",
+    "note": "1955 yılında pub'lardaki iddialı sohbet tartışmalarını çözmek için basılan kitap, kısa sürede dünyanın en çok satan serilerinden oldu."
+  },
+  {
+    "id": "num-345",
+    "category": "Genel Kültür",
+    "question": "Standart bir analog saatte akrep ile yelkovan 12 saatlik bir sürede (başlangıç anı hariç) toplam kaç kez üst üste gelir?",
+    "answer": 11,
+    "unit": "kez",
+    "note": "11:00 ile 13:00 arasında yalnızca saat 12:00'de buluştukları için akrep ve yelkovan 12 saatte 12 değil, 11 kez çakışır."
+  },
+  {
+    "id": "num-346",
+    "category": "Genel Kültür",
+    "question": "Bir takvim yılında toplam kaç tam hafta vardır?",
+    "answer": 52,
+    "unit": "hafta",
+    "note": "52 hafta tam 364 gün ettiğinden, standart bir yıl 52 hafta artı 1 günden oluşur."
+  },
+  {
+    "id": "num-347",
+    "category": "Genel Kültür",
+    "question": "Miladi takvimde bir yıl içinde tam olarak 30 gün çeken toplam kaç ay vardır?",
+    "answer": 4,
+    "unit": "ay",
+    "note": "Nisan, Haziran, Eylül ve Kasım ayları tam 30 gün çekerken Şubat hariç diğer 7 ay 31 gün sürer."
+  },
+  {
+    "id": "num-348",
+    "category": "Genel Kültür",
+    "question": "Uluslararası Mors alfabesinde acil yardım çağrısı olan 'SOS' sinyali toplam kaç nokta ve çizgi işaretinden oluşur?",
+    "answer": 9,
+    "unit": "işaret",
+    "note": "Üç nokta, üç çizgi ve üç nokta dizilimiyle toplam 9 işaretten oluşan SOS, kolay hatırlansın diye seçilmiştir."
+  },
+  {
+    "id": "num-349",
+    "category": "Genel Kültür",
+    "question": "Standart bir Türkçe Q klavyede en üst harf sırasında (Q'dan Ü'ye kadar) toplam kaç adet harf tuşu bulunur?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "İngilizce Q klavyede 10 harf bulunan üst sıraya Türkçe Ğ ve Ü harfleri eklenince toplam 12 harf tuşu olur."
+  },
+  {
+    "id": "num-350",
+    "category": "Genel Kültür",
+    "question": "52 kartlık standart iskambil destesiyle 4 kişi arasında oynanan briç oyununda her oyuncuya başlangıçta kaç adet kart dağıtılır?",
+    "answer": 13,
+    "unit": "kart",
+    "note": "Destenin tamamı dört oyuncuya eşit olarak dağıtıldığı için herkes elinde 13 kartla oyuna başlar."
   }
 ]
