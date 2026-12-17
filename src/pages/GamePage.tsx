@@ -1,8 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { GameScreen } from '../components/game/GameScreen';
+import { NumericGameScreen } from '../components/game/NumericGameScreen';
 import { LobbyScreen } from '../components/lobby/LobbyScreen';
 import { ResultScreen } from '../components/result/ResultScreen';
 import { MessageScreen } from '../components/ui/Controls';
+import {
+  getNumericQuestionById,
+  NUMERIC_QUESTIONS,
+} from '../data/numericQuestions';
 import { getQuestionById, QUESTIONS } from '../data/questions';
 import { useMatchResult } from '../hooks/useMatchResult';
 import { useRoom } from '../hooks/useRoom';
@@ -35,7 +40,15 @@ export interface GamePageProps {
 
 export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps) {
   const { getServerNow } = useServerTime(true);
-  const { room, isLoading, buzz, selectOption } = useRoom({
+  const {
+    room,
+    isLoading,
+    buzz,
+    selectOption,
+    numericLockedUids,
+    myNumericGuess,
+    submitGuess,
+  } = useRoom({
     roomCode,
     uid,
     getServerNow,
@@ -131,6 +144,7 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
             hostUid: uid,
             room: shownRoom,
             allQuestions: QUESTIONS,
+            allNumericQuestions: NUMERIC_QUESTIONS,
           })
         }
         onUpdateSettings={(settings) => updateRoomSettings(roomCode, settings)}
@@ -170,6 +184,34 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
   const currentQuestion = shownRoom.currentQuestion;
   if (!currentQuestion) {
     return <MessageScreen title="Soru hazırlanıyor" subtitle={`Oda ${roomCode}`} />;
+  }
+
+  if (shownRoom.settings.gameMode === 'numeric') {
+    const numericQuestion = getNumericQuestionById(currentQuestion.questionId);
+    if (!numericQuestion) {
+      return (
+        <MessageScreen
+          title="Soru bulunamadı"
+          subtitle={`Soru kimliği: ${currentQuestion.questionId}`}
+          actionLabel="Ana sayfa"
+          onAction={leaveQuietly}
+        />
+      );
+    }
+
+    return (
+      <NumericGameScreen
+        room={shownRoom}
+        myUid={uid}
+        question={numericQuestion}
+        getServerNow={getServerNow}
+        lockedUids={numericLockedUids}
+        mySubmittedGuess={myNumericGuess}
+        onSubmitGuess={submitGuess}
+        onLeave={leaveQuietly}
+        isLeaving={leavingRoom !== null}
+      />
+    );
   }
 
   const question = getQuestionById(currentQuestion.questionId);

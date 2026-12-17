@@ -1,20 +1,38 @@
 import { useCallback, useRef, useState } from 'react';
+import { SoloNumericPlayScreen } from '../components/solo/SoloNumericPlayScreen';
+import { SoloNumericResultScreen } from '../components/solo/SoloNumericResultScreen';
 import { SoloPlayScreen } from '../components/solo/SoloPlayScreen';
 import { isNewBest, SoloResultScreen } from '../components/solo/SoloResultScreen';
 import { SoloSetupScreen, type SoloBests } from '../components/solo/SoloSetupScreen';
 import { resolveAvatarId } from '../data/avatars';
 import { useSoloGame } from '../hooks/useSoloGame';
-import type { SoloGameState } from '../lib/gameEngine';
+import { useSoloNumericGame } from '../hooks/useSoloNumericGame';
+import type { SoloGameState, SoloNumericGameState } from '../lib/gameEngine';
 import { playMatchEnd } from '../lib/soundService';
-import { createMatchId, recordSoloMatchAndStats } from '../lib/statsService';
+import {
+  createMatchId,
+  recordSoloMatchAndStats,
+  recordSoloNumericMatchAndStats,
+} from '../lib/statsService';
+import type { GameMode } from '../types/game';
+import type { NumericSoloScope } from '../types/numericQuestion';
 import type { AuthProviderType, LeaderboardScope, UserRecord } from '../types/stats';
 import { saveOnce } from '../utils/saveOnce';
 
-interface FinishedGame {
+interface FinishedClassicGame {
+  kind: 'classic';
   session: SoloGameState;
   previousBest: number | null;
   matchId: string;
 }
+
+interface FinishedNumericGame {
+  kind: 'numeric';
+  session: SoloNumericGameState;
+  matchId: string;
+}
+
+type FinishedGame = FinishedClassicGame | FinishedNumericGame;
 
 type Stage =
   | { name: 'setup' }
@@ -30,7 +48,7 @@ function readBests(record: UserRecord): SoloBests {
   );
 }
 
-function RunningGame({
+function RunningClassicGame({
   scope,
   bestScore,
   onFinish,
@@ -61,19 +79,51 @@ function RunningGame({
   );
 }
 
+function RunningNumericGame({
+  scope,
+  onFinish,
+  onAbandon,
+}: {
+  scope: NumericSoloScope;
+  onFinish: (session: SoloNumericGameState) => void;
+  onAbandon: () => void;
+}) {
+  const { round, submitGuess, advanceNow } = useSoloNumericGame({ scope, onFinish });
+
+  return (
+    <SoloNumericPlayScreen
+      round={round}
+      onSubmitGuess={submitGuess}
+      onAdvanceNow={advanceNow}
+      onFinishEarly={() => {
+        const { session } = round;
+        if (session.scoredCount + session.missCount === 0) {
+          onAbandon();
+        } else {
+          onFinish({ ...session, status: 'finished' });
+        }
+      }}
+    />
+  );
+}
+
 export function SoloPage({
   uid,
   authProvider,
   record,
+  initialGameMode = 'classic',
   onExit,
 }: {
   uid: string;
   authProvider: AuthProviderType;
   record: UserRecord;
+  initialGameMode?: GameMode;
   /** pendingSave: süren kayıt bitince çözülür, hata fırlatmaz */
   onExit: (pendingSave: Promise<void>) => void;
 }) {
+  const [gameMode, setGameMode] = useState<GameMode>(initialGameMode);
   const [scope, setScope] = useState<LeaderboardScope>('karma');
+  const [numericScope, setNumericScope] = useState<NumericSoloScope>('karma');
   const [stage, setStage] = useState<Stage>({ name: 'setup' });
   // Kayıt gecikse veya başarısız olsa da sonraki oyun doğru rekorla karşılaştırılsın
   const [bests, setBests] = useState<SoloBests>(() => readBests(record));
@@ -88,15 +138,27 @@ export function SoloPage({
     const previous = pendingSaveRef.current.catch(() => undefined);
     const pending = previous.then(async () => {
       for (const game of [...unsavedGamesRef.current]) {
-        await saveOnce(`${game.matchId}:${uid}:solo`, () =>
-          recordSoloMatchAndStats({
-            uid,
-            displayName: record.profile.displayName,
-            authProvider,
-            matchId: game.matchId,
-            session: game.session,
-          }),
-        );
+        if (game.kind === 'numeric') {
+          await saveOnce(`${game.matchId}:${uid}:solo-numeric`, () =>
+            recordSoloNumericMatchAndStats({
+              uid,
+              displayName: record.profile.displayName,
+              authProvider,
+              matchId: game.matchId,
+              session: game.session,
+            }),
+          );
+        } else {
+          await saveOnce(`${game.matchId}:${uid}:solo`, () =>
+            recordSoloMatchAndStats({
+              uid,
+              displayName: record.profile.displayName,
+              authProvider,
+              matchId: game.matchId,
+              session: game.session,
+            }),
+          );
+        }
         unsavedGamesRef.current = unsavedGamesRef.current.filter(
           (item) => item !== game,
         );
@@ -115,10 +177,15 @@ export function SoloPage({
     setStage({ name: 'playing', gameNumber: gameNumberRef.current });
   };
 
-  const finishGame = (session: SoloGameState) => {
+  const finishClassicGame = (session: SoloGameState) => {
     playMatchEnd();
     const previousBest = bests[scope] ?? null;
-    const game: FinishedGame = { session, previousBest, matchId: createMatchId() };
+    const game: FinishedClassicGame = {
+      kind: 'classic',
+      session,
+      previousBest,
+      matchId: createMatchId(),
+    };
     if (isNewBest(session.score, previousBest)) {
       setBests((current) => ({ ...current, [scope]: session.score }));
     }
@@ -127,15 +194,38 @@ export function SoloPage({
     saveUnsavedGames();
   };
 
+  const finishNumericGame = (session: SoloNumericGameState) => {
+    playMatchEnd();
+    const game: FinishedNumericGame = {
+      kind: 'numeric',
+      session,
+      matchId: createMatchId(),
+    };
+    setStage({ name: 'result', game });
+    unsavedGamesRef.current.push(game);
+    saveUnsavedGames();
+  };
+
   const exit = () => onExit(pendingSaveRef.current.catch(() => undefined));
 
   if (stage.name === 'playing') {
+    if (gameMode === 'numeric') {
+      return (
+        <RunningNumericGame
+          key={stage.gameNumber}
+          scope={numericScope}
+          onFinish={finishNumericGame}
+          onAbandon={() => setStage({ name: 'setup' })}
+        />
+      );
+    }
+
     return (
-      <RunningGame
+      <RunningClassicGame
         key={stage.gameNumber}
         scope={scope}
         bestScore={bests[scope] ?? null}
-        onFinish={finishGame}
+        onFinish={finishClassicGame}
         onAbandon={() => setStage({ name: 'setup' })}
       />
     );
@@ -143,6 +233,21 @@ export function SoloPage({
 
   if (stage.name === 'result') {
     const { game } = stage;
+    if (game.kind === 'numeric') {
+      return (
+        <SoloNumericResultScreen
+          session={game.session}
+          scope={numericScope}
+          avatarId={resolveAvatarId(record.profile.avatarId)}
+          hasSaveFailed={hasSaveFailed}
+          onRetrySave={saveUnsavedGames}
+          onPlayAgain={startGame}
+          onChangeCategory={() => setStage({ name: 'setup' })}
+          onExit={exit}
+        />
+      );
+    }
+
     return (
       <SoloResultScreen
         session={game.session}
@@ -160,9 +265,13 @@ export function SoloPage({
 
   return (
     <SoloSetupScreen
+      gameMode={gameMode}
+      onGameModeChange={setGameMode}
       scope={scope}
+      numericScope={numericScope}
       bests={bests}
       onScopeChange={setScope}
+      onNumericScopeChange={setNumericScope}
       onStart={startGame}
       onBack={exit}
     />

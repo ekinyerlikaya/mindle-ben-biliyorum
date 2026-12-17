@@ -87,10 +87,12 @@ function RankingRow({
   item,
   isSelf,
   isDark,
+  isNumeric,
 }: {
   item: RankedPlayer;
   isSelf: boolean;
   isDark: boolean;
+  isNumeric: boolean;
 }) {
   const { player, rank } = item;
   const hasLeft = !isSelf && !player.connected;
@@ -130,7 +132,11 @@ function RankingRow({
           hasLeft ? '' : 'max-[349px]:hidden'
         }`}
       >
-        {hasLeft ? 'Ayrıldı' : `${player.correctCount} doğru`}
+        {hasLeft
+          ? 'Ayrıldı'
+          : isNumeric
+            ? `${player.correctCount} puanlı`
+            : `${player.correctCount} doğru`}
       </span>
       <span className="ui-optical tabular-nums min-w-[46px] shrink-0 text-right text-[22px] font-black">
         {formatSignedNumber(player.score)}
@@ -195,6 +201,7 @@ export function ResultScreen({
             item={item}
             isSelf={item.uid === myUid}
             isDark={isDark}
+            isNumeric={room.settings.gameMode === 'numeric'}
           />
         ))}
       </ol>

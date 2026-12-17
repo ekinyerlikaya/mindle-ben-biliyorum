@@ -16,6 +16,7 @@ import {
   normalizeRoomCode,
   RoomError,
 } from '../lib/roomService';
+import type { GameMode } from '../types/game';
 import type { UserRecord } from '../types/stats';
 import { withTimeout } from '../utils/withTimeout';
 import { GamePage, type RoomExitReason } from './GamePage';
@@ -126,6 +127,7 @@ export function MainPage({
   const { status, record, reload, save } = useProfile(identity);
 
   const [view, setView] = useState<View>({ name: 'home' });
+  const [selectedGameMode, setSelectedGameMode] = useState<GameMode>('classic');
   const [code, setCode] = useState(() => readRoomCodeFromUrl() ?? '');
   const [codeError, setCodeError] = useState<string | null>(null);
   const [createFailed, setCreateFailed] = useState(false);
@@ -172,7 +174,11 @@ export function MainPage({
               hostUid: uid,
               hostName: profile.displayName,
               avatarId,
-              settings: { karmaMode: true, questionCount: 10 },
+              settings: {
+                gameMode: selectedGameMode,
+                karmaMode: true,
+                questionCount: 10,
+              },
             })
           : joinRoom({
               roomCode: action.code,
@@ -200,7 +206,7 @@ export function MainPage({
           setBusy(null);
         });
     },
-    [uid, enterRoom, undoLateEntry],
+    [uid, selectedGameMode, enterRoom, undoLateEntry],
   );
 
   /** Profil yoksa önce profil açtırır; kaydedince yarım kalan işlem kendiliğinden sürer. */
@@ -301,6 +307,7 @@ export function MainPage({
         uid={identity.uid}
         authProvider={identity.provider}
         record={record}
+        initialGameMode={selectedGameMode}
         onExit={(pendingSave) => {
           setView({ name: 'home' });
           void pendingSave.then(reload);
@@ -324,6 +331,8 @@ export function MainPage({
       codeError={codeError}
       createFailed={createFailed}
       busy={busy}
+      gameMode={selectedGameMode}
+      onGameModeChange={setSelectedGameMode}
       onCodeChange={(next) => {
         setCode(next);
         setCodeError(null);

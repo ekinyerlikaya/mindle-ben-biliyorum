@@ -1,4 +1,5 @@
 import type { AvatarId } from './avatar';
+import type { NumericCategoryId } from './numericQuestion';
 import type { CategoryId } from './question';
 
 export const ROOM_SLOTS = ['s1', 's2', 's3', 's4'] as const;
@@ -13,6 +14,19 @@ export const ANSWER_DURATION_MS = 5_000;
 export const REVEAL_DURATION_MS = 3_000;
 export const SOLO_QUESTION_DURATION_MS = 15_000;
 
+/** Yakın Tahmin (Sayısal) modu sabitleri */
+export const NUMERIC_QUESTION_COUNT = 10;
+export const NUMERIC_QUESTION_DURATION_MS = 15_000;
+export const NUMERIC_HOST_TIMEOUT_MS = 15_800;
+export const NUMERIC_REVEAL_DURATION_MS = 5_500;
+export const NUMERIC_MAX_DIGITS = 9;
+export const NUMERIC_FIRST_POINTS = 100;
+export const NUMERIC_SECOND_POINTS = 50;
+export const NUMERIC_EXACT_BONUS_POINTS = 50;
+export const SOLO_NUMERIC_EXACT_POINTS = 150;
+export const SOLO_NUMERIC_CLOSE_POINTS = 100;
+export const SOLO_NUMERIC_NEAR_POINTS = 50;
+
 /** Yalnızca ağ gecikmesi toleransı için kurucu zaman aşımı sınırları (ekran 10 ve 5 sn kalır) */
 export const BUZZ_HOST_TIMEOUT_MS = 11_500;
 export const ANSWER_HOST_TIMEOUT_MS = 6_500;
@@ -23,14 +37,27 @@ export const MAX_SPEED_BONUS_POINTS = 50;
 export const WRONG_ANSWER_PENALTY = -50;
 export const SOLO_CORRECT_POINTS = 100;
 
+export type GameMode = 'classic' | 'numeric';
 export type OptionIndex = 0 | 1 | 2 | 3;
 export type RoomStatus = 'lobby' | 'playing' | 'golden' | 'finished';
-export type QuestionPhase = 'buzzing' | 'answering' | 'reveal';
+export type QuestionPhase = 'buzzing' | 'answering' | 'guessing' | 'reveal';
 
 export interface RoomSettings {
+  gameMode?: GameMode;
   categories?: CategoryId[];
+  numericCategories?: NumericCategoryId[];
   karmaMode: boolean;
   questionCount: QuestionCountOption;
+}
+
+export interface NumericRoundPlayerResult {
+  uid: string;
+  guess: number | null;
+  signedDiff: number | null;
+  absDiff: number | null;
+  isExact: boolean;
+  rank: number | null;
+  pointsDelta: number;
 }
 
 export interface RoomPlayer {
@@ -74,6 +101,7 @@ export interface CurrentQuestionState {
   eligiblePlayers?: Record<string, true>;
   playerAnswers?: Record<string, OptionIndex>;
   lastResult?: QuestionLastResult;
+  numericResults?: NumericRoundPlayerResult[];
 }
 
 export interface RoomState {

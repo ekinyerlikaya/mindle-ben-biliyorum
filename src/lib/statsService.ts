@@ -24,7 +24,7 @@ import type {
 } from '../types/stats';
 import { requireDatabase } from './firebase';
 import { hadGoldenQuestion, rankFinalPlayers } from './finalRanking';
-import type { SoloGameState } from './gameEngine';
+import type { SoloGameState, SoloNumericGameState } from './gameEngine';
 import { normalizePlayerName, normalizeRoomCode } from './roomService';
 
 const MAX_LEADERBOARD_SCORE = 100_000;
@@ -187,6 +187,7 @@ export async function recordMultiplayerMatch(params: {
 
   const payload: Record<string, unknown> = {
     mode: 'multiplayer',
+    gameMode: room.settings.gameMode ?? 'classic',
     roomCode: normalizeRoomCode(params.roomCode),
     karmaMode: room.settings.karmaMode,
     questionCount: plannedCount,
@@ -195,7 +196,12 @@ export async function recordMultiplayerMatch(params: {
     players: playersSummary,
   };
 
-  if (!room.settings.karmaMode && room.settings.categories && room.settings.categories.length > 0) {
+  if (
+    room.settings.gameMode !== 'numeric' &&
+    !room.settings.karmaMode &&
+    room.settings.categories &&
+    room.settings.categories.length > 0
+  ) {
     payload.categories = room.settings.categories;
   }
 
@@ -423,6 +429,84 @@ export async function recordSoloMatchAndStats(params: {
         achievedAt: serverTimestamp(),
       });
     }
+  }
+}
+
+/**
+ * Tek kişilik Yakın Tahmin oyununu geçmişe ve kullanıcı istatistiklerine yazar.
+ * Mevcut database.rules.json kurallarına %100 uyumludur.
+ */
+export async function recordSoloNumericMatchAndStats(params: {
+  uid: string;
+  displayName: string;
+  authProvider: AuthProviderType;
+  matchId: string;
+  session: SoloNumericGameState;
+}): Promise<void> {
+  const { uid, matchId, session } = params;
+  const db = requireDatabase();
+  const cleanName = normalizePlayerName(params.displayName);
+  const safeScore = clamp(session.score, 0, MAX_LEADERBOARD_SCORE);
+
+  const matchRef = ref(db, `matches/${matchId}`);
+  const matchPayload: Record<string, unknown> = {
+    mode: 'solo',
+    gameMode: 'numeric',
+    karmaMode: session.karmaMode,
+    questionCount: session.scoredCount + session.missCount,
+    hadGoldenQuestion: false,
+    winnerId: uid,
+    finishedAt: serverTimestamp(),
+    players: {
+      [uid]: {
+        name: cleanName,
+        score: safeScore,
+        rank: 1,
+        correctCount: session.scoredCount,
+        wrongCount: session.missCount,
+      },
+    },
+  };
+
+  const existingMatch = await get(matchRef);
+  if (!existingMatch.exists()) {
+    await set(matchRef, matchPayload);
+  }
+
+  const existing = await getUserRecord(uid);
+  const prevStats = existing?.stats ?? createEmptyStats();
+  const nextSoloBest = Math.max(prevStats.soloBestScore, safeScore);
+
+  const nextStats: UserStats = {
+    ...prevStats,
+    soloPlayed: prevStats.soloPlayed + 1,
+    soloBestScore: nextSoloBest,
+    totalCorrect: prevStats.totalCorrect + session.scoredCount,
+    totalWrong: prevStats.totalWrong + session.missCount,
+  };
+
+  const userRef = ref(db, `users/${uid}`);
+  if (!existing) {
+    await set(userRef, {
+      profile: {
+        displayName: cleanName,
+        authProvider: params.authProvider,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      },
+      stats: nextStats,
+      matchIds: {
+        [matchId]: serverTimestamp(),
+      },
+    });
+  } else if (!existing.matchIds?.[matchId]) {
+    await update(userRef, {
+      'profile/displayName': cleanName,
+      'profile/authProvider': params.authProvider,
+      'profile/updatedAt': serverTimestamp(),
+      stats: nextStats,
+      [`matchIds/${matchId}`]: serverTimestamp(),
+    });
   }
 }
 

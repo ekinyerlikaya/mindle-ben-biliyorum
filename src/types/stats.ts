@@ -1,4 +1,5 @@
 import type { AvatarId } from './avatar';
+import type { GameMode } from './game';
 import type { CategoryId } from './question';
 
 export type AuthProviderType = 'anonymous' | 'google' | 'apple' | 'email';
@@ -45,6 +46,7 @@ export interface MatchPlayerSummary {
 
 export interface MatchRecord {
   mode: MatchMode;
+  gameMode?: GameMode;
   roomCode?: string;
   categories?: CategoryId[];
   karmaMode: boolean;

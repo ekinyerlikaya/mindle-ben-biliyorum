@@ -1,20 +1,29 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { getNumericQuestionById } from '../data/numericQuestions';
 import { getQuestionById, QUESTIONS } from '../data/questions';
 import { getRoundStartTimestamp } from '../lib/gameEngine';
 import {
+  advanceNumericQuestion,
   advanceToNextQuestion,
   attachRoomPresence,
   buzzIn,
   claimHostIfDisconnected,
+  extractNumericRoundGuesses,
   handleBuzzTimeout,
   markBuzzAsAnswering,
   resolveActiveBuzz,
+  resolveNumericRound,
+  subscribeNumericGuesses,
   subscribeRoom,
   submitAnswerOption,
+  submitNumericGuess,
+  type NumericGuessNode,
 } from '../lib/roomService';
 import {
   ANSWER_HOST_TIMEOUT_MS,
   BUZZ_HOST_TIMEOUT_MS,
+  NUMERIC_HOST_TIMEOUT_MS,
+  NUMERIC_REVEAL_DURATION_MS,
   REVEAL_DURATION_MS,
   type OptionIndex,
   type RoomState,
@@ -27,6 +36,11 @@ export interface UseRoomResult {
   isLoading: boolean;
   buzz: () => Promise<boolean>;
   selectOption: (optionIndex: OptionIndex) => Promise<void>;
+  /** Yakın Tahmin: bu turda tahminini kilitleyen oyuncuların UID haritası (sayıları içermez) */
+  numericLockedUids: Record<string, true>;
+  /** Yakın Tahmin: kendi kilitli tahminim (ekranda göstermek için) */
+  myNumericGuess: number | null;
+  submitGuess: (guess: number) => Promise<void>;
 }
 
 /**
@@ -41,11 +55,17 @@ export function useRoom(params: {
   const { roomCode, uid, getServerNow } = params;
   const [room, setRoom] = useState<RoomState | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [rawNumericGuesses, setRawNumericGuesses] = useState<
+    Record<string, NumericGuessNode>
+  >({});
 
   const roomRef = useRef<RoomState | null>(null);
+  const rawNumericGuessesRef = useRef<Record<string, NumericGuessNode>>({});
   const inFlightRef = useRef(false);
   const getServerNowRef = useRef(getServerNow);
   getServerNowRef.current = getServerNow;
+
+  const isNumericMode = room?.settings.gameMode === 'numeric';
 
   useEffect(() => {
     setIsLoading(true);
@@ -62,6 +82,23 @@ export function useRoom(params: {
       unsubscribeRoom();
     };
   }, [roomCode, uid]);
+
+  useEffect(() => {
+    if (!isNumericMode) {
+      rawNumericGuessesRef.current = {};
+      setRawNumericGuesses({});
+      return;
+    }
+
+    const unsubscribeGuesses = subscribeNumericGuesses(roomCode, (guesses) => {
+      rawNumericGuessesRef.current = guesses;
+      setRawNumericGuesses(guesses);
+    });
+
+    return () => {
+      unsubscribeGuesses();
+    };
+  }, [roomCode, isNumericMode]);
 
   useEffect(() => {
     let cancelled = false;
@@ -107,6 +144,53 @@ export function useRoom(params: {
 
       inFlightRef.current = true;
       try {
+        if (currentRoom.settings.gameMode === 'numeric') {
+          if (q.phase === 'reveal') {
+            if (
+              q.revealedAt !== undefined &&
+              serverNow >= q.revealedAt + NUMERIC_REVEAL_DURATION_MS
+            ) {
+              await advanceNumericQuestion({
+                roomCode,
+                room: currentRoom,
+                hostUid: uid,
+                serverNow,
+              });
+            }
+            return;
+          }
+
+          if (q.phase === 'guessing') {
+            const roundGuesses = extractNumericRoundGuesses(
+              rawNumericGuessesRef.current,
+              currentRoom.matchId,
+              q.index,
+            );
+            const connectedUids = Object.entries(currentRoom.players ?? {})
+              .filter(([, player]) => player.connected === true)
+              .map(([playerUid]) => playerUid);
+            const allSubmitted =
+              connectedUids.length > 0 &&
+              connectedUids.every((playerUid) => typeof roundGuesses[playerUid] === 'number');
+            const timedOut = serverNow >= q.openedAt + NUMERIC_HOST_TIMEOUT_MS;
+
+            if (allSubmitted || timedOut) {
+              const numericQuestion = getNumericQuestionById(q.questionId);
+              if (numericQuestion) {
+                await resolveNumericRound({
+                  roomCode,
+                  room: currentRoom,
+                  hostUid: uid,
+                  question: numericQuestion,
+                  guesses: roundGuesses,
+                  serverNow,
+                });
+              }
+            }
+          }
+          return;
+        }
+
         if (q.phase === 'reveal') {
           if (q.revealedAt !== undefined && serverNow >= q.revealedAt + REVEAL_DURATION_MS) {
             await advanceToNextQuestion({
@@ -196,10 +280,106 @@ export function useRoom(params: {
     [roomCode],
   );
 
+  // Yakın Tahmin: son bağlı oyuncu tahminini gönderdiği anda 250 ms beklemeden hemen sonuçlandır
+  useEffect(() => {
+    if (
+      !room ||
+      room.settings.gameMode !== 'numeric' ||
+      room.hostId !== uid ||
+      room.status !== 'playing' ||
+      room.currentQuestion?.phase !== 'guessing' ||
+      inFlightRef.current
+    ) {
+      return;
+    }
+
+    const q = room.currentQuestion;
+    const roundGuesses = extractNumericRoundGuesses(
+      rawNumericGuesses,
+      room.matchId,
+      q.index,
+    );
+    const connectedUids = Object.entries(room.players ?? {})
+      .filter(([, player]) => player.connected === true)
+      .map(([playerUid]) => playerUid);
+    const allSubmitted =
+      connectedUids.length > 0 &&
+      connectedUids.every((playerUid) => typeof roundGuesses[playerUid] === 'number');
+
+    if (!allSubmitted) {
+      return;
+    }
+
+    const numericQuestion = getNumericQuestionById(q.questionId);
+    if (!numericQuestion) {
+      return;
+    }
+
+    inFlightRef.current = true;
+    resolveNumericRound({
+      roomCode,
+      room,
+      hostUid: uid,
+      question: numericQuestion,
+      guesses: roundGuesses,
+      serverNow: getServerNowRef.current(),
+    })
+      .catch(() => {
+        // Bir sonraki 250 ms döngüsünde tekrar denenir
+      })
+      .finally(() => {
+        inFlightRef.current = false;
+      });
+  }, [room, rawNumericGuesses, roomCode, uid]);
+
+  const roundNumericGuesses = useMemo(
+    () =>
+      extractNumericRoundGuesses(
+        rawNumericGuesses,
+        room?.matchId,
+        room?.currentQuestion?.index,
+      ),
+    [rawNumericGuesses, room?.matchId, room?.currentQuestion?.index],
+  );
+
+  const numericLockedUids = useMemo(() => {
+    const locked: Record<string, true> = {};
+    for (const playerUid of Object.keys(roundNumericGuesses)) {
+      locked[playerUid] = true;
+    }
+    return locked;
+  }, [roundNumericGuesses]);
+
+  const myNumericGuess =
+    typeof roundNumericGuesses[uid] === 'number' ? roundNumericGuesses[uid] : null;
+
+  const submitGuess = useCallback(
+    async (guess: number): Promise<void> => {
+      const currentRoom = roomRef.current;
+      const q = currentRoom?.currentQuestion;
+      if (!currentRoom?.matchId || !q || q.phase !== 'guessing') {
+        return;
+      }
+      const playerName = currentRoom.players?.[uid]?.name ?? 'Oyuncu';
+      await submitNumericGuess({
+        roomCode,
+        uid,
+        playerName,
+        matchId: currentRoom.matchId,
+        questionIndex: q.index,
+        guess,
+      });
+    },
+    [roomCode, uid],
+  );
+
   return {
     room,
     isLoading,
     buzz,
     selectOption,
+    numericLockedUids,
+    myNumericGuess,
+    submitGuess,
   };
 }

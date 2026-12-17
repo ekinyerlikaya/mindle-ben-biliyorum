@@ -1,6 +1,7 @@
 import { useRef, type FormEvent } from 'react';
 import type { ProfileStatus } from '../../hooks/useProfile';
 import { normalizeRoomCode } from '../../lib/roomService';
+import type { GameMode } from '../../types/game';
 import type { UserRecord } from '../../types/stats';
 import { WaitingDotsIcon } from '../game/GameIcons';
 import {
@@ -23,6 +24,8 @@ export interface HomeScreenProps {
   codeError: string | null;
   createFailed: boolean;
   busy: 'create' | 'join' | null;
+  gameMode?: GameMode;
+  onGameModeChange?: (mode: GameMode) => void;
   onCodeChange: (code: string) => void;
   onJoin: () => void;
   onCreate: () => void;
@@ -187,6 +190,8 @@ export function HomeScreen({
   codeError,
   createFailed,
   busy,
+  gameMode = 'classic',
+  onGameModeChange,
   onCodeChange,
   onJoin,
   onCreate,
@@ -293,7 +298,7 @@ export function HomeScreen({
           <HomeTile
             icon="solo"
             title="Tek başına"
-            subtitle="Rekor kır"
+            subtitle={gameMode === 'numeric' ? 'Yakın Tahmin' : 'Rekor kır'}
             disabled={!canAct}
             onClick={onPlaySolo}
           />
@@ -305,6 +310,41 @@ export function HomeScreen({
             onClick={onOpenRanking}
           />
         </div>
+
+        {onGameModeChange && (
+          <div
+            role="group"
+            aria-label="Oyun modu seçimi"
+            className="ui-tint grid shrink-0 grid-cols-2 items-center gap-1 rounded-[18px] p-1"
+            style={{ height: 'var(--ui-setting-h)' }}
+          >
+            {(
+              [
+                { id: 'classic', label: 'Klasik (4 Şıklı)' },
+                { id: 'numeric', label: 'Yakın Tahmin' },
+              ] as const
+            ).map((option) => {
+              const isSelected = gameMode === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  disabled={isBusy}
+                  onClick={() => onGameModeChange(option.id)}
+                  className="game-pressable flex h-full cursor-pointer items-center justify-center rounded-[14px] px-2 text-[16px] font-black disabled:cursor-default max-[349px]:text-[14px]"
+                  style={
+                    isSelected
+                      ? { backgroundColor: '#1D1405', color: '#FCC858' }
+                      : undefined
+                  }
+                >
+                  <span className="ui-optical truncate">{option.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
 
       <MainButton
@@ -318,7 +358,9 @@ export function HomeScreen({
             ? 'Oda kuruluyor'
             : createFailed
               ? 'Oda kurulamadı, tekrar dene'
-              : 'Oda kur'}
+              : gameMode === 'numeric'
+                ? 'Yakın Tahmin kur'
+                : 'Oda kur'}
         </span>
       </MainButton>
     </Screen>

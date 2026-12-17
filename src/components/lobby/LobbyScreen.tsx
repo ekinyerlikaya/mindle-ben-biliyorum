@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { describeNumericCategories } from '../../data/numericQuestions';
 import { shareRoomInvite } from '../../lib/platform';
 import {
   MAX_ROOM_PLAYERS,
+  NUMERIC_QUESTION_COUNT,
   QUESTION_COUNT_OPTIONS,
   ROOM_SLOTS,
+  type GameMode,
   type RoomPlayer,
   type RoomSettings,
   type RoomState,
@@ -233,8 +236,13 @@ export function LobbyScreen({
   const hostName = room.players?.[room.hostId]?.name ?? 'Kurucu';
 
   const { settings } = room;
-  const categoryText =
-    settings.karmaMode || !settings.categories?.length
+  const gameMode: GameMode = settings.gameMode ?? 'classic';
+  const isNumericMode = gameMode === 'numeric';
+  const categoryText = isNumericMode
+    ? settings.karmaMode || !settings.numericCategories?.length
+      ? 'Karma, hepsi'
+      : describeNumericCategories(false, settings.numericCategories)
+    : settings.karmaMode || !settings.categories?.length
       ? 'Karma, hepsi'
       : describeCategories(false, settings.categories);
 
@@ -280,7 +288,28 @@ export function LobbyScreen({
   };
 
   const handleCategories = (selection: CategorySelection) => {
-    saveSettings({ questionCount: settings.questionCount, ...selection });
+    saveSettings({
+      gameMode,
+      questionCount: isNumericMode ? NUMERIC_QUESTION_COUNT : settings.questionCount,
+      ...selection,
+    });
+  };
+
+  const handleModeChange = (nextMode: GameMode) => {
+    if (nextMode === gameMode) return;
+    if (nextMode === 'numeric') {
+      saveSettings({
+        gameMode: 'numeric',
+        karmaMode: true,
+        questionCount: NUMERIC_QUESTION_COUNT,
+      });
+    } else {
+      saveSettings({
+        gameMode: 'classic',
+        karmaMode: true,
+        questionCount: settings.questionCount,
+      });
+    }
   };
 
   const handleKick = (targetUid: string) => {
@@ -343,34 +372,70 @@ export function LobbyScreen({
           <>
             <div
               role="group"
-              aria-label="Soru sayısı"
-              className="ui-tint grid shrink-0 grid-cols-[auto_1fr_1fr_1fr] items-center gap-1 rounded-[18px] py-1 pr-1 pl-4"
+              aria-label="Oyun modu"
+              className="ui-tint grid shrink-0 grid-cols-2 items-center gap-1 rounded-[18px] p-1"
               style={{ height: 'var(--ui-setting-h)' }}
             >
-              <span className="ui-optical pr-2.5 text-[17px] font-extrabold">Soru</span>
-              {QUESTION_COUNT_OPTIONS.map((count) => {
-                const isSelected = settings.questionCount === count;
+              {(
+                [
+                  { id: 'classic', label: 'Klasik (4 Şıklı)' },
+                  { id: 'numeric', label: 'Yakın Tahmin' },
+                ] as const
+              ).map((option) => {
+                const isSelected = gameMode === option.id;
                 return (
                   <button
-                    key={count}
+                    key={option.id}
                     type="button"
                     aria-pressed={isSelected}
-                    aria-label={`${count} soru`}
-                    onClick={() => {
-                      if (!isSelected) saveSettings({ ...settings, questionCount: count });
-                    }}
-                    className="game-pressable tabular-nums relative flex h-full cursor-pointer items-center justify-center rounded-[14px] text-[20px] font-black after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']"
+                    onClick={() => handleModeChange(option.id)}
+                    className="game-pressable relative flex h-full cursor-pointer items-center justify-center rounded-[14px] px-2 text-[16px] font-black max-[349px]:text-[14px]"
                     style={
                       isSelected
                         ? { backgroundColor: '#1D1405', color: '#FCC858' }
                         : undefined
                     }
                   >
-                    <span className="ui-optical">{count}</span>
+                    <span className="ui-optical truncate">{option.label}</span>
                   </button>
                 );
               })}
             </div>
+
+            {isNumericMode ? (
+              <ReadOnlySetting label="Tur" value="10 soru • 15 sn" />
+            ) : (
+              <div
+                role="group"
+                aria-label="Soru sayısı"
+                className="ui-tint grid shrink-0 grid-cols-[auto_1fr_1fr_1fr] items-center gap-1 rounded-[18px] py-1 pr-1 pl-4"
+                style={{ height: 'var(--ui-setting-h)' }}
+              >
+                <span className="ui-optical pr-2.5 text-[17px] font-extrabold">Soru</span>
+                {QUESTION_COUNT_OPTIONS.map((count) => {
+                  const isSelected = settings.questionCount === count;
+                  return (
+                    <button
+                      key={count}
+                      type="button"
+                      aria-pressed={isSelected}
+                      aria-label={`${count} soru`}
+                      onClick={() => {
+                        if (!isSelected) saveSettings({ ...settings, questionCount: count });
+                      }}
+                      className="game-pressable tabular-nums relative flex h-full cursor-pointer items-center justify-center rounded-[14px] text-[20px] font-black after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']"
+                      style={
+                        isSelected
+                          ? { backgroundColor: '#1D1405', color: '#FCC858' }
+                          : undefined
+                      }
+                    >
+                      <span className="ui-optical">{count}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             <button
               type="button"
@@ -390,7 +455,14 @@ export function LobbyScreen({
           </>
         ) : (
           <>
-            <ReadOnlySetting label="Soru sayısı" value={String(settings.questionCount)} />
+            <ReadOnlySetting
+              label="Oyun modu"
+              value={isNumericMode ? 'Yakın Tahmin' : 'Klasik (4 Şıklı)'}
+            />
+            <ReadOnlySetting
+              label="Soru sayısı"
+              value={String(isNumericMode ? NUMERIC_QUESTION_COUNT : settings.questionCount)}
+            />
             <ReadOnlySetting label="Kategoriler" value={categoryText} />
           </>
         )}
@@ -417,6 +489,7 @@ export function LobbyScreen({
       {isHost && isSheetOpen && (
         <CategorySheet
           settings={settings}
+          gameMode={gameMode}
           onConfirm={handleCategories}
           onClose={() => setIsSheetOpen(false)}
         />

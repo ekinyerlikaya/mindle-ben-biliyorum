@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "num-001",
+    "category": "Tarih",
+    "question": "İstanbul'un Fatih Sultan Mehmet tarafından fethi hangi yılda gerçekleşmiştir?",
+    "answer": 1453,
+    "unit": "yıl",
+    "note": "İstanbul, 29 Mayıs 1453 tarihinde Osmanlı İmparatorluğu tarafından fethedilmiştir."
+  },
+  {
+    "id": "num-002",
+    "category": "Tarih",
+    "question": "Türkiye Cumhuriyeti hangi yılda ilan edilmiştir?",
+    "answer": 1923,
+    "unit": "yıl",
+    "note": "Türkiye Cumhuriyeti, 29 Ekim 1923 tarihinde TBMM kararıyla ilan edilmiştir."
+  },
+  {
+    "id": "num-003",
+    "category": "Tarih",
+    "question": "Malazgirt Meydan Muharebesi hangi yılda yapılmıştır?",
+    "answer": 1071,
+    "unit": "yıl",
+    "note": "Büyük Selçuklu Sultanı Alparslan, 26 Ağustos 1071'de Bizans ordusunu yenmiştir."
+  },
+  {
+    "id": "num-004",
+    "category": "Tarih",
+    "question": "Mustafa Kemal Atatürk Kurtuluş Savaşı'nı başlatmak üzere Samsun'a hangi yılda çıkmıştır?",
+    "answer": 1919,
+    "unit": "yıl",
+    "note": "Atatürk, 19 Mayıs 1919 tarihinde Bandırma Vapuru ile Samsun'a ulaşmıştır."
+  },
+  {
+    "id": "num-005",
+    "category": "Tarih",
+    "question": "Osmanlı İmparatorluğu tarihinde toplam kaç padişah tahta çıkmıştır?",
+    "answer": 36,
+    "unit": "kişi",
+    "note": "Osman Gazi'den Sultan Vahdettin'e kadar toplam 36 Osmanlı padişahı hüküm sürmüştür."
+  },
+  {
+    "id": "num-006",
+    "category": "Tarih",
+    "question": "Türkiye Büyük Millet Meclisi (TBMM) hangi yılda açılmıştır?",
+    "answer": 1920,
+    "unit": "yıl",
+    "note": "TBMM, 23 Nisan 1920 tarihinde Ankara'da ilk oturumunu gerçekleştirmiştir."
+  },
+  {
+    "id": "num-007",
+    "category": "Tarih",
+    "question": "Fransız İhtilali hangi yılda başlamıştır?",
+    "answer": 1789,
+    "unit": "yıl",
+    "note": "Fransız İhtilali, 14 Temmuz 1789'da Bastille Hapishanesi'nin basılmasıyla başlamıştır."
+  },
+  {
+    "id": "num-008",
+    "category": "Tarih",
+    "question": "Berlin Duvarı hangi yılda yıkılmıştır?",
+    "answer": 1989,
+    "unit": "yıl",
+    "note": "Soğuk Savaş'ın simgesi olan Berlin Duvarı, 9 Kasım 1989'da yıkılmıştır."
+  },
+  {
+    "id": "num-009",
+    "category": "Tarih",
+    "question": "Birinci Dünya Savaşı hangi yılda başlamıştır?",
+    "answer": 1914,
+    "unit": "yıl",
+    "note": "Birinci Dünya Savaşı, Temmuz 1914'te Avrupa'da başlayıp 1918'e kadar sürmüştür."
+  },
+  {
+    "id": "num-010",
+    "category": "Tarih",
+    "question": "İkinci Dünya Savaşı hangi yılda sona ermiştir?",
+    "answer": 1945,
+    "unit": "yıl",
+    "note": "İkinci Dünya Savaşı, 1945 yılında Müttefik Devletler'in zaferiyle sona ermiştir."
+  },
+  {
+    "id": "num-011",
+    "category": "Tarih",
+    "question": "Kristof Kolomb Amerika kıtasına ilk kez hangi yılda ulaşmıştır?",
+    "answer": 1492,
+    "unit": "yıl",
+    "note": "Kristof Kolomb, 12 Ekim 1492'de Karayipler'deki adalara ayak basmıştır."
+  },
+  {
+    "id": "num-012",
+    "category": "Tarih",
+    "question": "Türkiye'de Harf İnkılabı (Yeni Türk Alfabesi'nin kabulü) hangi yılda yapılmıştır?",
+    "answer": 1928,
+    "unit": "yıl",
+    "note": "Latin temelli Yeni Türk Alfabesi, 1 Kasım 1928 tarihli kanunla kabul edilmiştir."
+  },
+  {
+    "id": "num-013",
+    "category": "Tarih",
+    "question": "Sakarya Meydan Muharebesi hangi yılda kazanılmıştır?",
+    "answer": 1921,
+    "unit": "yıl",
+    "note": "Sakarya Meydan Muharebesi, Ağustos-Eylül 1921'de Türk ordusunun zaferiyle sonuçlanmıştır."
+  },
+  {
+    "id": "num-014",
+    "category": "Tarih",
+    "question": "Çanakkale Deniz Zaferi hangi yılda kazanılmıştır?",
+    "answer": 1915,
+    "unit": "yıl",
+    "note": "18 Mart 1915 tarihinde İtilaf donanması Çanakkale Boğazı'nda ağır yenilgiye uğratılmıştır."
+  },
+  {
+    "id": "num-015",
+    "category": "Tarih",
+    "question": "Kanuni Sultan Süleyman Osmanlı tahtında toplam kaç yıl kalmıştır?",
+    "answer": 46,
+    "unit": "yıl",
+    "note": "Kanuni Sultan Süleyman, 1520'den 1566'ya kadar 46 yıl boyunca en uzun süre tahtta kalan padişah olmuştur."
+  },
+  {
+    "id": "num-016",
+    "category": "Tarih",
+    "question": "Ünlü yolcu gemisi Titanik hangi yılda batmıştır?",
+    "answer": 1912,
+    "unit": "yıl",
+    "note": "Titanik, 15 Nisan 1912'de Atlas Okyanusu'nda bir buzdağına çarparak batmıştır."
+  },
+  {
+    "id": "num-017",
+    "category": "Tarih",
+    "question": "Magna Carta (Büyük Özgürlük Fermanı) İngiltere'de hangi yılda imzalanmıştır?",
+    "answer": 1215,
+    "unit": "yıl",
+    "note": "Magna Carta, 15 Haziran 1215'te İngiltere Kralı John tarafından imzalanmıştır."
+  },
+  {
+    "id": "num-018",
+    "category": "Tarih",
+    "question": "Türkiye'de kadınlara milletvekili seçme ve seçilme hakkı hangi yılda tanınmıştır?",
+    "answer": 1934,
+    "unit": "yıl",
+    "note": "5 Aralık 1934'te yapılan anayasa değişikliğiyle Türk kadınları genel seçimlerde oy ve adaylık hakkı kazanmıştır."
+  },
+  {
+    "id": "num-019",
+    "category": "Tarih",
+    "question": "Osmanlı İmparatorluğu'nun kuruluş yılı geleneksel olarak hangi yıl kabul edilir?",
+    "answer": 1299,
+    "unit": "yıl",
+    "note": "Osman Gazi'nin bağımsızlığını ilan ettiği 1299 yılı, Osmanlı Devleti'nin kuruluşu olarak kabul edilir."
+  },
+  {
+    "id": "num-020",
+    "category": "Tarih",
+    "question": "Amerika Birleşik Devletleri Bağımsızlık Bildirgesi hangi yılda imzalanmıştır?",
+    "answer": 1776,
+    "unit": "yıl",
+    "note": "ABD Bağımsızlık Bildirgesi, 4 Temmuz 1776 tarihinde Philadelphia'da kabul edilmiştir."
+  },
+  {
+    "id": "num-021",
+    "category": "Tarih",
+    "question": "Süveyş Kanalı gemi trafiğine hangi yılda açılmıştır?",
+    "answer": 1869,
+    "unit": "yıl",
+    "note": "Akdeniz ile Kızıldeniz'i bağlayan Süveyş Kanalı, 17 Kasım 1869'da hizmete girmiştir."
+  },
+  {
+    "id": "num-022",
+    "category": "Tarih",
+    "question": "İstanbul Boğazı'ndaki ilk köprü olan 15 Temmuz Şehitler (Boğaziçi) Köprüsü hangi yılda açılmıştır?",
+    "answer": 1973,
+    "unit": "yıl",
+    "note": "Boğaziçi Köprüsü, Cumhuriyet'in 50. yılı kapsamında 30 Ekim 1973'te açılmıştır."
+  },
+  {
+    "id": "num-023",
+    "category": "Tarih",
+    "question": "İkinci Viyana Kuşatması hangi yılda gerçekleşmiştir?",
+    "answer": 1683,
+    "unit": "yıl",
+    "note": "Osmanlı ordusunun Merzifonlu Kara Mustafa Paşa komutasındaki İkinci Viyana Kuşatması 1683'te yapılmıştır."
+  },
+  {
+    "id": "num-024",
+    "category": "Tarih",
+    "question": "Sovyetler Birliği hangi yılda resmen dağılmıştır?",
+    "answer": 1991,
+    "unit": "yıl",
+    "note": "Sovyet Sosyalist Cumhuriyetler Birliği, 26 Aralık 1991 tarihinde resmen sona ermiştir."
+  },
+  {
+    "id": "num-025",
+    "category": "Tarih",
+    "question": "Türkiye, NATO ittifakına hangi yılda üye olmuştur?",
+    "answer": 1952,
+    "unit": "yıl",
+    "note": "Türkiye, 18 Şubat 1952 tarihinde Yunanistan ile birlikte NATO'ya katılmıştır."
+  },
+  {
+    "id": "num-026",
+    "category": "Coğrafya",
+    "question": "Türkiye'de idari olarak toplam kaç il bulunmaktadır?",
+    "answer": 81,
+    "unit": "il",
+    "note": "1999 yılında Düzce'nin il olmasıyla Türkiye'nin il sayısı 81'e ulaşmıştır."
+  },
+  {
+    "id": "num-027",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en yüksek dağı olan Ağrı Dağı'nın yüksekliği kaç metredir?",
+    "answer": 5137,
+    "unit": "metre",
+    "note": "Ağrı Dağı, 5137 metre yüksekliğiyle Türkiye'nin ve Avrupa'ya yakın coğrafyanın en yüksek zirvelerindendir."
+  },
+  {
+    "id": "num-028",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin kara sınır komşusu olduğu toplam kaç ülke vardır?",
+    "answer": 8,
+    "unit": "ülke",
+    "note": "Türkiye'nin Yunanistan, Bulgaristan, Gürcistan, Ermenistan, Azerbaycan, İran, Irak ve Suriye ile kara sınırı vardır."
+  },
+  {
+    "id": "num-029",
+    "category": "Coğrafya",
+    "question": "Amerika Birleşik Devletleri toplam kaç eyaletten oluşmaktadır?",
+    "answer": 50,
+    "unit": "eyalet",
+    "note": "ABD, 1959'da Hawaii'nin katılımıyla birlikte toplam 50 eyaletten oluşmaktadır."
+  },
+  {
+    "id": "num-030",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin resmi coğrafi bölge sayısı kaçtır?",
+    "answer": 7,
+    "unit": "bölge",
+    "note": "1941 Birinci Türk Coğrafya Kongresi'nde Türkiye 7 coğrafi bölgeye ayrılmıştır."
+  },
+  {
+    "id": "num-031",
+    "category": "Coğrafya",
+    "question": "Dünya üzerinde 1 derece aralıklarla toplam kaç meridyen yayı bulunur?",
+    "answer": 360,
+    "unit": "adet",
+    "note": "180 doğu ve 180 batı meridyeni olmak üzere toplam 360 meridyen yayı vardır."
+  },
+  {
+    "id": "num-032",
+    "category": "Coğrafya",
+    "question": "Dünya üzerinde 1 derece aralıklarla toplam kaç paralel dairesi bulunur?",
+    "answer": 180,
+    "unit": "adet",
+    "note": "90 kuzey ve 90 güney paraleli olmak üzere toplam 180 paralel dairesi bulunur."
+  },
+  {
+    "id": "num-033",
+    "category": "Coğrafya",
+    "question": "Bursa'daki Uludağ'ın en yüksek zirvesi kaç metredir?",
+    "answer": 2543,
+    "unit": "metre",
+    "note": "Marmara Bölgesi'nin en yüksek noktası olan Uludağ Zirvesi 2543 metre yüksekliğindedir."
+  },
+  {
+    "id": "num-034",
+    "category": "Coğrafya",
+    "question": "Kayseri'de bulunan Erciyes Dağı'nın yüksekliği kaç metredir?",
+    "answer": 3917,
+    "unit": "metre",
+    "note": "İç Anadolu'nun en yüksek dağı olan sönmüş yanardağ Erciyes, 3917 metre yüksekliğindedir."
+  },
+  {
+    "id": "num-035",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç kilometredir?",
+    "answer": 1355,
+    "unit": "km",
+    "note": "Sivas'tan doğup Karadeniz'e dökülen Kızılırmak, 1355 km ile Türkiye sınırları içindeki en uzun nehirdir."
+  },
+  {
+    "id": "num-036",
+    "category": "Coğrafya",
+    "question": "Ardışık iki meridyen arasındaki yerel saat farkı kaç dakikadır?",
+    "answer": 4,
+    "unit": "dakika",
+    "note": "Dünya 360 derecelik dönüşünü 1440 dakikada tamamladığı için her meridyen arası 4 dakikadır."
+  },
+  {
+    "id": "num-037",
+    "category": "Coğrafya",
+    "question": "Ardışık iki paralel dairesi arasındaki kuş uçuşu mesafe kaç kilometredir?",
+    "answer": 111,
+    "unit": "km",
+    "note": "Dünya üzerindeki her ardışık iki paralel dairesi arası standart olarak 111 km kabul edilir."
+  },
+  {
+    "id": "num-038",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en doğusu ile en batısı arasındaki yerel saat farkı kaç dakikadır?",
+    "answer": 76,
+    "unit": "dakika",
+    "note": "Türkiye 26° ile 45° doğu meridyenleri arasında yer aldığı için 19 meridyenlik fark 76 dakikaya eşittir."
+  },
+  {
+    "id": "num-039",
+    "category": "Coğrafya",
+    "question": "Türkiye'nin en kuzeyi ile en güneyi arasındaki kuş uçuşu mesafe standart coğrafya hesabına göre kaç kilometredir?",
+    "answer": 666,
+    "unit": "km",
+    "note": "36° ile 42° kuzey paralelleri arasındaki 6 derecelik fark 666 km kuş uçuşu mesafeye karşılık gelir."
+  },
+  {
+    "id": "num-040",
+    "category": "Coğrafya",
+    "question": "Afrika kıtasının en yüksek dağı olan Kilimanjaro Dağı'nın yüksekliği kaç metredir?",
+    "answer": 5895,
+    "unit": "metre",
+    "note": "Tanzanya'da bulunan Kilimanjaro Dağı, 5895 metre yüksekliğiyle Afrika'nın en yüksek noktasıdır."
+  },
+  {
+    "id": "num-041",
+    "category": "Coğrafya",
+    "question": "Japonya'nın simgesi olan Fuji Dağı'nın yüksekliği kaç metredir?",
+    "answer": 3776,
+    "unit": "metre",
+    "note": "Honşu Adası'ndaki Fuji Dağı, 3776 metre ile Japonya'nın en yüksek zirvesidir."
+  },
+  {
+    "id": "num-042",
+    "category": "Coğrafya",
+    "question": "Ekvator çizgisinin toplam uzunluğu kaç kilometredir?",
+    "answer": 40075,
+    "unit": "km",
+    "note": "Dünya'nın Ekvator çevresi standart jeodezik ölçüme göre 40075 kilometredir."
+  },
+  {
+    "id": "num-043",
+    "category": "Coğrafya",
+    "question": "Atlas ve Büyük Okyanus'u birbirine bağlayan Panama Kanalı'nın toplam uzunluğu kaç kilometredir?",
+    "answer": 82,
+    "unit": "km",
+    "note": "Panama Kanalı, toplam 82 kilometre uzunluğuyla gemilerin kıta dolaşmadan geçişini sağlar."
+  },
+  {
+    "id": "num-044",
+    "category": "Coğrafya",
+    "question": "Moskova ile Vladivostok arasındaki Trans-Sibirya Demiryolu'nun uzunluğu kaç kilometredir?",
+    "answer": 9289,
+    "unit": "km",
+    "note": "Trans-Sibirya Demiryolu, 9289 km uzunluğuyla dünyanın en uzun tek parça demiryolu hattıdır."
+  },
+  {
+    "id": "num-045",
+    "category": "Coğrafya",
+    "question": "Dünyanın en yüksek şelalesi olan Venezuela'daki Angel Şelalesi'nin yüksekliği kaç metredir?",
+    "answer": 979,
+    "unit": "metre",
+    "note": "Canaima Ulusal Parkı'ndaki Angel Şelalesi, 979 metre yüksekliğiyle dünyanın en yüksek şelalesidir."
+  },
+  {
+    "id": "num-046",
+    "category": "Coğrafya",
+    "question": "Dünyanın en uzun orta açıklıklı asma köprüsü olan 1915 Çanakkale Köprüsü'nün orta açıklığı kaç metredir?",
+    "answer": 2023,
+    "unit": "metre",
+    "note": "1915 Çanakkale Köprüsü'nün 2023 metrelik orta açıklığı, Cumhuriyet'in 100. yılını simgeler."
+  },
+  {
+    "id": "num-047",
+    "category": "Coğrafya",
+    "question": "Karadeniz'e kıyısı olan toplam kaç ülke vardır?",
+    "answer": 6,
+    "unit": "ülke",
+    "note": "Türkiye, Bulgaristan, Romanya, Ukrayna, Rusya ve Gürcistan Karadeniz'e kıyısı olan 6 ülkedir."
+  },
+  {
+    "id": "num-048",
+    "category": "Coğrafya",
+    "question": "Hazar Denizi'ne kıyısı olan toplam kaç ülke vardır?",
+    "answer": 5,
+    "unit": "ülke",
+    "note": "Azerbaycan, İran, Kazakistan, Rusya ve Türkmenistan Hazar Denizi'ne kıyısı olan 5 ülkedir."
+  },
+  {
+    "id": "num-049",
+    "category": "Coğrafya",
+    "question": "Türkiye'de Marmara Denizi'ne kıyısı olan toplam kaç il vardır?",
+    "answer": 7,
+    "unit": "il",
+    "note": "İstanbul, Kocaeli, Yalova, Bursa, Balıkesir, Çanakkale ve Tekirdağ Marmara Denizi'ne kıyısı olan 7 ildir."
+  },
+  {
+    "id": "num-050",
+    "category": "Coğrafya",
+    "question": "Güney Amerika'nın en yüksek dağı olan Aconcagua Dağı'nın yüksekliği kaç metredir?",
+    "answer": 6961,
+    "unit": "metre",
+    "note": "Arjantin'deki And Dağları'nda yer alan Aconcagua, 6961 metre yüksekliğindedir."
+  },
+  {
+    "id": "num-051",
+    "category": "Bilim & Teknoloji",
+    "question": "Periyodik tabloda IUPAC tarafından resmi olarak onaylanmış toplam kaç element bulunmaktadır?",
+    "answer": 118,
+    "unit": "adet",
+    "note": "Hidrojen'den Oganesson'a kadar periyodik tabloda 118 onaylı element yer alır."
+  },
+  {
+    "id": "num-052",
+    "category": "Bilim & Teknoloji",
+    "question": "Yetişkin bir insan vücudunda toplam kaç kemik bulunur?",
+    "answer": 206,
+    "unit": "adet",
+    "note": "Bebeklikte daha fazla olan kemikler zamanla kaynaşarak yetişkinlikte 206 kemiğe iner."
+  },
+  {
+    "id": "num-053",
+    "category": "Bilim & Teknoloji",
+    "question": "Güneş Sistemi'nde Uluslararası Astronomi Birliği'ne (IAU) göre kaç gezegen vardır?",
+    "answer": 8,
+    "unit": "adet",
+    "note": "2006 yılında Plüton'un cüce gezegen sayılmasıyla Güneş Sistemi'ndeki gezegen sayısı 8 olarak belirlenmiştir."
+  },
+  {
+    "id": "num-054",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart deniz seviyesi basıncında saf su kaç santigrat derecede kaynar?",
+    "answer": 100,
+    "unit": "derece",
+    "note": "1 atmosfer basınç altında saf su tam olarak 100 santigrat derecede kaynamaya başlar."
+  },
+  {
+    "id": "num-055",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart deniz seviyesi basıncında saf su kaç santigrat derecede donar?",
+    "answer": 0,
+    "unit": "derece",
+    "note": "Santigrat (Celsius) sıcaklık ölçeğinde saf suyun donma noktası 0 derece olarak tanımlanmıştır."
+  },
+  {
+    "id": "num-056",
+    "category": "Bilim & Teknoloji",
+    "question": "Sağlıklı bir insan hücresinde normal şartlarda toplam kaç kromozom bulunur?",
+    "answer": 46,
+    "unit": "adet",
+    "note": "İnsan vücut hücrelerinde 23 çift halinde toplam 46 kromozom yer alır."
+  },
+  {
+    "id": "num-057",
+    "category": "Bilim & Teknoloji",
+    "question": "Bilgisayar biliminde 1 bayt (byte) kaç bitten oluşur?",
+    "answer": 8,
+    "unit": "bit",
+    "note": "Modern bilişim sistemlerinde 1 bayt standart olarak 8 bitlik veri birimidir."
+  },
+  {
+    "id": "num-058",
+    "category": "Bilim & Teknoloji",
+    "question": "İkili (binary) sisteme göre 1 kibibayt (geleneksel 1 KB) kaç bayta eşittir?",
+    "answer": 1024,
+    "unit": "bayt",
+    "note": "İkili sistemde 2 üzeri 10 değeri olan 1024 bayt bir kibibaytı oluşturur."
+  },
+  {
+    "id": "num-059",
+    "category": "Bilim & Teknoloji",
+    "question": "Karbon elementinin atom çekirdeğinde kaç proton bulunur?",
+    "answer": 6,
+    "unit": "adet",
+    "note": "Karbonun atom numarası 6'dır ve çekirdeğinde 6 proton bulunur."
+  },
+  {
+    "id": "num-060",
+    "category": "Bilim & Teknoloji",
+    "question": "Altın (Au) elementinin atom çekirdeğinde kaç proton bulunur?",
+    "answer": 79,
+    "unit": "adet",
+    "note": "Altın, periyodik tabloda 79 atom numarasına sahip değerli bir metaldir."
+  },
+  {
+    "id": "num-061",
+    "category": "Bilim & Teknoloji",
+    "question": "Yetişkin bir insanda yirmilik dişler dahil toplam kaç kalıcı diş bulunur?",
+    "answer": 32,
+    "unit": "adet",
+    "note": "Üst ve alt çenede 16'şar adet olmak üzere yetişkin insan ağzında 32 kalıcı diş yer alır."
+  },
+  {
+    "id": "num-062",
+    "category": "Bilim & Teknoloji",
+    "question": "Apollo 11 göreviyle Ay'a ilk insanlı iniş hangi yılda gerçekleşmiştir?",
+    "answer": 1969,
+    "unit": "yıl",
+    "note": "Neil Armstrong ve Buzz Aldrin, 20 Temmuz 1969'da Ay yüzeyine ayak basmıştır."
+  },
+  {
+    "id": "num-063",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsan kalbi toplam kaç odacıktan oluşur?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "İnsan kalbi iki kulakçık ve iki karıncık olmak üzere 4 odacıktan oluşur."
+  },
+  {
+    "id": "num-064",
+    "category": "Bilim & Teknoloji",
+    "question": "İlk iPhone akıllı telefonu Apple tarafından hangi yılda tanıtılmıştır?",
+    "answer": 2007,
+    "unit": "yıl",
+    "note": "Steve Jobs, ilk iPhone modelini 9 Ocak 2007 tarihinde tanıtmıştır."
+  },
+  {
+    "id": "num-065",
+    "category": "Bilim & Teknoloji",
+    "question": "World Wide Web (WWW), Tim Berners-Lee tarafından hangi yılda icat edilmiştir?",
+    "answer": 1989,
+    "unit": "yıl",
+    "note": "Tim Berners-Lee, 1989 yılında CERN'de çalışırken World Wide Web'in temelini atmıştır."
+  },
+  {
+    "id": "num-066",
+    "category": "Bilim & Teknoloji",
+    "question": "İnsanlığın ilk yapay uydusu Sputnik 1 uzaya hangi yılda fırlatılmıştır?",
+    "answer": 1957,
+    "unit": "yıl",
+    "note": "Sovyetler Birliği, 4 Ekim 1957'de Sputnik 1'i yörüngeye fırlatarak uzay çağını başlatmıştır."
+  },
+  {
+    "id": "num-067",
+    "category": "Bilim & Teknoloji",
+    "question": "Yuri Gagarin uzaya çıkan ilk insan olarak tarihe hangi yılda geçmiştir?",
+    "answer": 1961,
+    "unit": "yıl",
+    "note": "Yuri Gagarin, 12 Nisan 1961 tarihinde Vostok 1 uzay aracıyla Dünya yörüngesine çıkmıştır."
+  },
+  {
+    "id": "num-068",
+    "category": "Bilim & Teknoloji",
+    "question": "DNA'nın çift sarmal yapısı James Watson ve Francis Crick tarafından hangi yılda yayımlanmıştır?",
+    "answer": 1953,
+    "unit": "yıl",
+    "note": "DNA'nın çift sarmal modelini açıklayan ünlü makale Nisan 1953'te Nature dergisinde yayımlanmıştır."
+  },
+  {
+    "id": "num-069",
+    "category": "Bilim & Teknoloji",
+    "question": "HTTP protokolünde 'Sayfa Bulunamadı' (Not Found) anlamına gelen durum kodu kaçtır?",
+    "answer": 404,
+    "unit": "kod",
+    "note": "404 hata kodu, istemcinin talep ettiği kaynağın sunucuda bulunamadığını gösterir."
+  },
+  {
+    "id": "num-070",
+    "category": "Bilim & Teknoloji",
+    "question": "Geometride bir tam çember kaç derecedir?",
+    "answer": 360,
+    "unit": "derece",
+    "note": "Bir tam dairenin merkez açısı standart açı ölçümünde 360 derecedir."
+  },
+  {
+    "id": "num-071",
+    "category": "Bilim & Teknoloji",
+    "question": "Öklid geometrisinde bir üçgenin iç açılarının toplamı kaç derecedir?",
+    "answer": 180,
+    "unit": "derece",
+    "note": "Düzlemdeki her üçgenin üç iç açısının toplamı her zaman 180 derecedir."
+  },
+  {
+    "id": "num-072",
+    "category": "Bilim & Teknoloji",
+    "question": "Artık yıl olmayan standart bir yılda toplam kaç saat vardır?",
+    "answer": 8760,
+    "unit": "saat",
+    "note": "365 günün her biri 24 saat olduğundan standart bir yıl tam 8760 saat sürer."
+  },
+  {
+    "id": "num-073",
+    "category": "Bilim & Teknoloji",
+    "question": "Standart bir günde toplam kaç saniye vardır?",
+    "answer": 86400,
+    "unit": "saniye",
+    "note": "24 saatlik bir gün, 1440 dakika ve toplam 86400 saniyeden oluşur."
+  },
+  {
+    "id": "num-074",
+    "category": "Bilim & Teknoloji",
+    "question": "İnternette güvenli HTTPS bağlantıları için kullanılan varsayılan port numarası kaçtır?",
+    "answer": 443,
+    "unit": "port",
+    "note": "HTTP için 80, şifreli HTTPS trafiği için ise varsayılan olarak 443 numaralı port kullanılır."
+  },
+  {
+    "id": "num-075",
+    "category": "Bilim & Teknoloji",
+    "question": "Marie Curie ilk Nobel Ödülü'nü (Fizik) hangi yılda kazanmıştır?",
+    "answer": 1903,
+    "unit": "yıl",
+    "note": "Marie Curie, 1903 yılında Nobel Fizik Ödülü'nü kazanarak bu ödülü alan ilk kadın olmuştur."
+  },
+  {
+    "id": "num-076",
+    "category": "Spor",
+    "question": "Standart bir futbol maçı uzatmalar hariç toplam kaç dakika sürer?",
+    "answer": 90,
+    "unit": "dakika",
+    "note": "Bir futbol karşılaşması 45'er dakikalık iki devre halinde toplam 90 dakika oynanır."
+  },
+  {
+    "id": "num-077",
+    "category": "Spor",
+    "question": "Bir futbol takımında maç başlangıcında sahada kaç oyuncu bulunur?",
+    "answer": 11,
+    "unit": "kişi",
+    "note": "Her futbol takımı kaleci dahil toplam 11 oyuncuyla sahaya çıkar."
+  },
+  {
+    "id": "num-078",
+    "category": "Spor",
+    "question": "Futbolda penaltı noktası kale çizgisinden kaç metre uzaklıktadır?",
+    "answer": 11,
+    "unit": "metre",
+    "note": "IFAB oyun kurallarına göre penaltı noktası kale çizgisinin tam 11 metre uzağındadır."
+  },
+  {
+    "id": "num-079",
+    "category": "Spor",
+    "question": "FIBA kurallarına göre bir basketbol maçının normal süresi toplam kaç dakikadır?",
+    "answer": 40,
+    "unit": "dakika",
+    "note": "FIBA maçları 10'ar dakikalık dört periyot halinde toplam 40 dakika oynanır."
+  },
+  {
+    "id": "num-080",
+    "category": "Spor",
+    "question": "NBA kurallarına göre bir basketbol maçının normal süresi toplam kaç dakikadır?",
+    "answer": 48,
+    "unit": "dakika",
+    "note": "NBA karşılaşmaları 12'şer dakikalık dört periyot halinde toplam 48 dakika sürer."
+  },
+  {
+    "id": "num-081",
+    "category": "Spor",
+    "question": "Standart bir basketbol potası çemberinin yerden yüksekliği kaç santimetredir?",
+    "answer": 305,
+    "unit": "cm",
+    "note": "Resmi basketbol kurallarında çember yüksekliği 10 fit, yani 305 santimetredir."
+  },
+  {
+    "id": "num-082",
+    "category": "Spor",
+    "question": "Standart bir salon voleybolu takımında sahada aynı anda kaç oyuncu yer alır?",
+    "answer": 6,
+    "unit": "kişi",
+    "note": "Voleybolda her takım file önünde 3, arka alanda 3 olmak üzere 6 oyuncuyla oynar."
+  },
+  {
+    "id": "num-083",
+    "category": "Spor",
+    "question": "Modern Olimpiyat Oyunları ilk kez hangi yılda Atina'da düzenlenmiştir?",
+    "answer": 1896,
+    "unit": "yıl",
+    "note": "İlk modern Yaz Olimpiyatları, 1896 yılında Yunanistan'ın başkenti Atina'da yapılmıştır."
+  },
+  {
+    "id": "num-084",
+    "category": "Spor",
+    "question": "İlk FIFA Dünya Kupası hangi yılda Uruguay'da düzenlenmiştir?",
+    "answer": 1930,
+    "unit": "yıl",
+    "note": "1930 yılında Uruguay'da düzenlenen ilk Dünya Kupası'nı ev sahibi Uruguay kazanmıştır."
+  },
+  {
+    "id": "num-085",
+    "category": "Spor",
+    "question": "Galatasaray futbol takımı UEFA Kupası'nı hangi yılda kazanmıştır?",
+    "answer": 2000,
+    "unit": "yıl",
+    "note": "Galatasaray, 17 Mayıs 2000 tarihinde Kopenhag'da Arsenal'i yenerek UEFA Kupası'nı kazanmıştır."
+  },
+  {
+    "id": "num-086",
+    "category": "Spor",
+    "question": "Türkiye A Milli Futbol Takımı FIFA Dünya Kupası'nda dünya üçüncüsü olduğu turnuvayı hangi yılda oynamıştır?",
+    "answer": 2002,
+    "unit": "yıl",
+    "note": "Türkiye, Güney Kore ve Japonya'nın ortak düzenlediği 2002 Dünya Kupası'nda üçüncü olmuştur."
+  },
+  {
+    "id": "num-087",
+    "category": "Spor",
+    "question": "Resmi bir maraton yarışının mesafesi tam olarak kaç metredir?",
+    "answer": 42195,
+    "unit": "metre",
+    "note": "Dünya Atletizm Birliği kurallarına göre resmi maraton parkuru 42195 metredir."
+  },
+  {
+    "id": "num-088",
+    "category": "Spor",
+    "question": "Standart bir olimpik yüzme havuzunun uzunluğu kaç metredir?",
+    "answer": 50,
+    "unit": "metre",
+    "note": "Olimpik standartlardaki uzun kulvar yüzme havuzları tam 50 metre uzunluğundadır."
+  },
+  {
+    "id": "num-089",
+    "category": "Spor",
+    "question": "Standart bir açık hava atletizm pistinde iç kulvardan bir tam tur kaç metredir?",
+    "answer": 400,
+    "unit": "metre",
+    "note": "Uluslararası standartlardaki atletizm pistlerinin bir tam turu 400 metredir."
+  },
+  {
+    "id": "num-090",
+    "category": "Spor",
+    "question": "Profesyonel boksta erkekler dünya şampiyonluğu unvan maçları en fazla kaç raunt sürer?",
+    "answer": 12,
+    "unit": "raunt",
+    "note": "Modern profesyonel boksta dünya şampiyonluğu maçları 3'er dakikalık 12 raunt üzerinden yapılır."
+  },
+  {
+    "id": "num-091",
+    "category": "Spor",
+    "question": "Standart bir golf sahasında tam bir tur kaç delikten oluşur?",
+    "answer": 18,
+    "unit": "adet",
+    "note": "Standart profesyonel golf turları 18 delik tamamlanarak oynanır."
+  },
+  {
+    "id": "num-092",
+    "category": "Spor",
+    "question": "Standart bir bowling oyununda bir oyuncunun elde edebileceği en yüksek (kusursuz) puan kaçtır?",
+    "answer": 300,
+    "unit": "puan",
+    "note": "Arka arkaya 12 strike yaparak ulaşılan 300 puan, bowlingde kusursuz oyun olarak adlandırılır."
+  },
+  {
+    "id": "num-093",
+    "category": "Spor",
+    "question": "Standart bir bowling kulvarında her frame (tur) başında kaç lobut dizilir?",
+    "answer": 10,
+    "unit": "adet",
+    "note": "Bowlingde üçgen formasyonda dizilen toplam 10 lobut devrilmeye çalışılır."
+  },
+  {
+    "id": "num-094",
+    "category": "Spor",
+    "question": "Bir satranç tahtasında toplam kaç kare bulunur?",
+    "answer": 64,
+    "unit": "adet",
+    "note": "Satranç tahtası 8x8 düzeninde 32 açık ve 32 koyu olmak üzere 64 kareden oluşur."
+  },
+  {
+    "id": "num-095",
+    "category": "Spor",
+    "question": "Bir satranç oyununa başlarken tahtada toplam kaç taş yer alır?",
+    "answer": 32,
+    "unit": "adet",
+    "note": "Beyaz ve siyah oyuncuların 16'şar taşından oluşan toplam 32 taşla oyuna başlanır."
+  },
+  {
+    "id": "num-096",
+    "category": "Spor",
+    "question": "Olimpiyat bayrağındaki iç içe geçmiş halka sayısı kaçtır?",
+    "answer": 5,
+    "unit": "adet",
+    "note": "Olimpiyat bayrağındaki 5 halka, dünyanın beş yerleşik kıtasının birliğini temsil eder."
+  },
+  {
+    "id": "num-097",
+    "category": "Spor",
+    "question": "Masa tenisinde bir seti kazanmak için en az iki sayı farkla ulaşılması gereken standart sayı kaçtır?",
+    "answer": 11,
+    "unit": "sayı",
+    "note": "ITTF kurallarına göre masa tenisinde setler 11 sayı üzerinden oynanır."
+  },
+  {
+    "id": "num-098",
+    "category": "Spor",
+    "question": "Hentbolda bir takım maç sırasında kaleci dahil sahada kaç oyuncu bulundurur?",
+    "answer": 7,
+    "unit": "kişi",
+    "note": "Hentbol maçlarında her takım 1 kaleci ve 6 saha oyuncusu olmak üzere 7 kişiyle mücadele eder."
+  },
+  {
+    "id": "num-099",
+    "category": "Spor",
+    "question": "Standart 8 top Amerikan bilardosunda beyaz top hariç toplam kaç numaralı top vardır?",
+    "answer": 15,
+    "unit": "adet",
+    "note": "Amerikan bilardosunda 1'den 15'e kadar numaralandırılmış toplam 15 hedef topu bulunur."
+  },
+  {
+    "id": "num-100",
+    "category": "Spor",
+    "question": "Türkiye Süper Ligi'nin (eski adıyla Milli Lig) ilk sezonu hangi yılda başlamıştır?",
+    "answer": 1959,
+    "unit": "yıl",
+    "note": "Türkiye'nin en üst düzey ulusal futbol ligi ilk kez 1959 yılında Milli Lig adıyla başlamıştır."
+  },
+  {
+    "id": "num-101",
+    "category": "Kültür & Sanat",
+    "question": "Standart bir konser piyanosunda siyah ve beyaz toplam kaç tuş bulunur?",
+    "answer": 88,
+    "unit": "adet",
+    "note": "Standart piyanolar 52 beyaz ve 36 siyah olmak üzere toplam 88 tuşa sahiptir."
+  },
+  {
+    "id": "num-102",
+    "category": "Kültür & Sanat",
+    "question": "Standart bir akustik veya klasik gitarda kaç tel vardır?",
+    "answer": 6,
+    "unit": "adet",
+    "note": "Standart gitarlar mi, la, re, sol, si ve mi seslerine akort edilen 6 telden oluşur."
+  },
+  {
+    "id": "num-103",
+    "category": "Kültür & Sanat",
+    "question": "Standart bir kemanda kaç tel bulunur?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Keman, sol, re, la ve mi seslerine akortlanan 4 tele sahiptir."
+  },
+  {
+    "id": "num-104",
+    "category": "Kültür & Sanat",
+    "question": "Mehmet Akif Ersoy'un yazdığı İstiklal Marşı toplam kaç kıtadan oluşmaktadır?",
+    "answer": 10,
+    "unit": "kıta",
+    "note": "İstiklal Marşı 10 kıta ve toplam 41 dizeden oluşur; resmi törenlerde ilk iki kıtası okunur."
+  },
+  {
+    "id": "num-105",
+    "category": "Kültür & Sanat",
+    "question": "İstiklal Marşı TBMM tarafından hangi yılda milli marş olarak kabul edilmiştir?",
+    "answer": 1921,
+    "unit": "yıl",
+    "note": "İstiklal Marşı, 12 Mart 1921 tarihinde TBMM tarafından Türkiye'nin milli marşı ilan edilmiştir."
+  },
+  {
+    "id": "num-106",
+    "category": "Kültür & Sanat",
+    "question": "Yazar Orhan Pamuk Nobel Edebiyat Ödülü'nü hangi yılda kazanmıştır?",
+    "answer": 2006,
+    "unit": "yıl",
+    "note": "Orhan Pamuk, 2006 yılında Nobel Edebiyat Ödülü'nü kazanan ilk Türk yazar olmuştur."
+  },
+  {
+    "id": "num-107",
+    "category": "Kültür & Sanat",
+    "question": "Sertab Erener 'Everyway That I Can' şarkısıyla Eurovision Şarkı Yarışması'nı hangi yılda kazanmıştır?",
+    "answer": 2003,
+    "unit": "yıl",
+    "note": "Sertab Erener, 2003 yılında Letonya'nın Riga kentinde Türkiye'ye ilk Eurovision birinciliğini getirmiştir."
+  },
+  {
+    "id": "num-108",
+    "category": "Kültür & Sanat",
+    "question": "İlk Akademi Ödülleri (Oscar) töreni hangi yılda düzenlenmiştir?",
+    "answer": 1929,
+    "unit": "yıl",
+    "note": "İlk Oscar töreni 16 Mayıs 1929 tarihinde Hollywood'da düzenlenmiştir."
+  },
+  {
+    "id": "num-109",
+    "category": "Kültür & Sanat",
+    "question": "Paris'in simgesi Eyfel Kulesi hangi yılda inşa edilip açılmıştır?",
+    "answer": 1889,
+    "unit": "yıl",
+    "note": "Eyfel Kulesi, 1889 Paris Dünya Fuarı için Gustave Eiffel tarafından inşa edilmiştir."
+  },
+  {
+    "id": "num-110",
+    "category": "Kültür & Sanat",
+    "question": "İstanbul'daki tarihi Sultanahmet Camii'nin toplam kaç minaresi vardır?",
+    "answer": 6,
+    "unit": "adet",
+    "note": "Mimar Sedefkar Mehmet Ağa'nın eseri Sultanahmet Camii, 6 minaresiyle ünlüdür."
+  },
+  {
+    "id": "num-111",
+    "category": "Kültür & Sanat",
+    "question": "Mimar Sinan'ın 'ustalık eserim' dediği Edirne'deki Selimiye Camii'nin kaç minaresi vardır?",
+    "answer": 4,
+    "unit": "adet",
+    "note": "Selimiye Camii, her biri üçer şerefeli 4 ince ve yüksek minareye sahiptir."
+  },
+  {
+    "id": "num-112",
+    "category": "Kültür & Sanat",
+    "question": "J.K. Rowling'in yazdığı Harry Potter ana roman serisi toplam kaç kitaptan oluşur?",
+    "answer": 7,
+    "unit": "adet",
+    "note": "Felsefe Taşı'ndan Ölüm Yadigarları'na kadar Harry Potter ana serisi 7 kitaptır."
+  },
+  {
+    "id": "num-113",
+    "category": "Kültür & Sanat",
+    "question": "J.R.R. Tolkien'in Yüzüklerin Efendisi evreninde Tek Yüzük dahil toplam kaç Güç Yüzüğü dövülmüştür?",
+    "answer": 20,
+    "unit": "adet",
+    "note": "Elflere 3, Cücelere 7, İnsanlara 9 ve Karanlık Lord'a 1 olmak üzere toplam 20 Güç Yüzüğü vardır."
+  },
+  {
+    "id": "num-114",
+    "category": "Kültür & Sanat",
+    "question": "Ludwig van Beethoven kariyeri boyunca toplam kaç tamamlanmış senfoni bestelemiştir?",
+    "answer": 9,
+    "unit": "adet",
+    "note": "Beethoven'ın en bilinen eseri olan 9. Senfoni, tamamladığı son senfonisidir."
+  },
+  {
+    "id": "num-115",
+    "category": "Kültür & Sanat",
+    "question": "Geleneksel Japon şiir türü olan haiku toplam kaç heceden oluşur?",
+    "answer": 17,
+    "unit": "hece",
+    "note": "Klasik bir haiku şiiri üç dizede sırasıyla 5-7-5 düzeninde toplam 17 heceden oluşur."
+  },
+  {
+    "id": "num-116",
+    "category": "Kültür & Sanat",
+    "question": "William Shakespeare'in yayımlanan toplam sone (sonnet) sayısı kaçtır?",
+    "answer": 154,
+    "unit": "adet",
+    "note": "Shakespeare'in 1609'da yayımlanan koleksiyonunda toplam 154 sone bulunmaktadır."
+  },
+  {
+    "id": "num-117",
+    "category": "Kültür & Sanat",
+    "question": "Dante Alighieri'nin 'İlahi Komedya' eseri toplam kaç kantodan (bölümden) oluşur?",
+    "answer": 100,
+    "unit": "adet",
+    "note": "Cehennem 34, Araf 33 ve Cennet 33 kanto olmak üzere İlahi Komedya tam 100 kantodur."
+  },
+  {
+    "id": "num-118",
+    "category": "Kültür & Sanat",
+    "question": "Fransa'nın ABD'ye hediye ettiği Özgürlük Heykeli New York'ta hangi yılda açılmıştır?",
+    "answer": 1886,
+    "unit": "yıl",
+    "note": "Özgürlük Heykeli, 28 Ekim 1886 tarihinde New York Limanı'nda resmen açılmıştır."
+  },
+  {
+    "id": "num-119",
+    "category": "Kültür & Sanat",
+    "question": "Türk sinemasının ilk filmi kabul edilen 'Ayastefanos'taki Rus Abidesinin Yıkılışı' hangi yılda çekilmiştir?",
+    "answer": 1914,
+    "unit": "yıl",
+    "note": "Fuat Uzkınay'ın çektiği bu belge film, 14 Kasım 1914'te Türk sinemasının başlangıcı sayılır."
+  },
+  {
+    "id": "num-120",
+    "category": "Kültür & Sanat",
+    "question": "Nuri Bilge Ceylan 'Kış Uykusu' filmiyle Cannes Film Festivali'nde Altın Palmiye ödülünü hangi yılda kazanmıştır?",
+    "answer": 2014,
+    "unit": "yıl",
+    "note": "Kış Uykusu, 2014 yılında 67. Cannes Film Festivali'nde büyük ödül Altın Palmiye'yi kazanmıştır."
+  },
+  {
+    "id": "num-121",
+    "category": "Kültür & Sanat",
+    "question": "Batı müziği teorisinde kromatik dizide bir oktav içinde kaç yarım ses (nota) bulunur?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "Eşit tampere sistemde bir oktav 12 eşit yarım sesten oluşur."
+  },
+  {
+    "id": "num-122",
+    "category": "Kültür & Sanat",
+    "question": "Leonardo da Vinci'nin ünlü Mona Lisa tablosu Paris'teki Louvre Müzesi'nden hangi yılda çalınmıştır?",
+    "answer": 1911,
+    "unit": "yıl",
+    "note": "Mona Lisa, 1911 yılında Vincenzo Peruggia tarafından çalınmış ve iki yıl sonra bulunmuştur."
+  },
+  {
+    "id": "num-123",
+    "category": "Kültür & Sanat",
+    "question": "TRT televizyonu Türkiye'de ilk deneme yayınını hangi yılda gerçekleştirmiştir?",
+    "answer": 1968,
+    "unit": "yıl",
+    "note": "TRT Ankara Televizyonu, 31 Ocak 1968 tarihinde ilk siyah-beyaz deneme yayınını yapmıştır."
+  },
+  {
+    "id": "num-124",
+    "category": "Kültür & Sanat",
+    "question": "Yılmaz Güney ve Şerif Gören'in 'Yol' filmi Cannes Film Festivali'nde Altın Palmiye'yi hangi yılda kazanmıştır?",
+    "answer": 1982,
+    "unit": "yıl",
+    "note": "Yol filmi, 1982 Cannes Film Festivali'nde Altın Palmiye ödülünü kazanarak tarihe geçmiştir."
+  },
+  {
+    "id": "num-125",
+    "category": "Kültür & Sanat",
+    "question": "George Orwell'in ünlü distopik romanı '1984' ilk kez hangi yılda yayımlanmıştır?",
+    "answer": 1949,
+    "unit": "yıl",
+    "note": "George Orwell, 1984 romanını 1948'de tamamlayıp 8 Haziran 1949'da yayımlamıştır."
+  },
+  {
+    "id": "num-126",
+    "category": "Genel Kültür",
+    "question": "Modern Türk alfabesinde toplam kaç harf bulunmaktadır?",
+    "answer": 29,
+    "unit": "harf",
+    "note": "Türk alfabesi 8 ünlü ve 21 ünsüz olmak üzere toplam 29 harften oluşur."
+  },
+  {
+    "id": "num-127",
+    "category": "Genel Kültür",
+    "question": "Modern İngiliz alfabesinde toplam kaç harf bulunmaktadır?",
+    "answer": 26,
+    "unit": "harf",
+    "note": "İngiliz alfabesi A'dan Z'ye toplam 26 Latin harfinden oluşur."
+  },
+  {
+    "id": "num-128",
+    "category": "Genel Kültür",
+    "question": "Standart bir iskambil destesinde jokerler hariç toplam kaç kart vardır?",
+    "answer": 52,
+    "unit": "adet",
+    "note": "Dört farklı seride 13'er kart bulunan standart iskambil destesi 52 karttır."
+  },
+  {
+    "id": "num-129",
+    "category": "Genel Kültür",
+    "question": "Geleneksel okey oyununda sahte okeyler dahil toplam kaç taş bulunur?",
+    "answer": 106,
+    "unit": "adet",
+    "note": "Dört renkte 1'den 13'e kadar ikişer setten 104 taş ve 2 sahte okey ile toplam 106 taş vardır."
+  },
+  {
+    "id": "num-130",
+    "category": "Genel Kültür",
+    "question": "Bir tavla oyununda iki oyuncunun toplam kaç pulu vardır?",
+    "answer": 30,
+    "unit": "adet",
+    "note": "Tavla oyununda her oyuncunun 15'er pulu olmak üzere toplam 30 pul bulunur."
+  },
+  {
+    "id": "num-131",
+    "category": "Genel Kültür",
+    "question": "Standart bir 3x3 Rubik Küpü'nün tüm dış yüzlerindeki küçük karelerin toplam sayısı kaçtır?",
+    "answer": 54,
+    "unit": "adet",
+    "note": "Küpün 6 yüzünün her birinde 9 küçük kare bulunduğu için toplam 54 kare yer alır."
+  },
+  {
+    "id": "num-132",
+    "category": "Genel Kültür",
+    "question": "Bir hafta toplam kaç saatten oluşur?",
+    "answer": 168,
+    "unit": "saat",
+    "note": "7 günün her biri 24 saat olduğundan bir hafta tam 168 saattir."
+  },
+  {
+    "id": "num-133",
+    "category": "Genel Kültür",
+    "question": "Şubat ayının 29 gün çektiği bir artık yılda toplam kaç gün vardır?",
+    "answer": 366,
+    "unit": "gün",
+    "note": "Artık yıllar standart 365 güne eklenen 29 Şubat ile birlikte 366 gün sürer."
+  },
+  {
+    "id": "num-134",
+    "category": "Genel Kültür",
+    "question": "Miladi takvimde bir yılda 31 gün çeken toplam kaç ay vardır?",
+    "answer": 7,
+    "unit": "ay",
+    "note": "Ocak, Mart, Mayıs, Temmuz, Ağustos, Ekim ve Aralık ayları 31 gün çeker."
+  },
+  {
+    "id": "num-135",
+    "category": "Genel Kültür",
+    "question": "Standart bir 6 yüzlü oyun zarının tüm yüzlerindeki noktaların toplamı kaçtır?",
+    "answer": 21,
+    "unit": "adet",
+    "note": "1'den 6'ya kadar olan sayıların toplamı 21'e eşittir."
+  },
+  {
+    "id": "num-136",
+    "category": "Genel Kültür",
+    "question": "Türk Lirası'ndan 6 sıfır atılarak Yeni Türk Lirası'na (YTL) hangi yılda geçilmiştir?",
+    "answer": 2005,
+    "unit": "yıl",
+    "note": "1 Ocak 2005 tarihinde Türk Lirası'ndan altı sıfır atılarak YTL tedavüle girmiştir."
+  },
+  {
+    "id": "num-137",
+    "category": "Genel Kültür",
+    "question": "Standart bir çift altılı domino setinde toplam kaç taş bulunur?",
+    "answer": 28,
+    "unit": "adet",
+    "note": "0-0'dan 6-6'ya kadar tüm olası ikilileri içeren standart domino seti 28 taştan oluşur."
+  },
+  {
+    "id": "num-138",
+    "category": "Genel Kültür",
+    "question": "Türkiye'nin uluslararası telefon ülke kodu kaçtır?",
+    "answer": 90,
+    "unit": "kod",
+    "note": "Türkiye'ye yurt dışından yapılan aramalarda +90 uluslararası alan kodu kullanılır."
+  },
+  {
+    "id": "num-139",
+    "category": "Genel Kültür",
+    "question": "Türkiye'de polis, itfaiye, ambulans ve jandarmanın birleştirildiği tek acil çağrı numarası kaçtır?",
+    "answer": 112,
+    "unit": "numara",
+    "note": "Türkiye'nin tüm illerinde acil yardım çağrıları 112 Acil Çağrı Merkezi çatısında toplanmıştır."
+  },
+  {
+    "id": "num-140",
+    "category": "Genel Kültür",
+    "question": "Bir düzinede toplam kaç adet bulunur?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "Düzine, aynı türden 12 adet nesneyi ifade eden standart sayma birimidir."
+  },
+  {
+    "id": "num-141",
+    "category": "Genel Kültür",
+    "question": "Bir destede toplam kaç adet bulunur?",
+    "answer": 10,
+    "unit": "adet",
+    "note": "Deste, aynı türden 10 adet nesneyi ifade eden sayma birimidir."
+  },
+  {
+    "id": "num-142",
+    "category": "Genel Kültür",
+    "question": "Uluslararası denizcilik ve havacılıkta 1 deniz mili tam olarak kaç metredir?",
+    "answer": 1852,
+    "unit": "metre",
+    "note": "Uluslararası standartlara göre 1 deniz mili tam olarak 1852 metre olarak tanımlanmıştır."
+  },
+  {
+    "id": "num-143",
+    "category": "Genel Kültür",
+    "question": "Bir kara mili (statute mile) tam olarak kaç fittir (feet)?",
+    "answer": 5280,
+    "unit": "fit",
+    "note": "İngiliz ölçü sisteminde 1 kara mili tam 5280 fit uzunluğundadır."
+  },
+  {
+    "id": "num-144",
+    "category": "Genel Kültür",
+    "question": "Metrik sistemde 1 ton kaç kilograma eşittir?",
+    "answer": 1000,
+    "unit": "kg",
+    "note": "Uluslararası metrik sistemde 1 ton, 1000 kilogram ağırlığa eşittir."
+  },
+  {
+    "id": "num-145",
+    "category": "Genel Kültür",
+    "question": "Bir saatte toplam kaç saniye vardır?",
+    "answer": 3600,
+    "unit": "saniye",
+    "note": "60 dakikanın her biri 60 saniye olduğundan 1 saat tam 3600 saniyedir."
+  },
+  {
+    "id": "num-146",
+    "category": "Genel Kültür",
+    "question": "Standart bir 9x9 Sudoku bulmaca tablosunda toplam kaç hücre bulunur?",
+    "answer": 81,
+    "unit": "adet",
+    "note": "Dokuz satır ve dokuz sütundan oluşan klasik Sudoku tablosunda 81 hücre yer alır."
+  },
+  {
+    "id": "num-147",
+    "category": "Genel Kültür",
+    "question": "Birleşmiş Milletler Güvenlik Konseyi'nin veto hakkına sahip daimi üye sayısı kaçtır?",
+    "answer": 5,
+    "unit": "ülke",
+    "note": "ABD, Rusya, Çin, Birleşik Krallık ve Fransa BM Güvenlik Konseyi'nin 5 daimi üyesidir."
+  },
+  {
+    "id": "num-148",
+    "category": "Genel Kültür",
+    "question": "Geleneksel batı astrolojisinde toplam kaç burç bulunur?",
+    "answer": 12,
+    "unit": "adet",
+    "note": "Koç burcuyla başlayıp Balık burcuyla biten zodyak kuşağında 12 burç yer alır."
+  },
+  {
+    "id": "num-149",
+    "category": "Genel Kültür",
+    "question": "Bir hektarlık alan tam olarak kaç metrekaredir?",
+    "answer": 10000,
+    "unit": "metrekare",
+    "note": "100 metreye 100 metrelik bir karenin alanına eşit olan 1 hektar, 10000 metrekaredir."
+  },
+  {
+    "id": "num-150",
+    "category": "Genel Kültür",
+    "question": "Türkiye'de arazi ölçümünde kullanılan 1 dönüm (dekar) tam olarak kaç metrekaredir?",
+    "answer": 1000,
+    "unit": "metrekare",
+    "note": "Modern ölçü sisteminde 1 dönüm (dekar) tam 1000 metrekareye karşılık gelir."
+  }
+]

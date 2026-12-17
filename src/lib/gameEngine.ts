@@ -3,16 +3,27 @@ import {
   BUZZ_DURATION_MS,
   CORRECT_BASE_POINTS,
   MAX_SPEED_BONUS_POINTS,
+  NUMERIC_EXACT_BONUS_POINTS,
+  NUMERIC_FIRST_POINTS,
+  NUMERIC_QUESTION_COUNT,
+  NUMERIC_QUESTION_DURATION_MS,
+  NUMERIC_REVEAL_DURATION_MS,
+  NUMERIC_SECOND_POINTS,
   REVEAL_DURATION_MS,
   SOLO_CORRECT_POINTS,
   SOLO_INITIAL_LIVES,
+  SOLO_NUMERIC_CLOSE_POINTS,
+  SOLO_NUMERIC_EXACT_POINTS,
+  SOLO_NUMERIC_NEAR_POINTS,
   WRONG_ANSWER_PENALTY,
   type CurrentQuestionState,
+  type NumericRoundPlayerResult,
   type OptionIndex,
   type QuestionCountOption,
   type RoomPlayer,
   type RoomState,
 } from '../types/game';
+import type { NumericCategoryId, NumericQuestion } from '../types/numericQuestion';
 import type { CategoryId, Question } from '../types/question';
 
 export function shuffleArray<T>(items: readonly T[]): T[] {
@@ -454,6 +465,340 @@ export function resolveSoloAnswer(
       score: nextScore,
       correctCount: nextCorrect,
       wrongCount: nextWrong,
+      status: 'playing',
+    },
+  };
+}
+
+/* ===========================
+ * Yakın Tahmin (Sayısal) Modu
+ * =========================== */
+
+export function filterNumericQuestionsBySelection(
+  allQuestions: readonly NumericQuestion[],
+  karmaMode: boolean,
+  categories?: readonly NumericCategoryId[],
+): NumericQuestion[] {
+  if (karmaMode || !categories || categories.length === 0) {
+    return [...allQuestions];
+  }
+  const allowed = new Set<NumericCategoryId>(categories);
+  return allQuestions.filter((q) => allowed.has(q.categoryId));
+}
+
+export function selectNumericQuestionIds(
+  allQuestions: readonly NumericQuestion[],
+  karmaMode: boolean,
+  categories: readonly NumericCategoryId[] | undefined,
+  count: number = NUMERIC_QUESTION_COUNT,
+): string[] {
+  const pool = filterNumericQuestionsBySelection(allQuestions, karmaMode, categories);
+  if (pool.length < count) {
+    throw new Error(
+      `Seçili kategorilerde yeterli sayısal soru yok (gereken: ${count}, mevcut: ${pool.length}).`,
+    );
+  }
+  return shuffleArray(pool)
+    .slice(0, count)
+    .map((q) => q.id);
+}
+
+export function getRemainingNumericMs(
+  question: CurrentQuestionState,
+  serverNow: number,
+): number {
+  const deadline = question.openedAt + NUMERIC_QUESTION_DURATION_MS;
+  return Math.max(0, deadline - serverNow);
+}
+
+export function getRemainingNumericRevealMs(
+  question: CurrentQuestionState,
+  serverNow: number,
+): number {
+  if (question.revealedAt === undefined) {
+    return 0;
+  }
+  const deadline = question.revealedAt + NUMERIC_REVEAL_DURATION_MS;
+  return Math.max(0, deadline - serverNow);
+}
+
+/**
+ * Çok oyunculu Yakın Tahmin turu puanlaması:
+ * - 2 aktif oyuncuda yalnızca en yakın oyuncu (ve eşitliktekiler) +100 puan alır.
+ * - 3 veya 4 aktif oyuncuda 1. en yakın +100, 2. en yakın +50 puan alır (eşitlikler sırayı paylaşır).
+ * - Tam isabet eden her oyuncu ek +50 bonus puan kazanır.
+ * - Tahmin göndermeyen oyuncular 0 puan alır.
+ */
+export function scoreNumericMultiplayerRound(params: {
+  players: Record<string, RoomPlayer> | undefined;
+  guesses: Record<string, number>;
+  answer: number;
+}): NumericRoundPlayerResult[] {
+  const { players, guesses, answer } = params;
+  if (!players) {
+    return [];
+  }
+
+  const entries = Object.entries(players);
+  const participatingCount = entries.filter(
+    ([uid, player]) =>
+      player.connected === true ||
+      (typeof guesses[uid] === 'number' && Number.isFinite(guesses[uid])),
+  ).length;
+
+  const submitted: Array<{
+    uid: string;
+    guess: number;
+    signedDiff: number;
+    absDiff: number;
+    isExact: boolean;
+    joinedAt: number;
+  }> = [];
+
+  const missing: Array<{ uid: string; joinedAt: number }> = [];
+
+  for (const [uid, player] of entries) {
+    const rawGuess = guesses[uid];
+    if (typeof rawGuess === 'number' && Number.isFinite(rawGuess)) {
+      const guess = Math.trunc(rawGuess);
+      const signedDiff = guess - answer;
+      const absDiff = Math.abs(signedDiff);
+      submitted.push({
+        uid,
+        guess,
+        signedDiff,
+        absDiff,
+        isExact: absDiff === 0,
+        joinedAt: player.joinedAt,
+      });
+    } else {
+      missing.push({ uid, joinedAt: player.joinedAt });
+    }
+  }
+
+  submitted.sort((a, b) => {
+    if (a.absDiff !== b.absDiff) {
+      return a.absDiff - b.absDiff;
+    }
+    return a.joinedAt - b.joinedAt;
+  });
+
+  missing.sort((a, b) => a.joinedAt - b.joinedAt);
+
+  const results: NumericRoundPlayerResult[] = [];
+  for (let i = 0; i < submitted.length; i += 1) {
+    const item = submitted[i];
+    const prev = results[i - 1];
+    const rank =
+      prev && prev.absDiff === item.absDiff && prev.rank !== null ? prev.rank : i + 1;
+
+    let rankPoints = 0;
+    if (rank === 1) {
+      rankPoints = NUMERIC_FIRST_POINTS;
+    } else if (rank === 2 && participatingCount >= 3) {
+      rankPoints = NUMERIC_SECOND_POINTS;
+    }
+
+    const exactBonus = item.isExact ? NUMERIC_EXACT_BONUS_POINTS : 0;
+
+    results.push({
+      uid: item.uid,
+      guess: item.guess,
+      signedDiff: item.signedDiff,
+      absDiff: item.absDiff,
+      isExact: item.isExact,
+      rank,
+      pointsDelta: rankPoints + exactBonus,
+    });
+  }
+
+  for (const item of missing) {
+    results.push({
+      uid: item.uid,
+      guess: null,
+      signedDiff: null,
+      absDiff: null,
+      isExact: false,
+      rank: null,
+      pointsDelta: 0,
+    });
+  }
+
+  return results;
+}
+
+export type NumericSoloTier = 'exact' | 'close' | 'near' | 'miss';
+
+export interface NumericSoloEvaluation {
+  guess: number | null;
+  signedDiff: number | null;
+  absDiff: number | null;
+  errorRatio: number | null;
+  tier: NumericSoloTier;
+  pointsDelta: number;
+}
+
+/**
+ * Tek kişilik Yakın Tahmin puanlaması:
+ * - Tam isabet: +150
+ * - %10 hata payı içinde: +100
+ * - %25 hata payı içinde: +50
+ * - Diğer / süre doldu: 0
+ */
+export function evaluateNumericSoloGuess(
+  guess: number | null,
+  answer: number,
+): NumericSoloEvaluation {
+  if (guess === null || !Number.isFinite(guess)) {
+    return {
+      guess: null,
+      signedDiff: null,
+      absDiff: null,
+      errorRatio: null,
+      tier: 'miss',
+      pointsDelta: 0,
+    };
+  }
+
+  const intGuess = Math.trunc(guess);
+  const signedDiff = intGuess - answer;
+  const absDiff = Math.abs(signedDiff);
+
+  if (absDiff === 0) {
+    return {
+      guess: intGuess,
+      signedDiff: 0,
+      absDiff: 0,
+      errorRatio: 0,
+      tier: 'exact',
+      pointsDelta: SOLO_NUMERIC_EXACT_POINTS,
+    };
+  }
+
+  if (answer === 0) {
+    return {
+      guess: intGuess,
+      signedDiff,
+      absDiff,
+      errorRatio: Infinity,
+      tier: 'miss',
+      pointsDelta: 0,
+    };
+  }
+
+  const errorRatio = absDiff / Math.abs(answer);
+  if (errorRatio <= 0.1) {
+    return {
+      guess: intGuess,
+      signedDiff,
+      absDiff,
+      errorRatio,
+      tier: 'close',
+      pointsDelta: SOLO_NUMERIC_CLOSE_POINTS,
+    };
+  }
+
+  if (errorRatio <= 0.25) {
+    return {
+      guess: intGuess,
+      signedDiff,
+      absDiff,
+      errorRatio,
+      tier: 'near',
+      pointsDelta: SOLO_NUMERIC_NEAR_POINTS,
+    };
+  }
+
+  return {
+    guess: intGuess,
+    signedDiff,
+    absDiff,
+    errorRatio,
+    tier: 'miss',
+    pointsDelta: 0,
+  };
+}
+
+export interface SoloNumericGameState {
+  karmaMode: boolean;
+  numericCategories?: NumericCategoryId[];
+  questionIds: string[];
+  currentIndex: number;
+  score: number;
+  exactCount: number;
+  scoredCount: number;
+  missCount: number;
+  status: 'playing' | 'finished';
+}
+
+export function createSoloNumericSession(
+  allQuestions: readonly NumericQuestion[],
+  karmaMode: boolean,
+  categories?: NumericCategoryId[],
+): SoloNumericGameState {
+  const questionIds = selectNumericQuestionIds(
+    allQuestions,
+    karmaMode,
+    categories,
+    NUMERIC_QUESTION_COUNT,
+  );
+  return {
+    karmaMode,
+    numericCategories: karmaMode ? undefined : categories,
+    questionIds,
+    currentIndex: 0,
+    score: 0,
+    exactCount: 0,
+    scoredCount: 0,
+    missCount: 0,
+    status: 'playing',
+  };
+}
+
+export interface SoloNumericStepResult {
+  nextState: SoloNumericGameState;
+  evaluation: NumericSoloEvaluation;
+}
+
+export function resolveSoloNumericAnswer(
+  state: SoloNumericGameState,
+  question: NumericQuestion,
+  guess: number | null,
+): SoloNumericStepResult {
+  const evaluation = evaluateNumericSoloGuess(guess, question.answer);
+  if (state.status !== 'playing') {
+    return { nextState: state, evaluation };
+  }
+
+  const nextScore = state.score + evaluation.pointsDelta;
+  const nextExact = state.exactCount + (evaluation.tier === 'exact' ? 1 : 0);
+  const nextScored = state.scoredCount + (evaluation.pointsDelta > 0 ? 1 : 0);
+  const nextMiss = state.missCount + (evaluation.pointsDelta === 0 ? 1 : 0);
+  const nextIndex = state.currentIndex + 1;
+
+  if (nextIndex >= state.questionIds.length) {
+    return {
+      evaluation,
+      nextState: {
+        ...state,
+        score: nextScore,
+        exactCount: nextExact,
+        scoredCount: nextScored,
+        missCount: nextMiss,
+        status: 'finished',
+      },
+    };
+  }
+
+  return {
+    evaluation,
+    nextState: {
+      ...state,
+      currentIndex: nextIndex,
+      score: nextScore,
+      exactCount: nextExact,
+      scoredCount: nextScored,
+      missCount: nextMiss,
       status: 'playing',
     },
   };

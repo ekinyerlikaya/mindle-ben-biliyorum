@@ -76,8 +76,11 @@ export function buildMatchRow(
       ...base,
       kind: 'solo',
       isWin: false,
-      title: 'Tek başına',
-      subtitle: describeCategories(match.karmaMode, match.categories),
+      title: match.gameMode === 'numeric' ? 'Yakın Tahmin' : 'Tek başına',
+      subtitle:
+        match.gameMode === 'numeric'
+          ? 'Tek başına'
+          : describeCategories(match.karmaMode, match.categories),
     };
   }
 
@@ -88,11 +91,18 @@ export function buildMatchRow(
     .map(([, player]) => player.name)
     .join(', ');
 
+  let subtitle = rivals;
+  if (match.gameMode === 'numeric') {
+    subtitle = rivals ? `Yakın Tahmin • ${rivals}` : 'Yakın Tahmin';
+  } else if (match.hadGoldenQuestion) {
+    subtitle = `Altın Soru • ${rivals}`;
+  }
+
   return {
     ...base,
     kind: 'multiplayer',
     isWin,
     title: isWin ? 'Kazandın' : `${mine.rank}. oldun`,
-    subtitle: match.hadGoldenQuestion ? `Altın Soru • ${rivals}` : rivals,
+    subtitle,
   };
 }

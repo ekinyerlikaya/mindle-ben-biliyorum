@@ -1,12 +1,17 @@
 import { useState } from 'react';
 import { CATEGORIES } from '../../data/categories';
-import type { RoomSettings } from '../../types/game';
+import { NUMERIC_CATEGORIES } from '../../data/numericQuestions';
+import type { GameMode, RoomSettings } from '../../types/game';
+import type { NumericCategoryId } from '../../types/numericQuestion';
 import type { CategoryId } from '../../types/question';
 import { TickIcon } from '../ui/AppIcons';
 import { BottomSheet } from '../ui/BottomSheet';
 import { MainButton } from '../ui/Controls';
 
-export type CategorySelection = Pick<RoomSettings, 'karmaMode' | 'categories'>;
+export type CategorySelection = Pick<
+  RoomSettings,
+  'karmaMode' | 'categories' | 'numericCategories'
+>;
 
 function CheckRow({
   label,
@@ -59,34 +64,52 @@ function CheckRow({
 /** Seçim yalnızca alttaki düğmeyle kaydedilir; dışına dokunmak veya Escape kaydetmeden kapatır. */
 export function CategorySheet({
   settings,
+  gameMode = 'classic',
   onConfirm,
   onClose,
 }: {
   settings: CategorySelection;
+  gameMode?: GameMode;
   onConfirm: (selection: CategorySelection) => void;
   onClose: () => void;
 }) {
+  const isNumeric = gameMode === 'numeric';
   const [karmaMode, setKarmaMode] = useState(settings.karmaMode);
-  const [selected, setSelected] = useState<readonly CategoryId[]>(
+  const [selectedClassic, setSelectedClassic] = useState<readonly CategoryId[]>(
     settings.karmaMode ? [] : (settings.categories ?? []),
   );
+  const [selectedNumeric, setSelectedNumeric] = useState<readonly NumericCategoryId[]>(
+    settings.karmaMode ? [] : (settings.numericCategories ?? []),
+  );
+
+  const selectedCount = isNumeric ? selectedNumeric.length : selectedClassic.length;
 
   const toggleKarma = () => {
-    setSelected([]);
+    setSelectedClassic([]);
+    setSelectedNumeric([]);
     setKarmaMode((previous) => !previous);
   };
 
-  const toggleCategory = (id: CategoryId) => {
+  const toggleClassicCategory = (id: CategoryId) => {
     setKarmaMode(false);
-    setSelected((previous) =>
+    setSelectedClassic((previous) =>
       previous.includes(id)
         ? previous.filter((item) => item !== id)
         : [...previous, id],
     );
   };
 
-  const isEmpty = !karmaMode && selected.length === 0;
-  let buttonLabel = `${selected.length} kategoriyle devam et`;
+  const toggleNumericCategory = (id: NumericCategoryId) => {
+    setKarmaMode(false);
+    setSelectedNumeric((previous) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id],
+    );
+  };
+
+  const isEmpty = !karmaMode && selectedCount === 0;
+  let buttonLabel = `${selectedCount} kategoriyle devam et`;
   if (karmaMode) {
     buttonLabel = 'Karma ile devam et';
   } else if (isEmpty) {
@@ -94,17 +117,26 @@ export function CategorySheet({
   }
 
   const confirm = () => {
-    onConfirm(
-      karmaMode
-        ? { karmaMode: true }
-        : {
-            karmaMode: false,
-            // Dokunma sırası değil, ekrandaki sıra kaydedilir
-            categories: CATEGORIES.map((category) => category.id).filter((id) =>
-              selected.includes(id),
-            ),
-          },
-    );
+    if (karmaMode) {
+      onConfirm({ karmaMode: true });
+      return;
+    }
+    if (isNumeric) {
+      onConfirm({
+        karmaMode: false,
+        numericCategories: NUMERIC_CATEGORIES.map((category) => category.id).filter(
+          (id) => selectedNumeric.includes(id),
+        ),
+      });
+      return;
+    }
+    onConfirm({
+      karmaMode: false,
+      // Dokunma sırası değil, ekrandaki sıra kaydedilir
+      categories: CATEGORIES.map((category) => category.id).filter((id) =>
+        selectedClassic.includes(id),
+      ),
+    });
   };
 
   return (
@@ -113,18 +145,31 @@ export function CategorySheet({
         <>
           <CheckRow
             label="Karma"
-            description="Beş kategoriden karışık sorar"
+            description={
+              isNumeric
+                ? 'Altı kategoriden karışık sorar'
+                : 'Beş kategoriden karışık sorar'
+            }
             checked={karmaMode}
             onToggle={toggleKarma}
           />
-          {CATEGORIES.map((category) => (
-            <CheckRow
-              key={category.id}
-              label={category.name}
-              checked={selected.includes(category.id)}
-              onToggle={() => toggleCategory(category.id)}
-            />
-          ))}
+          {isNumeric
+            ? NUMERIC_CATEGORIES.map((category) => (
+                <CheckRow
+                  key={category.id}
+                  label={category.name}
+                  checked={selectedNumeric.includes(category.id)}
+                  onToggle={() => toggleNumericCategory(category.id)}
+                />
+              ))
+            : CATEGORIES.map((category) => (
+                <CheckRow
+                  key={category.id}
+                  label={category.name}
+                  checked={selectedClassic.includes(category.id)}
+                  onToggle={() => toggleClassicCategory(category.id)}
+                />
+              ))}
 
           <MainButton
             onClick={() => {

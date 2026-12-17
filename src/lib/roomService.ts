@@ -13,6 +13,9 @@ import {
 import {
   ANSWER_HOST_TIMEOUT_MS,
   BUZZ_HOST_TIMEOUT_MS,
+  NUMERIC_HOST_TIMEOUT_MS,
+  NUMERIC_QUESTION_COUNT,
+  NUMERIC_REVEAL_DURATION_MS,
   REVEAL_DURATION_MS,
   ROOM_SLOTS,
   type CurrentQuestionState,
@@ -24,6 +27,7 @@ import {
   type RoomState,
 } from '../types/game';
 import type { AvatarId } from '../types/avatar';
+import type { NumericQuestion } from '../types/numericQuestion';
 import type { CategoryId, Question } from '../types/question';
 import { requireDatabase } from './firebase';
 import {
@@ -33,8 +37,10 @@ import {
   getRoundStartTimestamp,
   getTopScorerIds,
   pickNextHostCandidate,
+  scoreNumericMultiplayerRound,
   selectGoldenQuestionId,
   selectMultiplayerQuestionIds,
+  selectNumericQuestionIds,
 } from './gameEngine';
 
 const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -96,6 +102,36 @@ function isPermissionDenied(error: unknown): boolean {
 }
 
 function buildSettingsPayload(settings: RoomSettings): Record<string, unknown> {
+  const gameMode = settings.gameMode ?? 'classic';
+
+  if (gameMode === 'numeric') {
+    if (
+      !settings.karmaMode &&
+      (!settings.numericCategories || settings.numericCategories.length === 0)
+    ) {
+      throw new RoomError(
+        'INVALID_SETTINGS',
+        'Karma Mod kapalıyken en az 1 kategori seçmelisiniz.',
+      );
+    }
+
+    const payload: Record<string, unknown> = {
+      gameMode: 'numeric',
+      karmaMode: settings.karmaMode,
+      questionCount: NUMERIC_QUESTION_COUNT,
+    };
+
+    if (
+      !settings.karmaMode &&
+      settings.numericCategories &&
+      settings.numericCategories.length > 0
+    ) {
+      payload.numericCategories = settings.numericCategories;
+    }
+
+    return payload;
+  }
+
   if (!settings.karmaMode && (!settings.categories || settings.categories.length === 0)) {
     throw new RoomError(
       'INVALID_SETTINGS',
@@ -104,6 +140,7 @@ function buildSettingsPayload(settings: RoomSettings): Record<string, unknown> {
   }
 
   const payload: Record<string, unknown> = {
+    gameMode: 'classic',
     karmaMode: settings.karmaMode,
     questionCount: settings.questionCount,
   };
@@ -176,6 +213,26 @@ function buildQuestionPayload(params: {
   return payload;
 }
 
+function buildNumericQuestionPayload(params: {
+  index: number;
+  questionId: string;
+  absentPlayers?: Record<string, true>;
+}): Record<string, unknown> {
+  const payload: Record<string, unknown> = {
+    index: params.index,
+    questionId: params.questionId,
+    phase: 'guessing',
+    roundNumber: 1,
+    openedAt: serverTimestamp(),
+  };
+
+  if (params.absentPlayers && Object.keys(params.absentPlayers).length > 0) {
+    payload.absentPlayers = params.absentPlayers;
+  }
+
+  return payload;
+}
+
 function cleanLastResult(result: QuestionLastResult): Record<string, unknown> {
   const payload: Record<string, unknown> = {
     isCorrect: result.isCorrect,
@@ -220,9 +277,11 @@ export async function createRoom(params: {
   const cleanName = normalizePlayerName(params.hostName);
 
   const settings: RoomSettings = {
+    gameMode: params.settings?.gameMode ?? 'classic',
     karmaMode: params.settings?.karmaMode ?? true,
     questionCount: (params.settings?.questionCount ?? 10) as QuestionCountOption,
     categories: params.settings?.categories,
+    numericCategories: params.settings?.numericCategories,
   };
   const settingsPayload = buildSettingsPayload(settings);
 
@@ -575,8 +634,9 @@ export async function startGame(params: {
   hostUid: string;
   room: RoomState;
   allQuestions: readonly Question[];
+  allNumericQuestions?: readonly NumericQuestion[];
 }): Promise<void> {
-  const { room, hostUid, allQuestions } = params;
+  const { room, hostUid, allQuestions, allNumericQuestions } = params;
   if (room.hostId !== hostUid) {
     throw new RoomError('NOT_HOST', 'Oyunu yalnızca oda kurucusu başlatabilir.');
   }
@@ -595,12 +655,20 @@ export async function startGame(params: {
     );
   }
 
-  const questionIds = selectMultiplayerQuestionIds(
-    allQuestions,
-    room.settings.karmaMode,
-    room.settings.categories,
-    room.settings.questionCount,
-  );
+  const isNumeric = room.settings.gameMode === 'numeric';
+  const questionIds = isNumeric
+    ? selectNumericQuestionIds(
+        allNumericQuestions ?? [],
+        room.settings.karmaMode,
+        room.settings.numericCategories,
+        NUMERIC_QUESTION_COUNT,
+      )
+    : selectMultiplayerQuestionIds(
+        allQuestions,
+        room.settings.karmaMode,
+        room.settings.categories,
+        room.settings.questionCount,
+      );
   const firstQuestionId = questionIds[0];
 
   const db = requireDatabase();
@@ -610,6 +678,19 @@ export async function startGame(params: {
   }
 
   const roomRef = ref(db, `rooms/${normalizeRoomCode(params.roomCode)}`);
+  const absentPlayers = buildAbsentPlayersMap(room);
+
+  const firstQuestionPayload = isNumeric
+    ? buildNumericQuestionPayload({
+        index: 0,
+        questionId: firstQuestionId,
+        absentPlayers,
+      })
+    : buildQuestionPayload({
+        index: 0,
+        questionId: firstQuestionId,
+        absentPlayers,
+      });
 
   const updates: Record<string, unknown> = {
     status: 'playing',
@@ -617,11 +698,7 @@ export async function startGame(params: {
     winnerId: null,
     questionIds,
     usedQuestionIds: { [firstQuestionId]: true },
-    currentQuestion: buildQuestionPayload({
-      index: 0,
-      questionId: firstQuestionId,
-      absentPlayers: buildAbsentPlayersMap(room),
-    }),
+    currentQuestion: firstQuestionPayload,
   };
 
   for (const [uid] of playerEntries) {
@@ -1024,6 +1101,198 @@ export async function returnRoomToLobby(
   }
 
   await update(roomRef, updates);
+}
+
+/* ===========================
+ * Yakın Tahmin (Sayısal) Çok Oyunculu Akışı
+ * ===========================
+ * Mevcut database.rules.json ile %100 uyumluluk:
+ * - Her oyuncu kendi tahminini leaderboards/solo/_ng_{roomCode}/{uid} altına yazar
+ *   (mevcut kurallarda auth.uid === $uid yazma ve auth != null okuma iznine sahip;
+ *   bestScore: 0 >= 0 şartı sonraki turlarda güncellemeye izin verir).
+ * - Kurucu rooms/{roomCode} yazma yetkisiyle tur sonucunu currentQuestion/numericResults
+ *   ve güncellenmiş puanları players/{uid}/score altına tek update() ile yazar.
+ */
+
+export interface NumericGuessNode {
+  name: string;
+  bestScore: number;
+  achievedAt: number;
+  matchId?: string;
+  questionIndex?: number;
+  guess?: number;
+}
+
+function numericGuessesPath(roomCode: string): string {
+  return `leaderboards/solo/_ng_${normalizeRoomCode(roomCode)}`;
+}
+
+export function extractNumericRoundGuesses(
+  rawGuesses: Record<string, NumericGuessNode> | null | undefined,
+  matchId: string | undefined,
+  questionIndex: number | undefined,
+): Record<string, number> {
+  const result: Record<string, number> = {};
+  if (!rawGuesses || !matchId || questionIndex === undefined) {
+    return result;
+  }
+  for (const [uid, node] of Object.entries(rawGuesses)) {
+    if (
+      node &&
+      node.matchId === matchId &&
+      node.questionIndex === questionIndex &&
+      typeof node.guess === 'number' &&
+      Number.isFinite(node.guess)
+    ) {
+      result[uid] = Math.trunc(node.guess);
+    }
+  }
+  return result;
+}
+
+export async function submitNumericGuess(params: {
+  roomCode: string;
+  uid: string;
+  playerName: string;
+  matchId: string;
+  questionIndex: number;
+  guess: number;
+}): Promise<void> {
+  if (!Number.isFinite(params.guess)) {
+    return;
+  }
+  const db = requireDatabase();
+  const safeName = params.playerName.trim().slice(0, 24) || 'Oyuncu';
+  const guessRef = ref(db, `${numericGuessesPath(params.roomCode)}/${params.uid}`);
+  await set(guessRef, {
+    name: safeName,
+    bestScore: 0,
+    achievedAt: serverTimestamp(),
+    matchId: params.matchId,
+    questionIndex: params.questionIndex,
+    guess: Math.trunc(params.guess),
+  });
+}
+
+export function subscribeNumericGuesses(
+  roomCode: string,
+  listener: (guesses: Record<string, NumericGuessNode>) => void,
+): () => void {
+  const db = requireDatabase();
+  const guessesRef = ref(db, numericGuessesPath(roomCode));
+  return onValue(guessesRef, (snapshot) => {
+    listener(snapshot.exists() ? (snapshot.val() as Record<string, NumericGuessNode>) : {});
+  });
+}
+
+export async function resolveNumericRound(params: {
+  roomCode: string;
+  room: RoomState;
+  hostUid: string;
+  question: NumericQuestion;
+  guesses: Record<string, number>;
+  serverNow: number;
+}): Promise<void> {
+  const { room, hostUid, question, guesses, serverNow } = params;
+  if (room.hostId !== hostUid) {
+    return;
+  }
+  if (room.settings.gameMode !== 'numeric') {
+    return;
+  }
+  const q = room.currentQuestion;
+  if (!q || q.phase !== 'guessing') {
+    return;
+  }
+
+  const connectedUids = Object.entries(room.players ?? {})
+    .filter(([, player]) => player.connected === true)
+    .map(([uid]) => uid);
+
+  const allSubmitted =
+    connectedUids.length > 0 &&
+    connectedUids.every((uid) => typeof guesses[uid] === 'number');
+  const timedOut = serverNow >= q.openedAt + NUMERIC_HOST_TIMEOUT_MS;
+
+  if (!allSubmitted && !timedOut) {
+    return;
+  }
+
+  const results = scoreNumericMultiplayerRound({
+    players: room.players,
+    guesses,
+    answer: question.answer,
+  });
+
+  const updates: Record<string, unknown> = {
+    'currentQuestion/phase': 'reveal',
+    'currentQuestion/revealedAt': serverTimestamp(),
+    'currentQuestion/numericResults': results,
+  };
+
+  for (const item of results) {
+    const player = room.players?.[item.uid];
+    if (!player) continue;
+    updates[`players/${item.uid}/score`] = player.score + item.pointsDelta;
+    if (item.pointsDelta > 0) {
+      updates[`players/${item.uid}/correctCount`] = player.correctCount + 1;
+    } else {
+      updates[`players/${item.uid}/wrongCount`] = player.wrongCount + 1;
+    }
+  }
+
+  const db = requireDatabase();
+  await update(ref(db, `rooms/${normalizeRoomCode(params.roomCode)}`), updates);
+}
+
+export async function advanceNumericQuestion(params: {
+  roomCode: string;
+  room: RoomState;
+  hostUid: string;
+  serverNow: number;
+}): Promise<void> {
+  const { room, hostUid, serverNow } = params;
+  if (room.hostId !== hostUid) {
+    return;
+  }
+  if (room.settings.gameMode !== 'numeric') {
+    return;
+  }
+  const q = room.currentQuestion;
+  if (!q || q.phase !== 'reveal') {
+    return;
+  }
+  if (q.revealedAt === undefined || serverNow < q.revealedAt + NUMERIC_REVEAL_DURATION_MS) {
+    return;
+  }
+
+  const db = requireDatabase();
+  const roomRef = ref(db, `rooms/${normalizeRoomCode(params.roomCode)}`);
+  const questionIds = room.questionIds ?? [];
+  const nextIndex = q.index + 1;
+
+  if (nextIndex < questionIds.length) {
+    const nextQuestionId = questionIds[nextIndex];
+    await update(roomRef, {
+      [`usedQuestionIds/${nextQuestionId}`]: true,
+      currentQuestion: buildNumericQuestionPayload({
+        index: nextIndex,
+        questionId: nextQuestionId,
+        absentPlayers: buildAbsentPlayersMap(room),
+      }),
+    });
+    return;
+  }
+
+  const topScorers = getTopScorerIds(room.players);
+  const finishUpdates: Record<string, unknown> = {
+    status: 'finished',
+    currentQuestion: null,
+  };
+  if (topScorers.length === 1) {
+    finishUpdates.winnerId = topScorers[0];
+  }
+  await update(roomRef, finishUpdates);
 }
 
 export type { CategoryId, CurrentQuestionState };
