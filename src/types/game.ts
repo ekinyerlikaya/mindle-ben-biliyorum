@@ -72,6 +72,7 @@ export interface CurrentQuestionState {
   eliminatedPlayers?: Record<string, true>;
   absentPlayers?: Record<string, true>;
   eligiblePlayers?: Record<string, true>;
+  playerAnswers?: Record<string, OptionIndex>;
   lastResult?: QuestionLastResult;
 }
 

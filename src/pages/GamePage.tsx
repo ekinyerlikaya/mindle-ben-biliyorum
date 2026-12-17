@@ -192,6 +192,8 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
       getServerNow={getServerNow}
       onBuzz={buzz}
       onSelectOption={selectOption}
+      onLeave={leaveQuietly}
+      isLeaving={leavingRoom !== null}
     />
   );
 }

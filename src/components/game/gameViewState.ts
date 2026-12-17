@@ -13,6 +13,7 @@ import {
   type RoomPlayer,
   type RoomState,
 } from '../../types/game';
+import type { AvatarId } from '../../types/avatar';
 import type { Question } from '../../types/question';
 
 export const WRONG_FLASH_DURATION_MS = 1_500;
@@ -164,12 +165,21 @@ export type OptionVisualVariant =
   | 'correct'
   | 'wrong-mine';
 
+export interface OptionPlayerBadge {
+  uid: string;
+  name: string;
+  avatarId?: AvatarId;
+  isSelf: boolean;
+  isCorrect: boolean;
+}
+
 export interface OptionVisualItem {
   index: OptionIndex;
   letter: 'A' | 'B' | 'C' | 'D';
   text: string;
   variant: OptionVisualVariant;
   rightBadge?: string;
+  selectedBy?: OptionPlayerBadge[];
   interactive: boolean;
 }
 
@@ -250,6 +260,7 @@ export function buildOptions(
   mapper: (index: OptionIndex) => {
     variant: OptionVisualVariant;
     rightBadge?: string;
+    selectedBy?: OptionPlayerBadge[];
     interactive?: boolean;
   },
 ): [OptionVisualItem, OptionVisualItem, OptionVisualItem, OptionVisualItem] {
@@ -262,9 +273,56 @@ export function buildOptions(
       text: question.options[index],
       variant: mapped.variant,
       rightBadge: mapped.rightBadge,
+      selectedBy: mapped.selectedBy,
       interactive: Boolean(mapped.interactive),
     };
   }) as [OptionVisualItem, OptionVisualItem, OptionVisualItem, OptionVisualItem];
+}
+
+function getRevealPlayerAnswersByOption(
+  room: RoomState,
+  myUid: string,
+  question: Question,
+): Record<OptionIndex, OptionPlayerBadge[]> {
+  const byOption: Record<OptionIndex, OptionPlayerBadge[]> = {
+    0: [],
+    1: [],
+    2: [],
+    3: [],
+  };
+
+  const q = room.currentQuestion;
+  if (!q) {
+    return byOption;
+  }
+
+  const answers: Record<string, OptionIndex> = {
+    ...(q.playerAnswers ?? {}),
+  };
+
+  if (
+    q.lastResult?.playerId &&
+    q.lastResult.selectedOption !== undefined &&
+    answers[q.lastResult.playerId] === undefined
+  ) {
+    answers[q.lastResult.playerId] = q.lastResult.selectedOption;
+  }
+
+  const orderedPlayers = getStableOrderedPlayers(room, myUid);
+  for (const player of orderedPlayers) {
+    const picked = answers[player.uid];
+    if (picked === 0 || picked === 1 || picked === 2 || picked === 3) {
+      byOption[picked].push({
+        uid: player.uid,
+        name: player.displayName,
+        avatarId: room.players?.[player.uid]?.avatarId,
+        isSelf: player.isSelf,
+        isCorrect: picked === question.correctIndex,
+      });
+    }
+  }
+
+  return byOption;
 }
 
 export function deriveGameViewState(params: {
@@ -297,6 +355,9 @@ export function deriveGameViewState(params: {
   // 1) REVEAL FAZI (Durum 6 ve Durum 10)
   if (q.phase === 'reveal') {
     const res = q.lastResult;
+    const answersByOption = getRevealPlayerAnswersByOption(room, myUid, question);
+    const badgesFor = (idx: OptionIndex): OptionPlayerBadge[] | undefined =>
+      answersByOption[idx].length > 0 ? answersByOption[idx] : undefined;
 
     // Durum 6: Ben doğru bildim
     if (res?.isCorrect && res.playerId === myUid) {
@@ -312,8 +373,8 @@ export function deriveGameViewState(params: {
         },
         options: buildOptions(question, (idx) =>
           idx === question.correctIndex
-            ? { variant: 'correct' }
-            : { variant: 'recessed-outline-light' },
+            ? { variant: 'correct', selectedBy: badgesFor(idx) }
+            : { variant: 'recessed-outline-light', selectedBy: badgesFor(idx) },
         ),
         buzzer: 'hidden',
         wrongFlashRemainingMs: 0,
@@ -336,8 +397,8 @@ export function deriveGameViewState(params: {
         },
         options: buildOptions(question, (idx) =>
           idx === question.correctIndex
-            ? { variant: 'correct' }
-            : { variant: 'recessed-outline-light' },
+            ? { variant: 'correct', selectedBy: badgesFor(idx) }
+            : { variant: 'recessed-outline-light', selectedBy: badgesFor(idx) },
         ),
         buzzer: 'hidden',
         wrongFlashRemainingMs: 0,
@@ -359,13 +420,14 @@ export function deriveGameViewState(params: {
           icon: 'cross-crimson',
         },
         options: buildOptions(question, (idx) => {
+          const selectedBy = badgesFor(idx);
           if (idx === question.correctIndex) {
-            return { variant: 'correct', rightBadge: 'Doğru cevap' };
+            return { variant: 'correct', rightBadge: 'Doğru cevap', selectedBy };
           }
           if (res.selectedOption !== undefined && idx === res.selectedOption) {
-            return { variant: 'wrong-mine', rightBadge: 'Senin cevabın' };
+            return { variant: 'wrong-mine', rightBadge: 'Senin cevabın', selectedBy };
           }
-          return { variant: 'recessed-outline-light' };
+          return { variant: 'recessed-outline-light', selectedBy };
         }),
         buzzer: 'hidden',
         wrongFlashRemainingMs: 0,
@@ -386,8 +448,8 @@ export function deriveGameViewState(params: {
       },
       options: buildOptions(question, (idx) =>
         idx === question.correctIndex
-          ? { variant: 'correct' }
-          : { variant: 'recessed-outline-dark' },
+          ? { variant: 'correct', selectedBy: badgesFor(idx) }
+          : { variant: 'recessed-outline-dark', selectedBy: badgesFor(idx) },
       ),
       buzzer: 'hidden',
       wrongFlashRemainingMs: 0,

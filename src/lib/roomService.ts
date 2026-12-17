@@ -772,13 +772,19 @@ export async function resolveActiveBuzz(params: {
       reason: 'correct',
     };
 
-    await update(roomRef, {
+    const correctUpdates: Record<string, unknown> = {
       [`players/${buzzPlayerId}/score`]: player.score + evaluation.pointsDelta,
       [`players/${buzzPlayerId}/correctCount`]: player.correctCount + 1,
       'currentQuestion/phase': 'reveal',
       'currentQuestion/revealedAt': serverTimestamp(),
       'currentQuestion/lastResult': cleanLastResult(lastResult),
-    });
+    };
+    if (q.activeBuzz.selectedOption !== undefined) {
+      correctUpdates[`currentQuestion/playerAnswers/${buzzPlayerId}`] =
+        q.activeBuzz.selectedOption;
+    }
+
+    await update(roomRef, correctUpdates);
     return;
   }
 
@@ -799,6 +805,10 @@ export async function resolveActiveBuzz(params: {
     [`players/${buzzPlayerId}/wrongCount`]: player.wrongCount + 1,
     'currentQuestion/eliminatedPlayers': nextEliminated,
   };
+  if (q.activeBuzz.selectedOption !== undefined) {
+    updates[`currentQuestion/playerAnswers/${buzzPlayerId}`] =
+      q.activeBuzz.selectedOption;
+  }
 
   if (remainingCandidates.length > 0) {
     // Kalan oyunculara 4 şık açık kalacak şekilde yeni 10 sn ile tekrar aç

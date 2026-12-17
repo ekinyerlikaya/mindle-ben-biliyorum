@@ -1,4 +1,5 @@
 import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
+import { LeaveIcon } from './GameIcons';
 import type { GamePalette, OrderedScorePlayer } from './gameViewState';
 
 function formatScore(value: number): string {
@@ -37,6 +38,18 @@ function ScoreBox({
         opacity: item.connected ? 1 : 0.52,
       }}
     >
+      {!item.connected && (
+        <span
+          className="mb-0.5 inline-flex max-w-full items-center gap-0.5 rounded-full px-1.5 py-[2px] text-[9px] leading-none font-extrabold"
+          style={{
+            backgroundColor: palette.panelIconCircleBg,
+            color: boxInk,
+          }}
+        >
+          <LeaveIcon className="h-[9px] w-[9px] shrink-0" strokeWidth={2.5} />
+          <span className="truncate">Ayrıldı</span>
+        </span>
+      )}
       <span className="w-full truncate text-center text-[14px] leading-[1.15] font-bold">
         {item.displayName}
       </span>
