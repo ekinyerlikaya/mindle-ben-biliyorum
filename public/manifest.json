@@ -1,0 +1,11 @@
+{
+  "name": "Bilen Kazanır",
+  "short_name": "Bilen Kazanır",
+  "description": "Gerçek zamanlı Türkçe bilgi yarışması",
+  "lang": "tr",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#020617",
+  "theme_color": "#0f172a"
+}

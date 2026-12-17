@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+:root {
+  --ease-out-game: cubic-bezier(0.23, 1, 0.32, 1);
+  --game-panel-h: 116px;
+  --game-digit-size: 92px;
+  --game-digit-col-w: 62px;
+  --game-timed-title-size: 22px;
+  --game-timed-subtitle-size: 15px;
+  --game-result-icon-size: 68px;
+  --game-result-title-size: 32px;
+  --game-option-h: 56px;
+  --game-option-min-h: 46px;
+  --game-option-gap: 8px;
+  --game-option-font: 20px;
+  --game-buzzer-h: 96px;
+  --game-buzzer-font: 36px;
+  --game-buzzer-mt: 16px;
+  --game-top-gap: 12px;
+  --game-viewport-pt: 12px;
+  --game-viewport-pb: 16px;
+}
+
+@media (max-height: 699px) {
+  :root {
+    --game-panel-h: 84px;
+    --game-digit-size: 66px;
+    --game-digit-col-w: 46px;
+    --game-result-icon-size: 52px;
+    --game-result-title-size: 25px;
+    --game-option-h: 48px;
+    --game-option-min-h: 46px;
+    --game-option-gap: 8px;
+    --game-option-font: 17px;
+    --game-buzzer-h: 80px;
+    --game-buzzer-font: 36px;
+    --game-buzzer-mt: 16px;
+    --game-top-gap: 8px;
+  }
+}
+
+@media (max-height: 599px) {
+  :root {
+    --game-panel-h: 68px;
+    --game-digit-size: 54px;
+    --game-digit-col-w: 38px;
+    --game-timed-title-size: 19px;
+    --game-timed-subtitle-size: 13px;
+    --game-result-icon-size: 44px;
+    --game-result-title-size: 22px;
+    --game-option-h: 44px;
+    --game-option-min-h: 44px;
+    --game-option-gap: 6px;
+    --game-option-font: 16px;
+    --game-buzzer-h: 60px;
+    --game-buzzer-font: 28px;
+    --game-buzzer-mt: 10px;
+    --game-top-gap: 6px;
+    --game-viewport-pt: 8px;
+    --game-viewport-pb: 10px;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Overpass', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.game-viewport {
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  padding-top: max(var(--game-viewport-pt), env(safe-area-inset-top, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: max(var(--game-viewport-pb), env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  transition: background-color 180ms var(--ease-out-game), color 180ms var(--ease-out-game);
+}
+
+.game-pressable {
+  transition:
+    transform 100ms var(--ease-out-game),
+    background-color 180ms var(--ease-out-game),
+    color 180ms var(--ease-out-game),
+    box-shadow 180ms var(--ease-out-game);
+}
+
+.game-pressable:not(:disabled):active,
+.game-pressable[data-pressed="true"]:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.game-pressable:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.game-surface-transition {
+  transition:
+    background-color 180ms var(--ease-out-game),
+    color 180ms var(--ease-out-game),
+    border-color 180ms var(--ease-out-game),
+    opacity 180ms var(--ease-out-game);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-pressable,
+  .game-pressable:not(:disabled):active,
+  .game-pressable[data-pressed="true"]:not(:disabled) {
+    transform: none !important;
+    transition:
+      background-color 180ms ease-out,
+      color 180ms ease-out,
+      opacity 180ms ease-out !important;
+  }
+}
+
+/* ===========================
+ * Ana sayfa, profil ve lobi
+ * =========================== */
+
+:root {
+  --ui-ink-rgb: 29 20 5;
+  --ui-panel: #fcc858;
+  --ui-panel-deep: #db9613;
+  --ui-profile-h: 92px;
+  --ui-profile-avatar: 60px;
+  --ui-profile-name: 29px;
+  --ui-code-h: 72px;
+  --ui-tile-h: 60px;
+  --ui-wordmark: 88px;
+  --ui-room-panel-h: 116px;
+  --ui-room-code: 45px;
+  --ui-share-h: 56px;
+  --ui-seat-h: 56px;
+  --ui-seat-avatar: 38px;
+  --ui-seat-gap: 6px;
+  --ui-seat-mt: 12px;
+  --ui-setting-h: 56px;
+  --ui-result-avatar: 128px;
+  --ui-result-title: 62px;
+  --ui-card-pad: 18px;
+  --ui-big-avatar: 96px;
+  --ui-big-name: 34px;
+  --ui-stat: 32px;
+  --ui-tab-h: 48px;
+  --ui-tab-mt: 18px;
+  --ui-match-h: 70px;
+  --ui-record-h: 56px;
+  --ui-record-top-h: 72px;
+  --ui-pick-h: 122px;
+  --ui-pick-avatar: 62px;
+  --ui-pick-mt: 24px;
+  --ui-sheet-row-h: 58px;
+  --ui-sheet-karma-h: 72px;
+  --ui-sheet-button-h: 72px;
+  --ui-sheet-button-font: 26px;
+  --ui-sheet-gap: 8px;
+}
+
+@media (max-height: 699px) {
+  :root {
+    --ui-profile-h: 74px;
+    --ui-profile-avatar: 50px;
+    --ui-profile-name: 25px;
+    --ui-code-h: 64px;
+    --ui-tile-h: 52px;
+    --ui-wordmark: 66px;
+    --ui-room-panel-h: 84px;
+    --ui-room-code: 38px;
+    --ui-share-h: 50px;
+    --ui-seat-h: 46px;
+    --ui-seat-avatar: 32px;
+    --ui-setting-h: 50px;
+    --ui-result-avatar: 72px;
+    --ui-result-title: 44px;
+    --ui-card-pad: 12px;
+    --ui-big-avatar: 72px;
+    --ui-big-name: 28px;
+    --ui-stat: 26px;
+    --ui-tab-h: 44px;
+    --ui-tab-mt: 10px;
+    --ui-match-h: 62px;
+    --ui-record-h: 48px;
+    --ui-record-top-h: 62px;
+    --ui-pick-h: 106px;
+    --ui-pick-avatar: 52px;
+    --ui-pick-mt: 14px;
+    --ui-sheet-row-h: 48px;
+    --ui-sheet-karma-h: 60px;
+    --ui-sheet-button-h: 60px;
+    --ui-sheet-button-font: 22px;
+    --ui-sheet-gap: 6px;
+  }
+}
+
+@media (max-height: 599px) {
+  :root {
+    --ui-wordmark: 58px;
+    --ui-room-panel-h: 72px;
+    --ui-seat-h: 44px;
+    --ui-seat-gap: 5px;
+    --ui-seat-mt: 8px;
+    --ui-result-avatar: 52px;
+    --ui-result-title: 38px;
+    --ui-sheet-button-h: 56px;
+    --ui-sheet-gap: 5px;
+  }
+}
+
+/* Lobide sırası gelmemiş misafir: oyundaki "bekle" grisi */
+.ui-waiting {
+  --ui-ink-rgb: 244 242 237;
+  --ui-panel: #414349;
+  --ui-panel-deep: #1d1e20;
+}
+
+/* Yatay tutulan veya çok kısa ekranlarda alttaki düğmeye kaydırarak ulaşılabilsin */
+.ui-screen {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.ui-tint {
+  background-color: rgb(var(--ui-ink-rgb) / 0.085);
+}
+
+.ui-tint-soft {
+  background-color: rgb(var(--ui-ink-rgb) / 0.07);
+}
+
+.ui-outline {
+  box-shadow: inset 0 0 0 1.5px rgb(var(--ui-ink-rgb) / 0.24);
+}
+
+/* Overpass büyük harfleri satır kutusunda yukarıda durur; düğme ve satır yazılarını ortalar */
+.ui-optical {
+  padding-top: 0.14em;
+  line-height: 1;
+}
+
+.ui-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.ui-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.ui-field:focus-within {
+  outline: 3px solid #1d1405;
+  outline-offset: 2px;
+}
+
+.ui-field input:focus {
+  outline: none;
+}
+
+/* Sonuç paneli: son soruya bakarken ekran birden değişmesin */
+.ui-enter {
+  transition:
+    opacity 300ms var(--ease-out-game),
+    transform 300ms var(--ease-out-game);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-enter {
+    @starting-style {
+      transform: none;
+    }
+  }
+}
+
+.ui-sheet-dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #1d1405;
+  overflow: hidden;
+}
+
+.ui-sheet-dialog::backdrop {
+  background: transparent;
+}
+
+.ui-sheet-backdrop {
+  background-color: rgb(20 13 2 / 0.5);
+  transition: opacity 250ms ease-out;
+}
+
+.ui-sheet {
+  transition: transform 250ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@starting-style {
+  .ui-sheet-backdrop {
+    opacity: 0;
+  }
+
+  .ui-sheet {
+    transform: translateY(100%);
+  }
+}
+
+.ui-sheet-dialog[data-closing='true'] .ui-sheet-backdrop {
+  opacity: 0;
+  transition-duration: 200ms;
+}
+
+.ui-sheet-dialog[data-closing='true'] .ui-sheet {
+  transform: translateY(100%);
+  transition-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-sheet {
+    transition: opacity 200ms ease-out;
+  }
+
+  @starting-style {
+    .ui-sheet {
+      transform: none;
+      opacity: 0;
+    }
+  }
+
+  .ui-sheet-dialog[data-closing='true'] .ui-sheet {
+    transform: none;
+    opacity: 0;
+  }
+}
