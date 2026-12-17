@@ -358,9 +358,7 @@ export function HomeScreen({
             ? 'Oda kuruluyor'
             : createFailed
               ? 'Oda kurulamadı, tekrar dene'
-              : gameMode === 'numeric'
-                ? 'Yakın Tahmin kur'
-                : 'Oda kur'}
+              : 'Oda Kur'}
         </span>
       </MainButton>
     </Screen>

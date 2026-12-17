@@ -46,16 +46,16 @@ export function SoloSetupScreen({
       <BackButton label="Ana sayfa" onClick={onBack} />
 
       <div
-        className="mt-1 flex min-h-[88px] flex-1 flex-col justify-end overflow-hidden rounded-[28px] p-5 pt-3"
-        style={{ background: 'linear-gradient(90deg, #FCC858 73%, #DB9613 73%)' }}
+        className="mt-1 flex w-full shrink-0 flex-col rounded-[28px] px-5 py-4"
+        style={{ backgroundColor: 'var(--ui-panel)' }}
       >
         <h1
-          className="pt-[0.1em] leading-[1.02] font-black tracking-[-0.03em]"
-          style={{ fontSize: 'min(var(--ui-result-title), 13.5vw)' }}
+          className="leading-[1.08] font-black tracking-[-0.03em]"
+          style={{ fontSize: 'clamp(28px, 8.5vw, 42px)' }}
         >
           {isNumeric ? 'Yakın Tahmin' : 'Tek başına'}
         </h1>
-        <p className="mt-1 text-[17px] leading-[1.2] font-extrabold max-[374px]:text-[15px]">
+        <p className="mt-1.5 text-[clamp(14px,3.8vw,16px)] leading-[1.3] font-extrabold opacity-90">
           {isNumeric ? '10 soru, soru başına 15 saniye' : '3 can, soru başına 15 saniye'}
         </p>
       </div>
@@ -123,9 +123,6 @@ export function SoloSetupScreen({
                   />
                   <span className="min-w-0 truncate pt-[2px] text-[19px] leading-[1.25] font-extrabold max-[349px]:text-[17px]">
                     {item.label}
-                  </span>
-                  <span className="ui-optical shrink-0 text-[14px] font-bold opacity-85">
-                    10 soru
                   </span>
                 </label>
               );
