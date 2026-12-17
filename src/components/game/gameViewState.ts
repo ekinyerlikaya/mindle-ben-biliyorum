@@ -29,7 +29,7 @@ export function formatSignedPoints(delta: number): string {
 
 export type GameThemeKey =
   | 'amber'
-  | 'mint'
+  | 'cobalt'
   | 'charcoal'
   | 'emerald'
   | 'crimson'
@@ -63,18 +63,18 @@ export const GAME_PALETTES: Record<GameThemeKey, GamePalette> = {
     brightScoreInk: '#FCC858',
     panelIconCircleBg: 'rgba(29, 20, 5, 0.11)',
   },
-  mint: {
-    key: 'mint',
-    bg: '#3DBB7C',
-    panelDark: '#2BA368',
-    panelLight: '#6AD5A0',
-    ink: '#05180F',
-    scoreStripBg: 'rgba(43, 163, 104, 0.55)',
-    selfScoreBg: '#05180F',
-    selfScoreInk: '#6AD5A0',
-    brightScoreBg: '#05180F',
-    brightScoreInk: '#6AD5A0',
-    panelIconCircleBg: 'rgba(5, 24, 15, 0.11)',
+  cobalt: {
+    key: 'cobalt',
+    bg: '#1E5AD7',
+    panelDark: '#1644AD',
+    panelLight: '#2E6EEB',
+    ink: '#FFFFFF',
+    scoreStripBg: 'rgba(255, 255, 255, 0.12)',
+    selfScoreBg: '#FFFBF1',
+    selfScoreInk: '#1644AD',
+    brightScoreBg: '#FFFBF1',
+    brightScoreInk: '#1644AD',
+    panelIconCircleBg: 'rgba(255, 255, 255, 0.15)',
   },
   charcoal: {
     key: 'charcoal',
@@ -156,7 +156,7 @@ export type StatusPanelModel =
 
 export type OptionVisualVariant =
   | 'recessed-amber'
-  | 'recessed-mint'
+  | 'recessed-cobalt'
   | 'recessed-outline-light'
   | 'recessed-outline-dark'
   | 'interactive-white'
@@ -430,7 +430,7 @@ export function deriveGameViewState(params: {
       if (effectiveOption !== undefined) {
         return {
           stateNumber: 4,
-          palette: GAME_PALETTES.mint,
+          palette: GAME_PALETTES.cobalt,
           players: getStableOrderedPlayers(room, myUid),
           panel: {
             kind: 'timed',
@@ -444,7 +444,7 @@ export function deriveGameViewState(params: {
           options: buildOptions(question, (idx) =>
             idx === effectiveOption
               ? { variant: 'selected-mine', rightBadge: 'Seçildi' }
-              : { variant: 'recessed-mint' },
+              : { variant: 'recessed-cobalt' },
           ),
           buzzer: 'hidden',
           wrongFlashRemainingMs: 0,
@@ -454,7 +454,7 @@ export function deriveGameViewState(params: {
       // Durum 3: Sıra sende
       return {
         stateNumber: 3,
-        palette: GAME_PALETTES.mint,
+        palette: GAME_PALETTES.cobalt,
         players: getStableOrderedPlayers(room, myUid),
         panel: {
           kind: 'timed',

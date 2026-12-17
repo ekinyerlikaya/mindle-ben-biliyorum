@@ -21,10 +21,10 @@ function getOptionStyles(item: OptionVisualItem): {
           backgroundColor: '#FFFBF1',
           color: '#1D1405',
           border: '1.5px solid transparent',
-          boxShadow: '0 2px 6px rgba(5, 24, 15, 0.10)',
+          boxShadow: '0 2px 6px rgba(15, 23, 42, 0.12)',
         },
         circleStyle: {
-          backgroundColor: '#05180F',
+          backgroundColor: '#1D1405',
           color: '#FFFBF1',
         },
         badgeColor: 'rgba(29, 20, 5, 0.65)',
@@ -73,16 +73,16 @@ function getOptionStyles(item: OptionVisualItem): {
         },
       };
 
-    case 'recessed-mint':
+    case 'recessed-cobalt':
       return {
         rowStyle: {
-          backgroundColor: 'rgba(43, 163, 104, 0.55)',
-          color: 'rgba(5, 24, 15, 0.72)',
-          border: '1.5px solid rgba(5, 24, 15, 0.12)',
+          backgroundColor: 'rgba(22, 68, 173, 0.55)',
+          color: 'rgba(255, 255, 255, 0.78)',
+          border: '1.5px solid rgba(255, 255, 255, 0.22)',
         },
         circleStyle: {
-          backgroundColor: 'rgba(5, 24, 15, 0.12)',
-          color: 'rgba(5, 24, 15, 0.75)',
+          backgroundColor: 'rgba(255, 255, 255, 0.14)',
+          color: 'rgba(255, 255, 255, 0.88)',
         },
       };
 

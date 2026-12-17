@@ -5,6 +5,7 @@ import { SoloSetupScreen, type SoloBests } from '../components/solo/SoloSetupScr
 import { resolveAvatarId } from '../data/avatars';
 import { useSoloGame } from '../hooks/useSoloGame';
 import type { SoloGameState } from '../lib/gameEngine';
+import { playMatchEnd } from '../lib/soundService';
 import { createMatchId, recordSoloMatchAndStats } from '../lib/statsService';
 import type { AuthProviderType, LeaderboardScope, UserRecord } from '../types/stats';
 import { saveOnce } from '../utils/saveOnce';
@@ -115,6 +116,7 @@ export function SoloPage({
   };
 
   const finishGame = (session: SoloGameState) => {
+    playMatchEnd();
     const previousBest = bests[scope] ?? null;
     const game: FinishedGame = { session, previousBest, matchId: createMatchId() };
     if (isNewBest(session.score, previousBest)) {

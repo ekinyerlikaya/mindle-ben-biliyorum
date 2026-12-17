@@ -3,6 +3,7 @@ import { getCategoryById } from '../../data/categories';
 import { useAnimatedNumber } from '../../hooks/useAnimatedNumber';
 import type { SoloRound } from '../../hooks/useSoloGame';
 import { useThemeColor } from '../../hooks/useThemeColor';
+import { playCorrect, playTick, playWrong } from '../../lib/soundService';
 import {
   SOLO_CORRECT_POINTS,
   SOLO_INITIAL_LIVES,
@@ -18,6 +19,7 @@ import {
 import { OptionList } from '../game/OptionList';
 import { QuestionText } from '../game/QuestionText';
 import { StatusPanel } from '../game/StatusPanel';
+import { SoundToggleButton } from '../ui/SoundToggleButton';
 
 const FINISH_CONFIRM_MS = 3_000;
 
@@ -188,6 +190,8 @@ export function SoloPlayScreen({
 }: SoloPlayScreenProps) {
   const { session, question, outcome } = round;
   const [, setTick] = useState(0);
+  const lastOutcomeQuestionRef = useRef<number | null>(null);
+  const lastTickKeyRef = useRef<string | null>(null);
 
   const isOpen = outcome === null;
   let palette = GAME_PALETTES.amber;
@@ -195,6 +199,17 @@ export function SoloPlayScreen({
     palette = outcome.isCorrect ? GAME_PALETTES.emerald : GAME_PALETTES.crimson;
   }
   useThemeColor(palette.bg);
+
+  useEffect(() => {
+    if (!outcome || previewFreezeTimerRatio !== undefined) return;
+    if (lastOutcomeQuestionRef.current === round.questionNumber) return;
+    lastOutcomeQuestionRef.current = round.questionNumber;
+    if (outcome.isCorrect) {
+      playCorrect();
+    } else {
+      playWrong();
+    }
+  }, [outcome, round.questionNumber, previewFreezeTimerRatio]);
 
   useEffect(() => {
     if (!isOpen || previewFreezeTimerRatio !== undefined) {
@@ -208,6 +223,17 @@ export function SoloPlayScreen({
     previewFreezeTimerRatio === undefined
       ? round.deadlineMs - Date.now()
       : SOLO_QUESTION_DURATION_MS * previewFreezeTimerRatio;
+
+  const remainingDigit = Math.max(1, Math.ceil(remainingMs / 1000));
+
+  useEffect(() => {
+    if (!isOpen || previewFreezeTimerRatio !== undefined) return;
+    if (remainingDigit > 3 || remainingDigit < 1) return;
+    const tickKey = `${round.questionNumber}:${remainingDigit}`;
+    if (lastTickKeyRef.current === tickKey) return;
+    lastTickKeyRef.current = tickKey;
+    playTick();
+  }, [isOpen, round.questionNumber, remainingDigit, previewFreezeTimerRatio]);
 
   const options = buildOptions(question, (index) => {
     if (!outcome) {
@@ -230,12 +256,23 @@ export function SoloPlayScreen({
       style={{ backgroundColor: palette.bg, color: palette.ink }}
     >
       <div className="mx-auto flex h-full w-full max-w-[430px] flex-col">
-        <SoloStrip
-          lives={session.lives}
-          score={session.score}
-          bestScore={bestScore}
-          palette={palette}
-        />
+        <div className="flex w-full shrink-0 items-stretch gap-1.5">
+          <div className="min-w-0 flex-1">
+            <SoloStrip
+              lives={session.lives}
+              score={session.score}
+              bestScore={bestScore}
+              palette={palette}
+            />
+          </div>
+          <SoundToggleButton
+            className="w-[44px] rounded-[20px]"
+            style={{
+              backgroundColor: palette.scoreStripBg,
+              color: palette.ink,
+            }}
+          />
+        </div>
 
         <StatusPanel
           panel={buildPanel(round, remainingMs)}

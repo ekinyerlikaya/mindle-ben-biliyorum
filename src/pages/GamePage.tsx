@@ -14,6 +14,7 @@ import {
   startGame,
   updateRoomSettings,
 } from '../lib/roomService';
+import { playMatchEnd } from '../lib/soundService';
 import type { RoomState } from '../types/game';
 import type { AuthProviderType } from '../types/stats';
 import { TimeoutError, withTimeout } from '../utils/withTimeout';
@@ -51,10 +52,23 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
   const [leavingRoom, setLeavingRoom] = useState<RoomState | null>(null);
   const leavingRef = useRef(false);
   const wasMemberRef = useRef(false);
+  const prevRoomStatusRef = useRef<RoomState['status'] | null>(null);
   const onExitRef = useRef(onExit);
   onExitRef.current = onExit;
 
   const isMember = Boolean(room?.players?.[uid]);
+
+  useEffect(() => {
+    const nextStatus = room?.status ?? null;
+    if (
+      (prevRoomStatusRef.current === 'playing' ||
+        prevRoomStatusRef.current === 'golden') &&
+      nextStatus === 'finished'
+    ) {
+      playMatchEnd();
+    }
+    prevRoomStatusRef.current = nextStatus;
+  }, [room?.status]);
 
   useEffect(() => {
     if (isMember) {

@@ -5,8 +5,16 @@ import {
   useState,
 } from 'react';
 import { useThemeColor } from '../../hooks/useThemeColor';
+import {
+  playBuzz,
+  playCorrect,
+  playGoldenStart,
+  playTick,
+  playWrong,
+} from '../../lib/soundService';
 import type { OptionIndex, RoomState } from '../../types/game';
 import type { Question } from '../../types/question';
+import { SoundToggleButton } from '../ui/SoundToggleButton';
 import { BuzzerSlot } from './BuzzerSlot';
 import { deriveGameViewState } from './gameViewState';
 import { OptionList } from './OptionList';
@@ -53,6 +61,9 @@ export function GameScreen({
   const buzzInFlightRef = useRef(false);
   const buzzRejectTimerRef = useRef<number | null>(null);
   const optionInFlightRef = useRef(false);
+  const lastTickKeyRef = useRef<string | null>(null);
+  const lastOutcomeSoundRef = useRef<string | null>(null);
+  const prevStatusRef = useRef(room.status);
 
   const clearBuzzRejectTimer = useCallback(() => {
     if (buzzRejectTimerRef.current !== null) {
@@ -99,6 +110,72 @@ export function GameScreen({
 
   useThemeColor(viewState.palette.bg);
 
+  // Altın Soru başlangıç vurgusu
+  useEffect(() => {
+    if (prevStatusRef.current !== 'golden' && room.status === 'golden') {
+      playGoldenStart();
+    }
+    prevStatusRef.current = room.status;
+  }, [room.status]);
+
+  // Son 3 saniye tik-tak sesi
+  const timedDigit =
+    viewState.panel.kind === 'timed' ? viewState.panel.digit : null;
+  const timedIcon =
+    viewState.panel.kind === 'timed' ? viewState.panel.icon : null;
+
+  useEffect(() => {
+    if (previewFreezeTimerRatio !== undefined) return;
+    if (timedDigit === null || timedDigit > 3 || timedDigit < 1) return;
+
+    const tickKey = `${roundKey}:${timedIcon}:${timedDigit}`;
+    if (lastTickKeyRef.current === tickKey) return;
+    lastTickKeyRef.current = tickKey;
+    playTick();
+  }, [roundKey, timedDigit, timedIcon, previewFreezeTimerRatio]);
+
+  // Doğru / yanlış / süre bitti sesleri (aynı turda çift çalmayı önler)
+  useEffect(() => {
+    if (previewFreezeTimerRatio !== undefined) return;
+
+    const s = viewState.stateNumber;
+    if (s === 6 || (s === 10 && q.lastResult?.isCorrect)) {
+      const key = `${q.index}:correct`;
+      if (lastOutcomeSoundRef.current !== key) {
+        lastOutcomeSoundRef.current = key;
+        playCorrect();
+      }
+      return;
+    }
+
+    if (s === 7 || s === 9) {
+      const key = `${q.index}:${q.roundNumber}:fail`;
+      if (lastOutcomeSoundRef.current !== key) {
+        lastOutcomeSoundRef.current = key;
+        playWrong();
+      }
+      return;
+    }
+
+    if (s === 10 && !q.lastResult?.isCorrect) {
+      const failKey = `${q.index}:${q.roundNumber}:fail`;
+      const revealFailKey = `${q.index}:reveal-fail`;
+      if (
+        lastOutcomeSoundRef.current !== failKey &&
+        lastOutcomeSoundRef.current !== revealFailKey
+      ) {
+        lastOutcomeSoundRef.current = revealFailKey;
+        playWrong();
+      }
+    }
+  }, [
+    viewState.stateNumber,
+    q.index,
+    q.roundNumber,
+    q.lastResult?.isCorrect,
+    previewFreezeTimerRatio,
+  ]);
+
   // Saniye geçişleri, 0'a ulaşma (Süre bitti) ve 1,5 sn Yanlış -> Durum 8 geçişini yakala
   useEffect(() => {
     if (previewFreezeTimerRatio !== undefined && viewState.wrongFlashRemainingMs <= 0) {
@@ -127,6 +204,7 @@ export function GameScreen({
 
   const handleBuzz = useCallback(() => {
     if (buzzInFlightRef.current) return;
+    playBuzz();
     clearBuzzRejectTimer();
     buzzInFlightRef.current = true;
     const activeKey = roundKey;
@@ -182,7 +260,18 @@ export function GameScreen({
       }}
     >
       <div className="mx-auto flex h-full w-full max-w-[430px] flex-col">
-        <ScoreStrip players={viewState.players} palette={viewState.palette} />
+        <div className="flex w-full shrink-0 items-stretch gap-1.5">
+          <div className="min-w-0 flex-1">
+            <ScoreStrip players={viewState.players} palette={viewState.palette} />
+          </div>
+          <SoundToggleButton
+            className="w-[44px] rounded-[20px]"
+            style={{
+              backgroundColor: viewState.palette.scoreStripBg,
+              color: viewState.palette.ink,
+            }}
+          />
+        </div>
 
         <StatusPanel
           panel={viewState.panel}

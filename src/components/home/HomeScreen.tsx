@@ -12,6 +12,7 @@ import {
 } from '../ui/AppIcons';
 import { Avatar } from '../ui/Avatar';
 import { MainButton, Screen } from '../ui/Controls';
+import { SoundToggleButton } from '../ui/SoundToggleButton';
 
 const ROOM_CODE_LENGTH = 6;
 
@@ -38,11 +39,20 @@ function Poster() {
       className="mb-3 flex min-h-[168px] flex-1 flex-col justify-between overflow-hidden rounded-[28px] px-5 pt-[18px] pb-5"
       style={{ background: 'linear-gradient(90deg, #FCC858 73%, #DB9613 73%)' }}
     >
-      <p className="text-[17px] leading-[1.2] font-extrabold">
-        İlk basan
-        <br />
-        cevaplar
-      </p>
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-[17px] leading-[1.2] font-extrabold">
+          İlk basan
+          <br />
+          cevaplar
+        </p>
+        <SoundToggleButton
+          className="h-[44px] w-[44px] rounded-[14px]"
+          style={{
+            backgroundColor: 'rgba(29, 20, 5, 0.12)',
+            color: '#1D1405',
+          }}
+        />
+      </div>
       <h1
         className="-ml-[3px] leading-[0.86] font-black tracking-[-0.045em]"
         style={{ fontSize: 'var(--ui-wordmark)', paddingTop: '0.1em' }}
