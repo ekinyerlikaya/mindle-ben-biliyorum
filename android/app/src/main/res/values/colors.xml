@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#F3AE24</color>
+    <color name="colorPrimaryDark">#DB9613</color>
+    <color name="colorAccent">#1D1405</color>
+    <color name="mindleAmber">#F3AE24</color>
+    <color name="mindleInk">#1D1405</color>
+</resources>

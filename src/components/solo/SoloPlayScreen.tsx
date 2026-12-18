@@ -20,8 +20,7 @@ import { OptionList } from '../game/OptionList';
 import { QuestionText } from '../game/QuestionText';
 import { StatusPanel } from '../game/StatusPanel';
 import { SoundToggleButton } from '../ui/SoundToggleButton';
-
-const FINISH_CONFIRM_MS = 3_000;
+import { useTwoStepBack } from '../../native/nativeBack';
 
 export interface SoloPlayScreenProps {
   round: SoloRound;
@@ -144,29 +143,12 @@ function SoloStrip({
 
 /** Yanlışlıkla bitmesin diye iki kez dokunmak gerekir; ilk dokunuş 3 saniye geçerlidir. */
 function FinishButton({ onFinish }: { onFinish: () => void }) {
-  const [isArmed, setIsArmed] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    },
-    [],
-  );
-
-  const handleClick = () => {
-    if (isArmed) {
-      onFinish();
-      return;
-    }
-    setIsArmed(true);
-    timerRef.current = window.setTimeout(() => setIsArmed(false), FINISH_CONFIRM_MS);
-  };
+  const { isArmed, trigger } = useTwoStepBack(onFinish);
 
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={trigger}
       className="game-pressable flex h-full cursor-pointer items-center rounded-[16px] px-6 text-[17px] font-black"
       style={
         isArmed
@@ -194,6 +176,7 @@ export function SoloPlayScreen({
   const lastTickKeyRef = useRef<string | null>(null);
 
   const isOpen = outcome === null;
+  const revealExit = useTwoStepBack(onFinishEarly, !isOpen);
   let palette = GAME_PALETTES.amber;
   if (outcome) {
     palette = outcome.isCorrect ? GAME_PALETTES.emerald : GAME_PALETTES.crimson;
@@ -292,6 +275,14 @@ export function SoloPlayScreen({
         >
           {isOpen && (
             <FinishButton key={round.questionNumber} onFinish={onFinishEarly} />
+          )}
+          {!isOpen && revealExit.isArmed && (
+            <p
+              className="flex h-full items-center rounded-[16px] px-6 text-[17px] font-black"
+              style={{ backgroundColor: '#1D1405', color: '#FCC858' }}
+            >
+              <span className="ui-optical">Bitirmek için tekrar dokun</span>
+            </p>
           )}
         </div>
       </div>

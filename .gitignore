@@ -21,3 +21,20 @@ pnpm-debug.log*
 .idea
 .DS_Store
 Thumbs.db
+
+# Android release signing. Never commit a keystore or its passwords.
+*.jks
+*.keystore
+keystore.properties
+android/keystore.properties
+android/app/keystore.properties
+
+# Local Android build output
+*.apk
+*.aab
+android/.gradle
+android/build
+android/app/build
+android/local.properties
+android/captures
+android/.idea

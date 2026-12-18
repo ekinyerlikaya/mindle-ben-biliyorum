@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useNativeBackHandler } from '../../native/nativeBack';
 
 const EXIT_DURATION_MS = 200;
 
@@ -40,6 +41,8 @@ export function BottomSheet({
     closeTimerRef.current = window.setTimeout(onClose, EXIT_DURATION_MS);
   }, [onClose]);
 
+  useNativeBackHandler(closeAnimated);
+
   return (
     <dialog
       ref={dialogRef}
@@ -67,7 +70,7 @@ export function BottomSheet({
             maxHeight: 'calc(100dvh - 24px)',
             backgroundColor: '#FFFBF1',
             paddingBottom:
-              'max(var(--game-viewport-pb), env(safe-area-inset-bottom, 0px))',
+              'max(var(--game-viewport-pb), env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))',
           }}
         >
           <h2 id={titleId} className="px-1 pb-3 text-[26px] leading-[1.1] font-black">

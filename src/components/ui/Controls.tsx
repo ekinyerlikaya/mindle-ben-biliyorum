@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useThemeColor } from '../../hooks/useThemeColor';
+import { useNativeBackHandler } from '../../native/nativeBack';
 import { WaitingDotsIcon } from '../game/GameIcons';
 import { BackIcon } from './AppIcons';
 
@@ -41,6 +42,10 @@ export function BackButton({
   onClick: () => void;
   disabled?: boolean;
 }) {
+  useNativeBackHandler(() => {
+    if (!disabled) onClick();
+  });
+
   return (
     <div className="flex h-[48px] shrink-0 items-center">
       <button

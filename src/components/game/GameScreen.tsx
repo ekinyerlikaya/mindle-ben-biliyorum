@@ -5,6 +5,7 @@ import {
   useState,
 } from 'react';
 import { useThemeColor } from '../../hooks/useThemeColor';
+import { useLeaveDialogBack } from '../../native/nativeBack';
 import {
   playBuzz,
   playCorrect,
@@ -63,6 +64,13 @@ export function GameScreen({
     option: OptionIndex;
   } | null>(null);
   const [leaveDialogOpen, setLeaveDialogOpen] = useState(false);
+  useLeaveDialogBack({
+    enabled: Boolean(onLeave),
+    isLeaving,
+    isOpen: leaveDialogOpen,
+    onOpen: () => setLeaveDialogOpen(true),
+    onDismiss: () => setLeaveDialogOpen(false),
+  });
   const [leaveToasts, setLeaveToasts] = useState<Array<{ id: string; text: string }>>([]);
   const [, setTick] = useState(0);
 

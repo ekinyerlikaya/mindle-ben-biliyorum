@@ -1,25 +1,19 @@
 /**
- * Platform soyutlaması: Web tarayıcıları ile ilerideki Capacitor (iOS/Android)
- * eklentileri arasında tek geçiş noktası.
+ * Platform soyutlaması: tarayıcı ile Capacitor (Android, ileride iOS)
+ * arasında tek geçiş noktası. Web dalları yerli eklenti çağırmaz.
  */
-
-interface CapacitorWindow extends Window {
-  Capacitor?: {
-    isNativePlatform?: () => boolean;
-    getPlatform?: () => string;
-  };
-}
+import { Capacitor } from '@capacitor/core';
 
 export type RuntimePlatform = 'web' | 'ios' | 'android';
 
+const PUBLIC_JOIN_ORIGIN = 'https://mindle-ben-biliyorum.vercel.app/';
+
 export function isNativePlatform(): boolean {
-  const cap = (window as CapacitorWindow).Capacitor;
-  return Boolean(cap?.isNativePlatform?.());
+  return Capacitor.isNativePlatform();
 }
 
 export function getRuntimePlatform(): RuntimePlatform {
-  const cap = (window as CapacitorWindow).Capacitor;
-  const platform = cap?.getPlatform?.();
+  const platform = Capacitor.getPlatform();
   if (platform === 'ios' || platform === 'android') {
     return platform;
   }
@@ -61,6 +55,10 @@ export async function shareRoomInvite(params: {
   roomCode: string;
   url?: string;
 }): Promise<'shared' | 'copied' | 'failed'> {
+  if (isNativePlatform()) {
+    return shareNativeRoomInvite(params);
+  }
+
   const text = `Bilen Kazanır odama katıl! Oda kodu: ${params.roomCode}`;
   const shareUrl =
     params.url ?? (isNativePlatform() ? undefined : buildRoomInviteUrl(params.roomCode));
@@ -84,6 +82,35 @@ export async function shareRoomInvite(params: {
   }
 
   const copied = await copyText(shareUrl ? `${text}\n${shareUrl}` : params.roomCode);
+  return copied ? 'copied' : 'failed';
+}
+
+async function shareNativeRoomInvite(params: {
+  roomCode: string;
+  url?: string;
+}): Promise<'shared' | 'copied' | 'failed'> {
+  const text = `Bilen Kazanır odama katıl! Oda kodu: ${params.roomCode}`;
+  const shareUrl =
+    params.url ?? `${PUBLIC_JOIN_ORIGIN}?room=${encodeURIComponent(params.roomCode)}`;
+
+  try {
+    const { Share } = await import('@capacitor/share');
+    const canShare = await Share.canShare();
+    if (canShare.value) {
+      await Share.share({
+        title: 'Mindle: Ben Biliyorum!',
+        text,
+        url: shareUrl,
+        dialogTitle: 'Oda kodunu paylaş',
+      });
+      return 'shared';
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : '';
+    if (/cancel/i.test(message)) return 'failed';
+  }
+
+  const copied = await copyText(`${text}\n${shareUrl}`);
   return copied ? 'copied' : 'failed';
 }
 

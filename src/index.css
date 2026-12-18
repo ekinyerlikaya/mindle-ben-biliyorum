@@ -97,10 +97,18 @@
   height: 100dvh;
   width: 100%;
   overflow: hidden;
-  padding-top: max(var(--game-viewport-pt), env(safe-area-inset-top, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-bottom: max(var(--game-viewport-pb), env(safe-area-inset-bottom, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-top: max(
+    var(--game-viewport-pt),
+    env(safe-area-inset-top, 0px),
+    var(--safe-area-inset-top, 0px)
+  );
+  padding-right: max(16px, env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  padding-bottom: max(
+    var(--game-viewport-pb),
+    env(safe-area-inset-bottom, 0px),
+    var(--safe-area-inset-bottom, 0px)
+  );
+  padding-left: max(16px, env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   transition: background-color 180ms var(--ease-out-game), color 180ms var(--ease-out-game);
 }
 

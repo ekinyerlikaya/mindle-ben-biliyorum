@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { syncNativeStatusBar } from '../native/statusBar';
 
 const DEFAULT_THEME_COLOR = '#020617';
 
@@ -17,6 +18,7 @@ export function useThemeColor(color: string): void {
     meta.setAttribute('content', color);
     document.documentElement.style.backgroundColor = color;
     document.body.style.backgroundColor = color;
+    syncNativeStatusBar(color);
   }, [color]);
 
   useEffect(() => {
@@ -27,6 +29,7 @@ export function useThemeColor(color: string): void {
       }
       document.documentElement.style.backgroundColor = DEFAULT_THEME_COLOR;
       document.body.style.backgroundColor = DEFAULT_THEME_COLOR;
+      syncNativeStatusBar(DEFAULT_THEME_COLOR);
     };
   }, []);
 }

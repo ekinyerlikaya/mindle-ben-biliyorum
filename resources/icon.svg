@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#F3AE24"/>
+  <g transform="translate(512 512) scale(0.86) translate(-512 -512)">
+    <g transform="translate(492 690)">
+      <text
+        x="0"
+        y="0"
+        text-anchor="middle"
+        font-family="Overpass Black"
+        font-size="520"
+        fill="#1D1405"
+      >M</text>
+    </g>
+    <g transform="translate(748 332)">
+      <circle r="86" fill="#1D1405"/>
+      
+  <path fill="#F3AE24" d="M-2,-40 L30,-8 L2,-14 L18,40 L-30,0 L-4,-6 Z"/>
+
+    </g>
+  </g>
+</svg>

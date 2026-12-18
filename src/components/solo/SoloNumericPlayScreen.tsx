@@ -20,6 +20,7 @@ import { NumericKeypad } from '../game/NumericKeypad';
 import { NumericRevealCard } from '../game/NumericRevealCard';
 import { StatusPanel } from '../game/StatusPanel';
 import { SoundToggleButton } from '../ui/SoundToggleButton';
+import { useTwoStepBack } from '../../native/nativeBack';
 
 export interface SoloNumericPlayScreenProps {
   round: SoloNumericRound;
@@ -27,8 +28,6 @@ export interface SoloNumericPlayScreenProps {
   onAdvanceNow: () => void;
   onFinishEarly: () => void;
 }
-
-const FINISH_CONFIRM_MS = 3_000;
 
 function tierHeadline(tier: 'exact' | 'close' | 'near' | 'miss', hadGuess: boolean): string {
   switch (tier) {
@@ -93,29 +92,12 @@ function SoloNumericStrip({
 }
 
 function FinishButton({ onFinish }: { onFinish: () => void }) {
-  const [isArmed, setIsArmed] = useState(false);
-  const timerRef = useRef<number | null>(null);
-
-  useEffect(
-    () => () => {
-      if (timerRef.current !== null) window.clearTimeout(timerRef.current);
-    },
-    [],
-  );
-
-  const handleClick = () => {
-    if (isArmed) {
-      onFinish();
-      return;
-    }
-    setIsArmed(true);
-    timerRef.current = window.setTimeout(() => setIsArmed(false), FINISH_CONFIRM_MS);
-  };
+  const { isArmed, trigger } = useTwoStepBack(onFinish);
 
   return (
     <button
       type="button"
-      onClick={handleClick}
+      onClick={trigger}
       className="game-pressable flex h-[40px] cursor-pointer items-center rounded-[14px] px-5 text-[15px] font-black"
       style={
         isArmed
@@ -145,6 +127,7 @@ export function SoloNumericPlayScreen({
   const lastTickKeyRef = useRef<string | null>(null);
 
   const isOpen = evaluation === null;
+  const revealExit = useTwoStepBack(onFinishEarly, !isOpen);
 
   useEffect(() => {
     setTypedValue('');
@@ -285,6 +268,11 @@ export function SoloNumericPlayScreen({
                 {session.status === 'finished' ? 'Sonuçları gör' : 'Sonraki soru'}
               </span>
             </button>
+            {revealExit.isArmed && (
+              <p className="mt-2 text-center text-[15px] font-black">
+                Bitirmek için tekrar dokun
+              </p>
+            )}
           </>
         ) : (
           <>
