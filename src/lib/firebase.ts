@@ -1,6 +1,13 @@
 import { getApps, initializeApp, type FirebaseApp, type FirebaseOptions } from 'firebase/app';
-import { getAuth, type Auth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  type Auth,
+} from 'firebase/auth';
 import { getDatabase, type Database } from 'firebase/database';
+import { isNativePlatform } from './platform';
 
 const REQUIRED_ENV_KEYS = [
   'VITE_FIREBASE_API_KEY',
@@ -43,7 +50,7 @@ if (isFirebaseConfigured) {
 
   try {
     firebaseApp = getApps().length > 0 ? getApps()[0] : initializeApp(options);
-    firebaseAuth = getAuth(firebaseApp);
+    firebaseAuth = createAuth(firebaseApp);
     firebaseDb = getDatabase(firebaseApp);
   } catch (error) {
     firebaseInitError =
@@ -52,6 +59,24 @@ if (isFirebaseConfigured) {
 }
 
 export { firebaseApp, firebaseAuth, firebaseDb, firebaseInitError };
+
+/**
+ * Web tarayıcıda getAuth() aynen durur.
+ * Android WebView'da oturum IndexedDB'de tutulur ve yönlendirme penceresi
+ * açılmaz; aksi halde anonim giriş her açılışta sıfırlanabiliyor.
+ */
+function createAuth(app: FirebaseApp): Auth {
+  if (!isNativePlatform()) {
+    return getAuth(app);
+  }
+  try {
+    return initializeAuth(app, {
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+    });
+  } catch {
+    return getAuth(app);
+  }
+}
 
 export function requireDatabase(): Database {
   if (!firebaseDb) {

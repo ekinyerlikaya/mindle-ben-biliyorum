@@ -45,6 +45,15 @@
     <meta name="twitter:image" content="https://mindle-ben-biliyorum.vercel.app/og-image.jpg" />
   </head>
   <body class="antialiased">
+    <script>
+      (function () {
+        var cap = window.Capacitor;
+        if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) {
+          document.documentElement.style.backgroundColor = '#F3AE24';
+          document.body.style.backgroundColor = '#F3AE24';
+        }
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

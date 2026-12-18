@@ -4,6 +4,7 @@ import { NumericGameScreen } from '../components/game/NumericGameScreen';
 import { LobbyScreen } from '../components/lobby/LobbyScreen';
 import { ResultScreen } from '../components/result/ResultScreen';
 import { MessageScreen } from '../components/ui/Controls';
+import { NativeBackAction } from '../native/nativeBack';
 import {
   getNumericQuestionById,
   NUMERIC_QUESTIONS,
@@ -116,17 +117,25 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
   const shownRoom = leavingRoom ?? room;
 
   if (isLoading && !shownRoom) {
-    return <MessageScreen title="Bağlanıyor" subtitle={`Oda ${roomCode}`} />;
+    return (
+      <>
+        <NativeBackAction onBack={leaveQuietly} />
+        <MessageScreen title="Bağlanıyor" subtitle={`Oda ${roomCode}`} />
+      </>
+    );
   }
 
   if (!shownRoom) {
     return (
-      <MessageScreen
-        title="Oda bulunamadı"
-        subtitle={`${roomCode} kodlu oda kapanmış olabilir.`}
-        actionLabel="Ana sayfa"
-        onAction={() => onExitRef.current('left')}
-      />
+      <>
+        <NativeBackAction onBack={() => onExitRef.current('left')} />
+        <MessageScreen
+          title="Oda bulunamadı"
+          subtitle={`${roomCode} kodlu oda kapanmış olabilir.`}
+          actionLabel="Ana sayfa"
+          onAction={() => onExitRef.current('left')}
+        />
+      </>
     );
   }
 
@@ -183,19 +192,27 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
 
   const currentQuestion = shownRoom.currentQuestion;
   if (!currentQuestion) {
-    return <MessageScreen title="Soru hazırlanıyor" subtitle={`Oda ${roomCode}`} />;
+    return (
+      <>
+        <NativeBackAction onBack={leaveQuietly} />
+        <MessageScreen title="Soru hazırlanıyor" subtitle={`Oda ${roomCode}`} />
+      </>
+    );
   }
 
   if (shownRoom.settings.gameMode === 'numeric') {
     const numericQuestion = getNumericQuestionById(currentQuestion.questionId);
     if (!numericQuestion) {
       return (
-        <MessageScreen
-          title="Soru bulunamadı"
-          subtitle={`Soru kimliği: ${currentQuestion.questionId}`}
-          actionLabel="Ana sayfa"
-          onAction={leaveQuietly}
-        />
+        <>
+          <NativeBackAction onBack={leaveQuietly} />
+          <MessageScreen
+            title="Soru bulunamadı"
+            subtitle={`Soru kimliği: ${currentQuestion.questionId}`}
+            actionLabel="Ana sayfa"
+            onAction={leaveQuietly}
+          />
+        </>
       );
     }
 
@@ -217,12 +234,15 @@ export function GamePage({ roomCode, uid, authProvider, onExit }: GamePageProps)
   const question = getQuestionById(currentQuestion.questionId);
   if (!question) {
     return (
-      <MessageScreen
-        title="Soru bulunamadı"
-        subtitle={`Soru kimliği: ${currentQuestion.questionId}`}
-        actionLabel="Ana sayfa"
-        onAction={leaveQuietly}
-      />
+      <>
+        <NativeBackAction onBack={leaveQuietly} />
+        <MessageScreen
+          title="Soru bulunamadı"
+          subtitle={`Soru kimliği: ${currentQuestion.questionId}`}
+          actionLabel="Ana sayfa"
+          onAction={leaveQuietly}
+        />
+      </>
     );
   }
 

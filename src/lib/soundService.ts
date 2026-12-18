@@ -1,3 +1,5 @@
+import { isNativePlatform } from './platform';
+
 const STORAGE_KEY = 'bilen-kazanir:sound-muted';
 
 type MuteListener = (muted: boolean) => void;
@@ -83,6 +85,31 @@ export function initSoundUnlock(): void {
   window.addEventListener('pointerdown', handleFirstGesture, { capture: true, passive: true });
   window.addEventListener('touchstart', handleFirstGesture, { capture: true, passive: true });
   window.addEventListener('keydown', handleFirstGesture, { capture: true, passive: true });
+
+  if (isNativePlatform()) {
+    preloadAnswerHaptics();
+    const resume = () => unlockAudio();
+    window.addEventListener('mindle-native-resume', resume);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') unlockAudio();
+    });
+  }
+}
+
+function preloadAnswerHaptics(): void {
+  void import('@capacitor/haptics').catch(() => {});
+}
+
+/** Sessize alınsa bile cevap titreşimi çalışır. Web'de hiç çağrılmaz. */
+function hapticAnswer(kind: 'success' | 'error'): void {
+  if (!isNativePlatform()) return;
+  void import('@capacitor/haptics')
+    .then(({ Haptics, NotificationType }) =>
+      Haptics.notification({
+        type: kind === 'success' ? NotificationType.Success : NotificationType.Error,
+      }),
+    )
+    .catch(() => {});
 }
 
 export function isSoundMuted(): boolean {
@@ -175,6 +202,7 @@ export function playBuzz(): void {
 
 /** Doğru cevapta: pozitif kısa yükselen melodi */
 export function playCorrect(): void {
+  hapticAnswer('success');
   playTone({ freq: 523.25, startOffsetSec: 0, durationSec: 0.12, gain: 0.15, type: 'triangle' });
   playTone({ freq: 659.25, startOffsetSec: 0.075, durationSec: 0.13, gain: 0.15, type: 'triangle' });
   playTone({ freq: 783.99, startOffsetSec: 0.15, durationSec: 0.22, gain: 0.17, type: 'sine' });
@@ -182,6 +210,7 @@ export function playCorrect(): void {
 
 /** Yanlış cevapta veya süre bitince: kısa tok hata sesi */
 export function playWrong(): void {
+  hapticAnswer('error');
   playTone({ freq: 215, endFreq: 145, durationSec: 0.22, gain: 0.18, type: 'triangle' });
   playTone({ freq: 165, endFreq: 118, startOffsetSec: 0.04, durationSec: 0.2, gain: 0.1, type: 'sine' });
 }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getNumericCategoryById } from '../../data/numericQuestions';
 import { useThemeColor } from '../../hooks/useThemeColor';
+import { useLeaveDialogBack } from '../../native/nativeBack';
 import { getRemainingNumericMs } from '../../lib/gameEngine';
 import {
   playBuzz,
@@ -64,6 +65,13 @@ export function NumericGameScreen({
   } | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [leaveDialogOpen, setLeaveDialogOpen] = useState(false);
+  useLeaveDialogBack({
+    enabled: Boolean(onLeave),
+    isLeaving,
+    isOpen: leaveDialogOpen,
+    onOpen: () => setLeaveDialogOpen(true),
+    onDismiss: () => setLeaveDialogOpen(false),
+  });
   const [leaveToasts, setLeaveToasts] = useState<Array<{ id: string; text: string }>>([]);
   const [, setTick] = useState(0);
 

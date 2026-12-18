@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2732" height="2732" viewBox="0 0 2732 2732">
+  <rect width="2732" height="2732" fill="#FCC858"/>
+  <rect x="1994" width="738" height="2732" fill="#DB9613"/>
+  <g transform="translate(1366 980)">
+    <circle r="72" fill="#1D1405"/>
+    <g transform="scale(0.82)">
+  <path fill="#F3AE24" d="M-2,-40 L30,-8 L2,-14 L18,40 L-30,0 L-4,-6 Z"/>
+</g>
+  </g>
+  <text x="1366" y="1188" text-anchor="middle" font-family="Overpass Black" font-size="72" fill="#1D1405">İlk basan cevaplar</text>
+  <text x="1366" y="1560" text-anchor="middle" font-family="Overpass Black" font-size="250" fill="#1D1405">Bilen</text>
+  <text x="1366" y="1840" text-anchor="middle" font-family="Overpass Black" font-size="250" fill="#1D1405">Kazanır</text>
+</svg>
